@@ -42,7 +42,7 @@
    <div class="window-hud hud-bottom"><span>◈ CORRIDOR GUIDANCE</span><span>KEEP FLIGHT PATH INSIDE THE GREEN BOUNDS</span><span id="hudAlignment">ALIGNMENT: CENTER</span></div>
   </section>
   <section class="pilot-board" aria-label="Integrated shuttle control board">
-   <div class="board-heading"><div><span class="screen-label">PRIMARY FLIGHT CONTROL / INTEGRATED PILOT STATION</span><strong>SHUTTLE SYSTEMS</strong></div><span class="board-status"><i class="led"></i> SYSTEMS NOMINAL</span></div>
+   <div class="board-heading"><div><span class="screen-label">PRIMARY FLIGHT CONTROL / INTEGRATED PILOT STATION</span><strong>SHUTTLE SYSTEMS</strong></div><div class="board-heading-actions"><span class="board-status"><i class="led"></i> SYSTEMS NOMINAL</span><button class="ghostbtn voice-toggle" id="voiceToggle" type="button" aria-pressed="false">VOICE CALLOUTS OFF</button></div></div>
    <div class="autopilot-strip"><div><b>AUTOPILOT</b><small id="autopilotStatus">STANDBY · PILOT HAS CONTROL</small></div><button class="actionbtn primary" id="autopilotButton" aria-pressed="false">ENGAGE AUTOPILOT</button></div>
    <div class="board-grid">
     <section class="board-controls propulsion-bank propulsion-port" aria-label="Port thruster controls">
@@ -114,7 +114,7 @@
      <label for="heading">LATERAL VECTOR <output id="headingValue">CENTER</output></label><input id="heading" type="range" min="-100" max="100" value="0">
     </div>
    </div>
-   <div class="board-footer"><div class="tower-compact"><span class="screen-label">TOWER / FLIGHT DIRECTOR</span><p id="towerMessage" aria-live="polite">Shuttle, tower. You are cleared for final approach. Hold the centerline and begin reducing speed. We have you on scope.</p><small id="towerCall">TOWER // CLEARANCE GRANTED</small></div><div class="telemetry"><span>SPEED <b id="boardSpeedReadout">180</b> m/s</span><span>ALTITUDE <b id="boardAltitudeReadout">1,200</b> m</span><span>OFFSET <b id="boardOffsetReadout">0</b> m</span><span>RANGE <b id="boardDistanceReadout">12.4</b> km</span><span>GEAR <b id="gearReadout">STOWED</b></span></div></div>
+   <div class="board-footer"><div class="tower-compact"><span class="screen-label">TOWER / FLIGHT DIRECTOR</span><p id="towerMessage" aria-live="polite">Shuttle, tower. You are cleared for final approach. Hold the centerline and begin reducing speed. We have you on scope.</p><small id="towerCall">TOWER // CLEARANCE GRANTED</small><div class="pilot-cue-panel" aria-live="polite" aria-atomic="true"><span id="pilotCueState">FLIGHT DIRECTOR // MONITOR</span><p id="pilotCue">Flight path is within the current training envelope. Hold the centerline and monitor the next speed gate.</p></div></div><div class="telemetry"><span>SPEED <b id="boardSpeedReadout">180</b> m/s</span><span>ALTITUDE <b id="boardAltitudeReadout">1,200</b> m</span><span>OFFSET <b id="boardOffsetReadout">0</b> m</span><span>RANGE <b id="boardDistanceReadout">12.4</b> km</span><span>GEAR <b id="gearReadout">STOWED</b></span></div></div>
    <div class="board-actions"><button class="ghostbtn" id="bankButton">BANK / BLEED SPEED</button><button class="ghostbtn" id="recoverButton">EMERGENCY RECOVERY VECTOR</button><button class="ghostbtn" id="restartFlight">RESTART APPROACH ↺</button></div>
    <button class="ghostbtn sr-only" id="redirectButton">VECTOR CONTROL</button><button class="ghostbtn sr-only" id="closeVector">CLOSE VECTOR</button>
   </section>
