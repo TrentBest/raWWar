@@ -2,7 +2,7 @@ name: raWWar build and contract checks
 
 on:
   push:
-    branches: [master, development]
+    branches: [master, development, integration/autonomous-development-pipeline]
   pull_request:
     branches: [master, development]
   workflow_dispatch:
@@ -185,3 +185,17 @@ jobs:
           if-no-files-found: error
           retention-days: 14
           include-hidden-files: true
+
+  ciai-adp-build:
+    name: CiAi reusable ADP build and evidence contract
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/ciai-repository.yml@760fa09073b1cce8d55e35fe850a6d3e68fcce91
+    with:
+      ciai-ref: 760fa09073b1cce8d55e35fe850a6d3e68fcce91
+      target-sha: ${{ github.event.pull_request.head.sha || github.sha }}
+      solution-path: raWWar.sln
+      test-project: tests/raWWar.ContractTests/raWWar.ContractTests.csproj
+      test-mode: dotnet-run
+      dotnet-version: 10.0.x
+      build-configuration: Release
+    permissions:
+      contents: read
