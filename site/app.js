@@ -69,8 +69,26 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const say=(message,call)=>{el("towerMessage").textContent=message;el("towerCall").textContent=call;};
  const limit=()=>progress<35?220:progress<70?150:85;
+ const smoothstep=t=>{const x=clamp(t,0,1);return x*x*(3-2*x);};
+ const autopilotPhase=()=>{
+  if(progress<22)return "PROFILE: STABILIZE / HOLD CENTERLINE";
+  if(progress<58)return "PROFILE: CONTROLLED DECELERATION";
+  if(progress<78)return "PROFILE: FINAL ALIGNMENT";
+  if(progress<100)return "PROFILE: LANDING PADS DEPLOYED";
+  return "PROFILE: TOUCHDOWN";
+ };
  const render=()=>{
-  if(autopilot&&!landed&&!failed){const target=progress<35?150:progress<70?105:65;throttle.value=String(clamp(Math.round(target/2.65),0,100));heading.value=String(clamp(Math.round(-offset*.12),-22,22));}
+  if(autopilot&&!landed&&!failed){
+   // Continuous training profile: ease from 180 m/s to 65 m/s over the full approach.
+   const desiredSpeed=180-115*smoothstep(progress/100);
+   throttle.value=String(clamp(Math.round(desiredSpeed/2.65),0,100));
+   // Proportional centreline correction drives the visible lateral-vector slider.
+   heading.value=String(Math.round(clamp(-offset*.45,-35,35)));
+   if(progress>=78&&!padsDeployed){
+    padsDeployed=true;
+    say("Autopilot has deployed the landing pads at the final-approach gate. Locks are confirmed; maintaining centerline and reducing to touchdown speed.","AUTOPILOT // LANDING PADS DEPLOYED");
+   }
+  }
   const laneWidth=progress<70?520-progress*3:310-(progress-70)*5;
   const ratio=offset/Math.max(1,laneWidth/2);
   el("speedReadout").textContent=Math.round(speed);
@@ -113,7 +131,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   if(el("landingPadStatus"))el("landingPadStatus").textContent=padsDeployed?"PADS DEPLOYED · LOCKS VERIFIED":"PADS STOWED · DEPLOYMENT READY";
   if(el("landingPads"))el("landingPads").setAttribute("opacity",padsDeployed?"1":"0");
   if(el("deployPadsButton"))el("deployPadsButton").textContent=padsDeployed?"RETRACT LANDING PADS":"DEPLOY LANDING PADS";
-  if(el("autopilotStatus"))el("autopilotStatus").textContent=autopilot?"ENGAGED · CORRIDOR HOLD ACTIVE":"STANDBY · PILOT HAS CONTROL";
+  if(el("autopilotStatus"))el("autopilotStatus").textContent=autopilot?"ENGAGED · "+autopilotPhase():"STANDBY · PILOT HAS CONTROL";
   if(el("autopilotButton")){el("autopilotButton").textContent=autopilot?"DISENGAGE AUTOPILOT":"ENGAGE AUTOPILOT";el("autopilotButton").setAttribute("aria-pressed",String(autopilot));el("autopilotButton").parentElement.classList.toggle("engaged",autopilot);}
   const approachRange=12.4*(1-progress/100),laneLimit=limit();
   if(landed)guidance("landed","Touchdown complete. All approach controls are standing by.","FLIGHT DIRECTOR // LANDED");
