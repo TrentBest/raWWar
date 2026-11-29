@@ -96,3 +96,10 @@ The cockpit panels begin as unlit, dark physical surfaces. GUI and raw GUI conte
 The cockpit is composed as a single fixed-height pilot display: a compact framed forward window above one integrated console, with the viewport, autopilot, plan view, gimbal/thrust controls, mission control, and telemetry fitted within the available screen. The layout uses responsive compression rather than page-level scrolling. On narrow/mobile screens, secondary tower telemetry and nonessential action rows are suppressed before the primary controls are removed.
 
 Visual direction references reviewed: compact, framed forward cockpit glazing and tactile console proportions; dark industrial hull framing; restrained cyan/green HUD markings; and a legible central flight corridor. These are mood/composition references only—the implementation remains original SVG/CSS artwork rather than copied reference imagery.
+
+
+### Full-screen pilot mode correction
+
+When the pilot view is active, the page masthead, navigation rail, breadcrumb mast, and introductory copy are removed from the viewport layout. The cockpit receives the complete `100dvh` display height rather than competing with those page elements for the same height budget. Leaving pilot mode restores the normal field interface.
+
+The narrow-screen board uses a compact side-by-side plan/control arrangement so the shuttle plan, four thruster controls, autopilot, tower message, telemetry, and mission actions remain in the composition. Short-height layouts compress spacing and the viewport before hiding primary controls. This is a CSS layout target verified by source inspection; actual browser viewport and device testing is still required before claiming universal no-clipping behavior.
