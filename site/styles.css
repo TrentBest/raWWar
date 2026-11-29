@@ -169,3 +169,17 @@ body.immersive .board-actions .ghostbtn{padding:6px 9px;font-size:.48rem}
  body.immersive .window-hud{font-size:.42rem}
 }
 @media(prefers-reduced-motion:reduce){body.entry-vibration .cockpit-forward{animation:none}}
+
+/* Keep the complete control set visible on compact touch displays as well. */
+@media(max-width:650px){
+ body.immersive .board-footer{display:flex;flex-direction:column;gap:5px;margin-top:4px;padding:5px}
+ body.immersive .tower-compact{min-width:0}
+ body.immersive .tower-compact p{font-size:.52rem;line-height:1.18}
+ body.immersive .telemetry{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));min-width:0;gap:3px}
+ body.immersive .telemetry span{font-size:.39rem}
+ body.immersive .telemetry b{font-size:.5rem}
+ body.immersive .board-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;padding-top:3px}
+ body.immersive .board-actions .ghostbtn{padding:5px 7px;font-size:.42rem}
+ body.immersive .landing-control{flex-direction:row;align-items:center}
+ body.immersive .plan-readouts{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
