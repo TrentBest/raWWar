@@ -24,7 +24,7 @@
 <div class="cockpit-shell">
  <div class="cockpit-top"><span><i class="led"></i> SHUTTLE CONTROL / FLIGHT SYSTEMS ONLINE</span><span id="flightPhase">ORBITAL DESCENT · 12.4 KM</span></div>
  <div class="cockpit-main cockpit-layout">
-  <section class="cockpit-forward" aria-label="Forward cockpit window">
+  <section class="cockpit-forward fighter-canopy" aria-label="Forward fighter canopy and flight view">
    <div class="window-header"><span>FORWARD PRESSURE WINDOW / OUTSIDE VIEW</span><span>ORBITAL DESCENT / PLANETARY ARRIVAL</span></div>
      <div class="flight-screen viewport-window">
    <div class="screen-label">FORWARD VIEW / PLANETARY DESCENT</div>
@@ -49,6 +49,18 @@
   </div>
    <div class="window-hud hud-top"><span>ALT <b id="hudAltitude">1,200 M</b></span><span>V/S <b id="hudVertical">-18 M/S</b></span><span>THERMAL LOAD <b id="hudThermal">NOMINAL</b></span></div>
    <div class="window-hud hud-bottom"><span>◈ CORRIDOR GUIDANCE</span><span>KEEP FLIGHT PATH INSIDE THE GREEN BOUNDS</span><span id="hudAlignment">ALIGNMENT: CENTER</span></div>
+   <div class="canopy-glass" aria-hidden="true">
+    <svg viewBox="0 0 1200 620" preserveAspectRatio="none">
+     <defs><linearGradient id="canopyEdge" x2="0" y2="1"><stop stop-color="#a8c9bc" stop-opacity=".7"/><stop offset=".18" stop-color="#263e43" stop-opacity=".18"/><stop offset="1" stop-color="#02070b" stop-opacity=".8"/></linearGradient></defs>
+     <path d="M0 0H1200V620H0Z" fill="none" stroke="url(#canopyEdge)" stroke-width="20"/>
+     <path d="M0 0L92 0L178 620H0ZM1200 0H1108L1022 620H1200Z" fill="#071116" fill-opacity=".62" stroke="#8ca99c" stroke-opacity=".24" stroke-width="3"/>
+     <path d="M0 0Q600 92 1200 0M0 620Q600 548 1200 620" fill="none" stroke="#a8c9bc" stroke-opacity=".35" stroke-width="5"/>
+     <path d="M600 230v34m-17-17h34M600 230l-8 8m8-8 8 8" stroke="#c5f3df" stroke-opacity=".8" stroke-width="2" fill="none"/>
+     <circle cx="600" cy="247" r="32" fill="none" stroke="#b9ead7" stroke-opacity=".55" stroke-width="1.5" stroke-dasharray="3 8"/>
+     <path d="M470 247h72m116 0h72M600 110v54m0 166v54" stroke="#a8e4d0" stroke-opacity=".42" stroke-width="1.5"/>
+     <path d="M470 120h24m-24 0v24m260-24h-24m24 0v24M470 500h24m-24 0v-24m260 24h-24m24 0v-24" fill="none" stroke="#9bd5c0" stroke-opacity=".35" stroke-width="2"/>
+    </svg>
+   </div>
   </section>
   <section class="pilot-board" aria-label="Integrated shuttle control board">
    <div class="board-heading"><div><span class="screen-label">PRIMARY FLIGHT CONTROL / INTEGRATED PILOT STATION</span><strong>SHUTTLE SYSTEMS</strong></div><div class="board-heading-actions"><span class="board-status"><i class="led"></i> SYSTEMS NOMINAL</span><button class="ghostbtn voice-toggle" id="voiceToggle" type="button" aria-pressed="false">VOICE CALLOUTS OFF</button></div></div>
