@@ -2,7 +2,7 @@ name: raWWar build and contract checks
 
 on:
   push:
-    branches: [master, development, 'adp/**']
+    branches: [master, development]
   pull_request:
     branches: [master, development]
   workflow_dispatch:
@@ -230,16 +230,3 @@ jobs:
               exit 1
             fi
           done
-
-  ciai-adp-build:
-    name: CiAi reusable ADP build and evidence contract
-    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/ciai-repository.yml@e517f13451a074a5724cab65c8d83d2b9c60000b
-    with:
-      ciai-ref: e517f13451a074a5724cab65c8d83d2b9c60000b
-      solution-path: raWWar.sln
-      test-project: tests/raWWar.ContractTests/raWWar.ContractTests.csproj
-      test-mode: dotnet-run
-      dotnet-version: 8.0.x
-      build-configuration: Release
-    permissions:
-      contents: read
