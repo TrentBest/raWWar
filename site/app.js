@@ -48,6 +48,22 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  const throttle=el("throttle"),heading=el("heading");
  let speed=180,offset=0,progress=0,altitude=1200,banking=0,landed=false,failed=false,recoveryUsed=false,last=0,raf=0,autopilot=false,padsDeployed=false;
  const thrusters=[1,2,3,4].map(n=>el("thruster"+n));
+ const guidanceTargets=["throttle","heading","bankButton","deployPadsButton"];
+ const voiceButton=el("voiceToggle");
+ let voiceEnabled=false,lastGuidance="";
+ const guidance=(key,message,call,targets=[])=>{
+  guidanceTargets.forEach(id=>el(id)?.classList.remove("pilot-cue-active"));
+  targets.forEach(id=>el(id)?.classList.add("pilot-cue-active"));
+  if(el("pilotCue"))el("pilotCue").textContent=message;
+  if(el("pilotCueState"))el("pilotCueState").textContent=call;
+  if(key!==lastGuidance&&voiceEnabled&&"speechSynthesis"in window){
+   window.speechSynthesis.cancel();
+   const utterance=new SpeechSynthesisUtterance(message);
+   utterance.rate=.96;utterance.pitch=1;utterance.volume=.9;
+   window.speechSynthesis.speak(utterance);
+  }
+  lastGuidance=key;
+ };
  const gimbals=[1,2,3,4].map(n=>el("gimbal"+n));
  const yawControl=el("yawControl"),pitchControl=el("pitchControl"),rollControl=el("rollControl");
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -99,6 +115,15 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   if(el("deployPadsButton"))el("deployPadsButton").textContent=padsDeployed?"RETRACT LANDING PADS":"DEPLOY LANDING PADS";
   if(el("autopilotStatus"))el("autopilotStatus").textContent=autopilot?"ENGAGED · CORRIDOR HOLD ACTIVE":"STANDBY · PILOT HAS CONTROL";
   if(el("autopilotButton")){el("autopilotButton").textContent=autopilot?"DISENGAGE AUTOPILOT":"ENGAGE AUTOPILOT";el("autopilotButton").setAttribute("aria-pressed",String(autopilot));el("autopilotButton").parentElement.classList.toggle("engaged",autopilot);}
+  const approachRange=12.4*(1-progress/100),laneLimit=limit();
+  if(landed)guidance("landed","Touchdown complete. All approach controls are standing by.","FLIGHT DIRECTOR // LANDED");
+  else if(failed)guidance("aborted","Approach aborted. Use the recovery vector before attempting another landing.","FLIGHT DIRECTOR // RECOVERY REQUIRED");
+  else if(progress>=78&&!padsDeployed)guidance("deploy-pads","Deploy the landing pads now. Confirm deployment before committing to touchdown.","ACTION REQUIRED // LANDING PADS",["deployPadsButton"]);
+  else if(speed>laneLimit)guidance("reduce-speed","We need to reduce thrust. We're coming in too fast for this approach.","CORRECTIVE ACTION // REDUCE SPEED",["throttle","bankButton"]);
+  else if(Math.abs(offset)>laneWidth*.34)guidance("correct-lane",offset>0?"We're drifting starboard. Bring the lateral vector back toward port to regain the centerline.":"We're drifting port. Bring the lateral vector back toward starboard to regain the centerline.","CORRECTIVE ACTION // CENTERLINE",["heading"]);
+  else if(progress>55&&speed>laneLimit-18)guidance("prepare-speed","Prepare to reduce thrust. The next approach segment has a lower speed limit.","ADVISORY // SPEED REDUCTION",["throttle"]);
+  else guidance("nominal","Flight path is within the current training envelope. Hold the centerline and monitor the next speed gate.","FLIGHT DIRECTOR // MONITOR");
+  if(voiceButton){voiceButton.textContent=voiceEnabled?"VOICE CALLOUTS ON":"VOICE CALLOUTS OFF";voiceButton.setAttribute("aria-pressed",String(voiceEnabled));}
  };
  const finish=success=>{
   landed=success;failed=!success;
@@ -139,6 +164,18 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  const start=()=>{cancelAnimationFrame(raf);autopilot=false;padsDeployed=false;speed=180;offset=0;progress=0;altitude=1200;banking=0;landed=false;failed=false;recoveryUsed=false;last=0;throttle.value=58;heading.value=0;thrusters.forEach(control=>control.value=35);gimbals.forEach(control=>control.value=0);if(yawControl)yawControl.value=0;if(pitchControl)pitchControl.value=0;if(rollControl)rollControl.value=0;el("landingResult").hidden=true;el("vectorPanel").hidden=true;say("Shuttle, tower. You are cleared for final approach. Hold the centerline and begin reducing speed. We have you on scope.","TOWER // CLEARANCE GRANTED");render();raf=requestAnimationFrame(tick);};
  yawControl?.addEventListener("input",render);pitchControl?.addEventListener("input",render);rollControl?.addEventListener("input",render);
  throttle.addEventListener("input",render);heading.addEventListener("input",render);thrusters.forEach(control=>control.addEventListener("input",render));gimbals.forEach(control=>control.addEventListener("input",render));
+ if(voiceButton)voiceButton.addEventListener("click",()=>{
+  voiceEnabled=!voiceEnabled;
+  if(!voiceEnabled&&"speechSynthesis"in window)window.speechSynthesis.cancel();
+  if(voiceEnabled&&!("speechSynthesis"in window)){voiceEnabled=false;say("This browser does not provide speech synthesis. Visual flight cues remain available.","VOICE // UNAVAILABLE");}
+  render();
+ });
+ el("deployPadsButton")?.addEventListener("click",()=>{
+  if(progress<65||padsDeployed){if(padsDeployed){padsDeployed=false;say("Landing pads retracted.","LANDING SYSTEM // RETRACTED");}else say("Landing pads are not yet cleared for deployment. Continue the approach.","LANDING SYSTEM // STANDBY");}
+  else {padsDeployed=true;say("Landing pads deployed. Verify the locks and maintain a stable approach.","LANDING SYSTEM // DEPLOYED");}
+  render();
+ });
+ el("autopilotButton")?.addEventListener("click",()=>{autopilot=!autopilot;say(autopilot?"Autopilot engaged. It will manage the training model's throttle and lateral vector.":"Autopilot disengaged. Pilot has control.","AUTOPILOT // "+(autopilot?"ENGAGED":"DISENGAGED"));render();});
  el("bankButton").addEventListener("click",()=>{banking=2.1;heading.value=String(clamp(Number(heading.value),-25,25));say("Bank maneuver acknowledged. Lateral thrusters are bleeding off forward velocity. Recover to centerline when speed is inside the envelope.","MANEUVER // BANK / SPEED BLEED");render();});
  el("redirectButton").addEventListener("click",()=>{el("vectorPanel").hidden=!el("vectorPanel").hidden;});
  el("closeVector").addEventListener("click",()=>el("vectorPanel").hidden=true);
