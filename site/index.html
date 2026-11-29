@@ -45,6 +45,11 @@
    <div class="board-heading"><div><span class="screen-label">PRIMARY FLIGHT CONTROL / INTEGRATED PILOT STATION</span><strong>SHUTTLE SYSTEMS</strong></div><span class="board-status"><i class="led"></i> SYSTEMS NOMINAL</span></div>
    <div class="autopilot-strip"><div><b>AUTOPILOT</b><small id="autopilotStatus">STANDBY · PILOT HAS CONTROL</small></div><button class="actionbtn primary" id="autopilotButton" aria-pressed="false">ENGAGE AUTOPILOT</button></div>
    <div class="board-grid">
+    <section class="board-controls propulsion-bank propulsion-port" aria-label="Port thruster controls">
+     <div class="screen-label">PORT PROPULSION / INDEPENDENT CONTROL</div>
+     <div class="thruster-grid"><div class="thruster-control"><b>01 · PORT AFT</b><label for="thruster1">THRUST <output id="thruster1Value">35%</output></label><input id="thruster1" type="range" min="0" max="100" value="35"><label for="gimbal1">GIMBAL ANGLE <output id="gimbal1Value">0°</output></label><input id="gimbal1" type="range" min="-35" max="35" value="0"></div>
+      <div class="thruster-control"><b>03 · PORT FORWARD</b><label for="thruster3">THRUST <output id="thruster3Value">35%</output></label><input id="thruster3" type="range" min="0" max="100" value="35"><label for="gimbal3">GIMBAL ANGLE <output id="gimbal3Value">0°</output></label><input id="gimbal3" type="range" min="-35" max="35" value="0"></div></div>
+    </section>
     <div class="board-plan"><div class="screen-label">SHUTTLE / PLAN VIEW · YAW · BOW ↑ <output id="yawValue">0°</output></div>
      <svg viewBox="0 0 420 250" role="img" aria-label="Top-down shuttle plan with four independently steerable gimballed thrusters">
       <defs><linearGradient id="hullMetal" x2="1" y2="1"><stop stop-color="#47636a"/><stop offset=".5" stop-color="#182c34"/><stop offset="1" stop-color="#0a151b"/></linearGradient></defs>
@@ -96,17 +101,14 @@
      <div class="plan-readouts"><span>HULL TEMP <b id="hullTemp">284 K</b></span><span>BUS VOLTAGE <b id="busVoltage">820 V</b></span><span>BUS CURRENT <b id="busCurrent">42 A</b></span></div>
      <div class="landing-control"><div><b>LANDING SYSTEM</b><small id="landingPadStatus">PADS STOWED · DEPLOYMENT READY</small></div><button class="ghostbtn" id="deployPadsButton">DEPLOY LANDING PADS</button></div>
     </div>
-    <div class="board-controls">
-     <div class="screen-label">PROPULSION / INDEPENDENT THRUSTER CONTROL</div>
-     <div class="thruster-grid">
-      <div class="thruster-control"><b>01 · PORT AFT</b><label for="thruster1">THRUST <output id="thruster1Value">35%</output></label><input id="thruster1" type="range" min="0" max="100" value="35"><label for="gimbal1">GIMBAL ANGLE <output id="gimbal1Value">0°</output></label><input id="gimbal1" type="range" min="-35" max="35" value="0"></div>
-      <div class="thruster-control"><b>02 · STARBOARD AFT</b><label for="thruster2">THRUST <output id="thruster2Value">35%</output></label><input id="thruster2" type="range" min="0" max="100" value="35"><label for="gimbal2">GIMBAL ANGLE <output id="gimbal2Value">0°</output></label><input id="gimbal2" type="range" min="-35" max="35" value="0"></div>
-      <div class="thruster-control"><b>03 · PORT FORWARD</b><label for="thruster3">THRUST <output id="thruster3Value">35%</output></label><input id="thruster3" type="range" min="0" max="100" value="35"><label for="gimbal3">GIMBAL ANGLE <output id="gimbal3Value">0°</output></label><input id="gimbal3" type="range" min="-35" max="35" value="0"></div>
-      <div class="thruster-control"><b>04 · STARBOARD FORWARD</b><label for="thruster4">THRUST <output id="thruster4Value">35%</output></label><input id="thruster4" type="range" min="0" max="100" value="35"><label for="gimbal4">GIMBAL ANGLE <output id="gimbal4Value">0°</output></label><input id="gimbal4" type="range" min="-35" max="35" value="0"></div>
-     </div>
-     <div class="pilot-axis"><label for="throttle">MASTER THROTTLE <output id="throttleValue">58%</output></label><input id="throttle" type="range" min="0" max="100" value="58"><label for="heading">LATERAL VECTOR <output id="headingValue">CENTER</output></label><input id="heading" type="range" min="-100" max="100" value="0"></div>
-    </div>
+ 
+    <section class="board-controls propulsion-bank propulsion-starboard" aria-label="Starboard thruster controls">
+     <div class="screen-label">STARBOARD PROPULSION / INDEPENDENT CONTROL</div>
+     <div class="thruster-grid"><div class="thruster-control"><b>02 · STARBOARD AFT</b><label for="thruster2">THRUST <output id="thruster2Value">35%</output></label><input id="thruster2" type="range" min="0" max="100" value="35"><label for="gimbal2">GIMBAL ANGLE <output id="gimbal2Value">0°</output></label><input id="gimbal2" type="range" min="-35" max="35" value="0"></div>
+      <div class="thruster-control"><b>04 · STARBOARD FORWARD</b><label for="thruster4">THRUST <output id="thruster4Value">35%</output></label><input id="thruster4" type="range" min="0" max="100" value="35"><label for="gimbal4">GIMBAL ANGLE <output id="gimbal4Value">0°</output></label><input id="gimbal4" type="range" min="-35" max="35" value="0"></div></div>
+    </section>
    </div>
+   <div class="master-flight-controls"></div>
    <div class="board-footer"><div class="tower-compact"><span class="screen-label">TOWER / FLIGHT DIRECTOR</span><p id="towerMessage" aria-live="polite">Shuttle, tower. You are cleared for final approach. Hold the centerline and begin reducing speed. We have you on scope.</p><small id="towerCall">TOWER // CLEARANCE GRANTED</small></div><div class="telemetry"><span>SPEED <b id="boardSpeedReadout">180</b> m/s</span><span>ALTITUDE <b id="boardAltitudeReadout">1,200</b> m</span><span>OFFSET <b id="boardOffsetReadout">0</b> m</span><span>RANGE <b id="boardDistanceReadout">12.4</b> km</span><span>GEAR <b id="gearReadout">STOWED</b></span></div></div>
    <div class="board-actions"><button class="ghostbtn" id="bankButton">BANK / BLEED SPEED</button><button class="ghostbtn" id="recoverButton">EMERGENCY RECOVERY VECTOR</button><button class="ghostbtn" id="restartFlight">RESTART APPROACH ↺</button></div>
    <button class="ghostbtn sr-only" id="redirectButton">VECTOR CONTROL</button><button class="ghostbtn sr-only" id="closeVector">CLOSE VECTOR</button>
