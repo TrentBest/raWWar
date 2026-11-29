@@ -52,7 +52,8 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const say=(message,call)=>{el("towerMessage").textContent=message;el("towerCall").textContent=call;};
  const limit=()=>progress<35?220:progress<70?150:85;
- const render=()=>{\n  if(autopilot&&!landed&&!failed){const target=progress<35?150:progress<70?105:65;throttle.value=String(clamp(Math.round(target/2.65),0,100));heading.value=String(clamp(Math.round(-offset*.12),-22,22));}
+ const render=()=>{
+  if(autopilot&&!landed&&!failed){const target=progress<35?150:progress<70?105:65;throttle.value=String(clamp(Math.round(target/2.65),0,100));heading.value=String(clamp(Math.round(-offset*.12),-22,22));}
   const laneWidth=progress<70?520-progress*3:310-(progress-70)*5;
   const ratio=offset/Math.max(1,laneWidth/2);
   el("speedReadout").textContent=Math.round(speed);
@@ -66,11 +67,22 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   el("sceneStatus").textContent=Math.abs(offset)>laneWidth*.5?"FLIGHT LANE BREACH":speed>limit()?"OVERSPEED WARNING":"CORRIDOR NOMINAL";
   el("throttleValue").textContent=throttle.value+"%";
   el("headingValue").textContent=Number(heading.value)===0?"CENTER":(heading.value<0?"PORT ":"STARBOARD ")+Math.abs(heading.value)+"%";
-  thrusters.forEach((control,i)=>{const value=Number(control.value);const angle=Number(gimbals[i].value);el("thruster"+(i+1)+"Value").textContent=value+"%";el("gimbal"+(i+1)+"Value").textContent=angle+"°";const nozzleIds=["nozzle-port-a","nozzle-starboard-a","nozzle-port-b","nozzle-starboard-b"];const flameIds=["flame-port-a","flame-starboard-a","flame-port-b","flame-starboard-b"];const bases=["translate(-55 -38)","translate(55 -38)","translate(-55 52)","translate(55 52)"];el(nozzleIds[i]).setAttribute("transform",bases[i]+" rotate("+angle+")");el(flameIds[i]).setAttribute("opacity",String(value/100));el(flameIds[i]).setAttribute("transform","scale(1 "+(.35+value/100)+")");});
+  thrusters.forEach((control,i)=>{const value=Number(control.value);const angle=Number(gimbals[i].value);el("thruster"+(i+1)+"Value").textContent=value+"%";el("gimbal"+(i+1)+"Value").textContent=angle+"°";const nozzleIds=["nozzle-port-a","nozzle-starboard-a","nozzle-port-b","nozzle-starboard-b"];const flameIds=["flame-port-a","flame-starboard-a","flame-port-b","flame-starboard-b"];const bases=["translate(113 84)","translate(307 84)","translate(113 185)","translate(307 185)"];el(nozzleIds[i]).setAttribute("transform",bases[i]+" rotate("+angle+")");el(flameIds[i]).setAttribute("opacity",String(value/100));el(flameIds[i]).setAttribute("transform","scale(1 "+(.35+value/100)+")");});
   const heat=clamp((speed-95)/125,0,1)*clamp(progress/35,0,1);el("reentryHeatField").setAttribute("opacity",String(heat*.85));
   const scale=1+(progress/100)*.38;el("planetView").setAttribute("transform","translate("+(450*(1-scale))+" "+(338*(1-scale))+") scale("+scale+")");
   el("landingPlatform").setAttribute("transform","translate(0 "+(-progress*1.4)+") scale("+(1+progress*.006)+" 1)");
-  el("flightObjective").textContent=landed?"OBJECTIVE COMPLETE":failed?"RECOVERY REQUIRED":"OBJECTIVE: LAND WITHIN THE FLIGHT ENVELOPE";\n  if(el("hudAltitude"))el("hudAltitude").textContent=Math.max(0,Math.round(altitude)).toLocaleString()+" M";\n  if(el("hudVertical"))el("hudVertical").textContent="-"+Math.round(speed*.1)+" M/S";\n  if(el("hudThermal"))el("hudThermal").textContent=heat>.65?"CRITICAL":heat>.25?"ELEVATED":"NOMINAL";\n  if(el("hudAlignment"))el("hudAlignment").textContent=Math.abs(offset)<50?"ALIGNMENT: CENTER":"ALIGNMENT: "+(offset<0?"PORT":"STARBOARD");\n  if(el("hullTemp"))el("hullTemp").textContent=Math.round(284+heat*480)+" K";\n  if(el("busVoltage"))el("busVoltage").textContent=Math.round(820-heat*90)+" V";\n  if(el("busCurrent"))el("busCurrent").textContent=Math.round(42+thrusters.reduce((s,c)=>s+Number(c.value),0)*.18)+" A";\n  if(el("landingPadStatus"))el("landingPadStatus").textContent=padsDeployed?"PADS DEPLOYED · LOCKS VERIFIED":"PADS STOWED · DEPLOYMENT READY";\n  if(el("deployPadsButton"))el("deployPadsButton").textContent=padsDeployed?"RETRACT LANDING PADS":"DEPLOY LANDING PADS";\n  if(el("autopilotStatus"))el("autopilotStatus").textContent=autopilot?"ENGAGED · CORRIDOR HOLD ACTIVE":"STANDBY · PILOT HAS CONTROL";\n  if(el("autopilotButton")){el("autopilotButton").textContent=autopilot?"DISENGAGE AUTOPILOT":"ENGAGE AUTOPILOT";el("autopilotButton").setAttribute("aria-pressed",String(autopilot));el("autopilotButton").parentElement.classList.toggle("engaged",autopilot);}
+  el("flightObjective").textContent=landed?"OBJECTIVE COMPLETE":failed?"RECOVERY REQUIRED":"OBJECTIVE: LAND WITHIN THE FLIGHT ENVELOPE";
+  if(el("hudAltitude"))el("hudAltitude").textContent=Math.max(0,Math.round(altitude)).toLocaleString()+" M";
+  if(el("hudVertical"))el("hudVertical").textContent="-"+Math.round(speed*.1)+" M/S";
+  if(el("hudThermal"))el("hudThermal").textContent=heat>.65?"CRITICAL":heat>.25?"ELEVATED":"NOMINAL";
+  if(el("hudAlignment"))el("hudAlignment").textContent=Math.abs(offset)<50?"ALIGNMENT: CENTER":"ALIGNMENT: "+(offset<0?"PORT":"STARBOARD");
+  if(el("hullTemp"))el("hullTemp").textContent=Math.round(284+heat*480)+" K";
+  if(el("busVoltage"))el("busVoltage").textContent=Math.round(820-heat*90)+" V";
+  if(el("busCurrent"))el("busCurrent").textContent=Math.round(42+thrusters.reduce((s,c)=>s+Number(c.value),0)*.18)+" A";
+  if(el("landingPadStatus"))el("landingPadStatus").textContent=padsDeployed?"PADS DEPLOYED · LOCKS VERIFIED":"PADS STOWED · DEPLOYMENT READY";
+  if(el("deployPadsButton"))el("deployPadsButton").textContent=padsDeployed?"RETRACT LANDING PADS":"DEPLOY LANDING PADS";
+  if(el("autopilotStatus"))el("autopilotStatus").textContent=autopilot?"ENGAGED · CORRIDOR HOLD ACTIVE":"STANDBY · PILOT HAS CONTROL";
+  if(el("autopilotButton")){el("autopilotButton").textContent=autopilot?"DISENGAGE AUTOPILOT":"ENGAGE AUTOPILOT";el("autopilotButton").setAttribute("aria-pressed",String(autopilot));el("autopilotButton").parentElement.classList.toggle("engaged",autopilot);}
  };
  const finish=success=>{
   landed=success;failed=!success;
