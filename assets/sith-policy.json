@@ -13,7 +13,7 @@
   ],
   "branch_count": 4,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-11-28T12:58:10Z",
-  "workflow_run": "https://github.com/TrentBest/raWWar/actions/runs/46147234256",
-  "triggering_commit": "11614c233732b536c9a62b55e39f14d42d89ae3d"
+  "evaluated_at": "2026-11-29T13:22:30Z",
+  "workflow_run": "https://github.com/TrentBest/raWWar/actions/runs/46267089427",
+  "triggering_commit": "0296ab4a66cb611213d88faf75523531f92c9b8a"
 }
