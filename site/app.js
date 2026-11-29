@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const views=["arrival","pilot","galaxy","factions","summons","soldier","world","archive","engineering"];
-function go(name){views.forEach(v=>$("#view-"+v).classList.toggle("active",v===name));$$(".navitem").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#crumb").textContent=name.toUpperCase().replaceAll("-"," ");$("#rail").classList.remove("open");window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
+function go(name){document.body.classList.toggle("immersive",name==="pilot");views.forEach(v=>$("#view-"+v).classList.toggle("active",v===name));$$(".navitem").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#crumb").textContent=name.toUpperCase().replaceAll("-"," ");$("#rail").classList.remove("open");window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
 $$("[data-view]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
 $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 $("#menuToggle").addEventListener("click",()=>$("#rail").classList.toggle("open"));
