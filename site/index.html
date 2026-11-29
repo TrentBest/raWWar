@@ -25,7 +25,7 @@
  <div class="cockpit-top"><span><i class="led"></i> SHUTTLE CONTROL / FLIGHT SYSTEMS ONLINE</span><span id="flightPhase">FINAL APPROACH · 12.4 KM</span></div>
  <div class="cockpit-main cockpit-layout">
   <section class="cockpit-forward" aria-label="Forward cockpit window">
-   <div class="window-header"><span>FORWARD PRESSURE WINDOW / HUD ACTIVE</span><span>FLIGHT CORRIDOR // LIVE</span></div>
+   <div class="window-header"><span>FORWARD PRESSURE WINDOW / OUTSIDE VIEW</span><span>APPROACH CORRIDOR / TRAINING SCENE</span></div>
      <div class="flight-screen viewport-window">
    <div class="screen-label">FORWARD VIEW / FLIGHT CORRIDOR</div>
    <svg id="flightScene" viewBox="0 0 900 470" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Panoramic shuttle landing approach filling the forward pressure window">
@@ -46,9 +46,9 @@
    <div class="autopilot-strip"><div><b>AUTOPILOT</b><small id="autopilotStatus">STANDBY · PILOT HAS CONTROL</small></div><button class="actionbtn primary" id="autopilotButton" aria-pressed="false">ENGAGE AUTOPILOT</button></div>
    <div class="board-grid">
     <section class="board-controls propulsion-bank propulsion-port" aria-label="Port thruster controls">
-     <div class="screen-label">PORT PROPULSION / INDEPENDENT CONTROL</div>
-     <div class="thruster-grid"><div class="thruster-control"><b>01 · PORT AFT</b><label for="thruster1">THRUST <output id="thruster1Value">35%</output></label><input id="thruster1" type="range" min="0" max="100" value="35"><label for="gimbal1">GIMBAL ANGLE <output id="gimbal1Value">0°</output></label><input id="gimbal1" type="range" min="-35" max="35" value="0"></div>
-      <div class="thruster-control"><b>03 · PORT FORWARD</b><label for="thruster3">THRUST <output id="thruster3Value">35%</output></label><input id="thruster3" type="range" min="0" max="100" value="35"><label for="gimbal3">GIMBAL ANGLE <output id="gimbal3Value">0°</output></label><input id="gimbal3" type="range" min="-35" max="35" value="0"></div></div>
+     <div class="screen-label">PORT / LEFT SIDE · BOW ↑</div>
+     <div class="thruster-grid"><div class="thruster-control"><b>01 · PORT FORWARD</b><label for="thruster1">THRUST <output id="thruster1Value">35%</output></label><input id="thruster1" type="range" min="0" max="100" value="35"><label for="gimbal1">GIMBAL ANGLE <output id="gimbal1Value">0°</output></label><input id="gimbal1" type="range" min="-35" max="35" value="0"></div>
+      <div class="thruster-control"><b>03 · PORT AFT</b><label for="thruster3">THRUST <output id="thruster3Value">35%</output></label><input id="thruster3" type="range" min="0" max="100" value="35"><label for="gimbal3">GIMBAL ANGLE <output id="gimbal3Value">0°</output></label><input id="gimbal3" type="range" min="-35" max="35" value="0"></div></div>
     </section>
     <div class="board-plan"><div class="screen-label">SHUTTLE / PLAN VIEW · YAW · BOW ↑ <output id="yawValue">0°</output></div>
      <svg viewBox="0 0 420 250" role="img" aria-label="Top-down shuttle plan with four independently steerable gimballed thrusters">
@@ -103,9 +103,9 @@
     </div>
  
     <section class="board-controls propulsion-bank propulsion-starboard" aria-label="Starboard thruster controls">
-     <div class="screen-label">STARBOARD PROPULSION / INDEPENDENT CONTROL</div>
-     <div class="thruster-grid"><div class="thruster-control"><b>02 · STARBOARD AFT</b><label for="thruster2">THRUST <output id="thruster2Value">35%</output></label><input id="thruster2" type="range" min="0" max="100" value="35"><label for="gimbal2">GIMBAL ANGLE <output id="gimbal2Value">0°</output></label><input id="gimbal2" type="range" min="-35" max="35" value="0"></div>
-      <div class="thruster-control"><b>04 · STARBOARD FORWARD</b><label for="thruster4">THRUST <output id="thruster4Value">35%</output></label><input id="thruster4" type="range" min="0" max="100" value="35"><label for="gimbal4">GIMBAL ANGLE <output id="gimbal4Value">0°</output></label><input id="gimbal4" type="range" min="-35" max="35" value="0"></div></div>
+     <div class="screen-label">STARBOARD / RIGHT SIDE · BOW ↑</div>
+     <div class="thruster-grid"><div class="thruster-control"><b>02 · STARBOARD FORWARD</b><label for="thruster2">THRUST <output id="thruster2Value">35%</output></label><input id="thruster2" type="range" min="0" max="100" value="35"><label for="gimbal2">GIMBAL ANGLE <output id="gimbal2Value">0°</output></label><input id="gimbal2" type="range" min="-35" max="35" value="0"></div>
+      <div class="thruster-control"><b>04 · STARBOARD AFT</b><label for="thruster4">THRUST <output id="thruster4Value">35%</output></label><input id="thruster4" type="range" min="0" max="100" value="35"><label for="gimbal4">GIMBAL ANGLE <output id="gimbal4Value">0°</output></label><input id="gimbal4" type="range" min="-35" max="35" value="0"></div></div>
     </section>
    </div>
    <div class="master-flight-controls">
@@ -122,6 +122,17 @@
  <div class="vector-panel" id="vectorPanel" hidden></div>
  <div class="cockpit-bottom"><span id="flightObjective">OBJECTIVE: LAND WITHIN THE FLIGHT ENVELOPE</span><button class="ghostbtn" id="restartFlightFooter">RESTART APPROACH ↺</button></div><span id="limitReadout" hidden></span><span id="corridorReadout" hidden></span>
 </div>
+<section class="flight-guide" aria-labelledby="flightGuideTitle">
+ <div class="guide-heading"><div><div class="eyebrow">FLIGHT SCHOOL / READ THE COCKPIT</div><h2 id="flightGuideTitle">What am I looking at?</h2></div><p>These displays are not decoration: each has a job. This guide separates what the scene depicts, what the training model calculates, and what is still only a visual preview.</p></div>
+ <div class="guide-grid">
+  <article class="guide-card"><span class="guide-index">01 / OUTSIDE</span><h3>The forward window</h3><p>The curved window is your view ahead. The planet's curved edge is the horizon; the platform is the destination. The narrowing green corridor is a visual approach lane, not a physical tunnel. As the shuttle closes distance, the platform grows and the lane tightens to communicate that alignment becomes more demanding.</p></article>
+  <article class="guide-card"><span class="guide-index">02 / WHERE AM I?</span><h3>Speed, altitude, offset, range</h3><p><b>Velocity</b> is forward speed in metres per second. <b>Altitude</b> is the training scenario's height above its reference surface. <b>Lane offset</b> is lateral displacement from the corridor centreline; zero is centred. <b>Range</b> is remaining distance to the platform. The speed limit falls as you approach because a landing requires less kinetic energy and more precise control.</p></article>
+  <article class="guide-card"><span class="guide-index">03 / ATTITUDE</span><h3>Yaw, pitch, and roll</h3><p><b>Yaw</b> turns the nose left or right, shown in plan view. <b>Pitch</b> raises or lowers the nose, shown from the side. <b>Roll</b> banks the craft around its nose-to-tail axis, shown from behind. The three sliders currently rotate these drawings only; they are attitude previews, not yet connected to the flight path or forces.</p></article>
+  <article class="guide-card"><span class="guide-index">04 / PROPULSION</span><h3>Four independently shown thrusters</h3><p>Bow is at the top of the plan view. Port is the pilot's left when facing forward; starboard is the right. Thrusters 01/02 are forward, 03/04 aft. Each card exposes a thrust setting and a gimbal angle. At present those settings animate the nozzle/flame display but do not generate a physical force or torque in the flight model.</p></article>
+  <article class="guide-card"><span class="guide-index">05 / WHY IT MOVES</span><h3>What the training model actually does</h3><p>Master throttle changes the simulated forward-speed target. Lateral vector moves the shuttle across the corridor. The bank command temporarily bleeds speed. The autopilot adjusts throttle and lateral vector using simple scripted targets. The current model does not solve six-degree-of-freedom rigid-body motion, atmospheric aerodynamics, or engine force vectors.</p></article>
+  <article class="guide-card guide-caution"><span class="guide-index">06 / HONEST BOUNDARY</span><h3>Readouts that are still illustrative</h3><p>Thermal glow, hull temperature, electrical bus values, and vibration are presentation cues derived from simple scenario heuristics—not validated sensor outputs or Physics-system results. We should replace each with a defined quantity, units, source, and causal model before treating it as engineering telemetry.</p></article>
+ </div>
+</section>
 <div class="landing-result" id="landingResult" hidden><div class="eyebrow">FLIGHT COMPLETE / SIMULATION BOUNDARY</div><h2 id="landingTitle">Touchdown confirmed.</h2><p id="landingCopy"></p><div class="hero-actions"><button class="actionbtn primary" data-go="arrival">ENTER THE FIELD INTERFACE →</button><button class="actionbtn" data-go="engineering">INSPECT THE ENGINEERING FRONTIER</button><button class="actionbtn" data-go="galaxy">EXPLORE THE UNIVERSE</button><a class="actionbtn" href="https://github.com/TrentBest/raWWar/issues/new?title=raWWar%20pilot%20debrief&body=I%20just%20flew%20the%20raWWar%20shuttle%20landing.%0A%0AWhat%20worked%3F%0A%0AWhat%20would%20you%20like%20to%20see%20next%3F%0A%0AWhat%20questions%20do%20you%20have%20about%20the%20universe%3F" target="_blank" rel="noopener">LEAVE A FLIGHT REPORT ↗</a></div></div>
 <div class="notice"><b>Simulation boundary:</b> This is a self-contained browser flight exercise created for the raWWar visitor experience. It is not a flight model from the game.</div>
 </section>
