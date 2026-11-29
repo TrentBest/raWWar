@@ -103,3 +103,21 @@ Visual direction references reviewed: compact, framed forward cockpit glazing an
 When the pilot view is active, the page masthead, navigation rail, breadcrumb mast, and introductory copy are removed from the viewport layout. The cockpit receives the complete `100dvh` display height rather than competing with those page elements for the same height budget. Leaving pilot mode restores the normal field interface.
 
 The narrow-screen board uses a compact side-by-side plan/control arrangement so the shuttle plan, four thruster controls, autopilot, tower message, telemetry, and mission actions remain in the composition. Short-height layouts compress spacing and the viewport before hiding primary controls. This is a CSS layout target verified by source inspection; actual browser viewport and device testing is still required before claiming universal no-clipping behavior.
+
+
+## Panoramic cockpit composition and attitude instruments
+
+The pilot display is divided vertically into two primary regions:
+
+- Upper approximately one-third: a single forward pressure viewport. The exterior scene is rendered edge-to-edge through the glazed opening; the HUD is an overlay on that view, not a smaller inset monitor.
+- Lower approximately two-thirds: the integrated flight deck. The plan view is centered in its instrument group, with propulsion and flight controls occupying the adjacent control field.
+
+The vessel attitude presentation uses orthographic views with explicit aircraft-style axes:
+
+- Pitch is rotation about the vessel's lateral (port-to-starboard) axis; the side elevation makes nose-up/nose-down attitude visible.
+- Yaw is rotation about the vertical axis; it is most directly read in the plan/top view as the bow turns left or right.
+- Roll is rotation about the longitudinal (bow-to-stern) axis; the rear elevation makes bank/roll visible.
+
+The browser prototype adds independent pitch and roll preview controls to demonstrate how those rotations appear in the side and rear projections. They are visualization controls only: they do not yet apply torques to a physical vehicle state or feed a Physics rigid-body solution. The existing lateral-vector and gimbal controls are likewise training-exercise inputs, not proof of integrated six-degree-of-freedom flight dynamics.
+
+The panoramic SVG uses a viewport-filling crop so the exterior fills the complete glazed area. At narrow or short display sizes, the composition compresses the attitude projections and secondary telemetry before shrinking the exterior window into a central inset. Actual browser/device testing remains required to confirm all viewport breakpoints.
