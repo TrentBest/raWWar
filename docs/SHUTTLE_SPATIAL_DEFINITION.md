@@ -149,3 +149,22 @@ Current behavior boundaries remain important:
 - Thermal glow, hull temperature, bus voltage/current, and vibration are illustrative heuristics, not validated Physics outputs.
 
 This is a browser SVG/CSS training prototype, not a six-degree-of-freedom vehicle simulation. The next engineering step is to define each displayed quantity's source, units, and causal relationship, then connect propulsion and attitude controls to an authoritative rigid-body model only after the required Physics contracts exist. Actual browser/device testing remains required before claiming universal no-clipping behavior.
+
+
+## Active flight-director cues and voice callouts
+
+The browser training cockpit now has a state-derived pilot guidance layer. It evaluates the same deterministic training state used by the approach exercise and highlights the control associated with the current instruction:
+
+- Overspeed highlights master throttle and the existing bank/speed-bleed action.
+- Lateral corridor deviation highlights the lateral-vector control and identifies the direction needed to return toward the centreline.
+- The final-approach landing-pad gate highlights the deployment action.
+- A near-limit advisory highlights master throttle before the next lower speed gate.
+- Nominal, touchdown, and aborted states each have distinct non-action guidance.
+
+The highlighted control breathes visually; reduced-motion preferences replace the animation with a static outline. A persistent flight-director sentence explains the reason for the cue. Guidance is selected from current state, not from a timer or decorative animation.
+
+Voice callouts are opt-in through the cockpit's Voice Callouts control. When enabled, a change in guidance state is spoken using the browser's built-in speech synthesis; repeated animation frames do not repeatedly speak the same instruction. Voice is a local browser capability and does not yet represent Hermit's voice service or a conversational shuttle agent. The user can silence it at any time.
+
+Important boundary: the current training model only changes trajectory through master throttle, lateral vector, and the scripted bank/speed-bleed action. Individual thruster throttle/gimbal controls and yaw/pitch/roll previews still do not affect the trajectory. They are therefore not falsely highlighted as corrective flight controls. When articulated propulsion and attitude are integrated with authoritative Physics state, the guidance layer can graduate to coordinated multi-control cues (for example, differential thrust plus a rotation) generated from actual force/torque and trajectory requirements.
+
+Landing-pad deployment is now an explicit pilot action in the training sequence, enabled from the approach gate and visually called out. It remains a training-state action, not a verified mechanical actuator model.
