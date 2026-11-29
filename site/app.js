@@ -72,7 +72,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   el("throttleValue").textContent=throttle.value+"%";
   el("headingValue").textContent=Number(heading.value)===0?"CENTER":(heading.value<0?"PORT ":"STARBOARD ")+Math.abs(heading.value)+"%";
   thrusters.forEach((control,i)=>{const value=Number(control.value);const angle=Number(gimbals[i].value);el("thruster"+(i+1)+"Value").textContent=value+"%";el("gimbal"+(i+1)+"Value").textContent=angle+"°";const nozzleIds=["nozzle-port-a","nozzle-starboard-a","nozzle-port-b","nozzle-starboard-b"];const flameIds=["flame-port-a","flame-starboard-a","flame-port-b","flame-starboard-b"];const bases=["translate(113 84)","translate(307 84)","translate(113 185)","translate(307 185)"];el(nozzleIds[i]).setAttribute("transform",bases[i]+" rotate("+angle+")");el(flameIds[i]).setAttribute("opacity",String(value/100));el(flameIds[i]).setAttribute("transform","scale(1 "+(.35+value/100)+")");});
-  const heat=clamp((speed-95)/125,0,1)*clamp(progress/35,0,1);el("reentryHeatField").setAttribute("opacity",String(heat*.85));
+  const heat=clamp((speed-95)/125,0,1)*clamp(progress/35,0,1);el("reentryHeatField").setAttribute("opacity",String(heat*.85));document.body.classList.toggle("entry-vibration",heat>.18);document.body.classList.toggle("severe-entry",heat>.68);
   const scale=1+(progress/100)*.38;el("planetView").setAttribute("transform","translate("+(450*(1-scale))+" "+(338*(1-scale))+") scale("+scale+")");
   el("landingPlatform").setAttribute("transform","translate(0 "+(-progress*1.4)+") scale("+(1+progress*.006)+" 1)");
   el("flightObjective").textContent=landed?"OBJECTIVE COMPLETE":failed?"RECOVERY REQUIRED":"OBJECTIVE: LAND WITHIN THE FLIGHT ENVELOPE";
