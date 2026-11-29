@@ -177,3 +177,19 @@ The training autopilot now demonstrates a continuous landing profile rather than
 The sequence is intentionally limited to controls that currently affect the training trajectory: master throttle and lateral vector. The four independent thruster sliders and yaw/pitch/roll previews remain manually operable visual demonstrations; the autopilot does not animate them as if they produced physical forces. The training autopilot is still a deterministic browser heuristic, not a Physics-backed guidance computer.
 
 The cockpit layout was tightened below the forward window. The main throttle and lateral-vector sliders now span the control deck and have larger tracks; propulsion sliders receive more height. The tower message, flight-director cue, telemetry, action row, and bottom objective strip use compact spacing so the freed display area is returned to the instruments rather than left empty.
+
+
+## Orbital-to-spaceport arrival viewport
+
+The forward window now presents a staged planetary arrival rather than a static corridor with a zooming ground plane. The authored SVG scene layers are:
+
+1. **Orbit:** a large planetary globe and atmospheric limb against visible space and stars.
+2. **Atmospheric entry:** the atmospheric shell, entry glow, and upper cloud forms enter the view.
+3. **Cloud break:** cloud banks move across the viewport as the surface becomes visible.
+4. **Terrain acquisition:** the ground plane, ridgelines, and surface relief resolve.
+5. **City flyover:** a distinct urban skyline and illuminated buildings appear ahead.
+6. **Spaceport approach:** a large landing complex, towers, illuminated landing deck, and approach centerline fill the forward view.
+
+Scene layer opacity, scale, and vertical framing are driven by the same normalized approach progress as the training flight. The flight-phase readout names the currently visible arrival stage. The altitude display now spans a notional 400 km orbital start to ground level; this is a scene/training progression value, not an orbital mechanics or atmospheric trajectory calculation. The existing speed, heating, and propulsion values remain training heuristics and must not be interpreted as validated Physics output.
+
+Touchdown success now also requires landing-pad deployment, in addition to the existing speed and lateral-offset checks. The next fidelity step is to replace normalized scene progression with world-space camera motion and a real terrain/city/spaceport scene, then connect the vehicle trajectory to authoritative Physics state. The current layered SVG is a visual proof of the intended sequence, not a 3D planetary renderer.
