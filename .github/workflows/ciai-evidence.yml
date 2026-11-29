@@ -152,7 +152,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: TrentBest/TheSingularityWorkshop.CiAi
-          ref: 98bedfe5753efd82c74cad7e059798ec6bc12122
+          ref: bc2507efee90d9e46af53169ce0ce49ccd0a3c9c
           path: ciai
           submodules: recursive
           persist-credentials: false
@@ -209,16 +209,16 @@ jobs:
           set -euo pipefail
           expected=".github/workflows/build.yml#$SOURCE_RUN_ID#$SOURCE_RUN_ATTEMPT"
           jq -e --arg repo "$TARGET_REPOSITORY" --arg sha "$TARGET_SHA" --arg expected "$expected" '
-            .schema == "ciai.commit-observation.v2" and
+            .schema == "ciai.commit-observation.v1" and
             .repository == $repo and
             .headSha == $sha and
             .discoveryComplete == true and
             .exactRunBindingConfigured == true and
             .exactRunBindingValid == true and
             .workflowProvenanceValid == true and
-            .workflowEvidenceV2.schema == "ciai.workflow-evidence.v2" and
-            .workflowEvidenceV2Sha256 != null and
-            .workflowEvidenceV2Complete == true and
+            .workflowEvidence.schema == "ciai.workflow-evidence.v1" and
+            .workflowEvidenceSha256 != null and
+            .workflowEvidenceComplete == true and
             .workflowDefinitionTrust.trusted == true and
             .testResultReportValid == true and
             .testResultReport.valid == true and
@@ -230,15 +230,15 @@ jobs:
               (
                 .testResultReport.verdict == "CompletePass" and
                 .complete == true and
-                .workflowEvidenceV2Successful == true and
+                .workflowEvidenceSuccessful == true and
                 .requiredWorkflowResults[0].State == "passed" and
                 .requiredWorkflowResults[0].Successful == true
               ) or
               (
                 .testResultReport.verdict == "ActionableFailure" and
                 .complete == false and
-                .workflowEvidenceV2Successful == false and
-                .workflowEvidenceV2HasActionableDiagnostics == true and
+                .workflowEvidenceSuccessful == false and
+                .workflowEvidenceHasActionableDiagnostics == true and
                 .requiredWorkflowResults[0].State == "failed" and
                 .requiredWorkflowResults[0].Successful == false
               )
