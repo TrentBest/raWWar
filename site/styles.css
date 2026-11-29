@@ -253,3 +253,105 @@ body.immersive .autopilot-strip{box-shadow:inset 0 1px #8aa99c22,0 4px 12px #000
  body.immersive .board-footer{margin-top:2px;padding:3px}
  body.immersive .board-actions{padding-top:2px}
 }
+
+
+/* Cockpit composition pass: panoramic exterior in the upper third, instruments below. */
+body.immersive .cockpit-shell{position:relative;display:flex;flex-direction:column;height:100dvh;min-height:0;overflow:hidden}
+body.immersive .cockpit-top{flex:0 0 34px;min-height:34px}
+body.immersive .cockpit-main.cockpit-layout{flex:1 1 auto;min-height:0;height:auto;max-height:none;display:flex;flex-direction:column;gap:8px;padding:8px clamp(10px,1.5vw,22px)}
+body.immersive .cockpit-forward{flex:0 0 32%;min-height:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #56766e;background:#050c11;padding:6px 8px 8px}
+body.immersive .window-header{flex:0 0 17px;display:flex;justify-content:space-between;align-items:center;padding:0 8px;color:#a8c9bb;font:600 .55rem var(--mono);letter-spacing:.13em}
+body.immersive .flight-screen.viewport-window{position:relative;flex:1 1 auto;width:100%;height:auto;min-height:0;max-height:none;overflow:hidden;border:1px solid #42615e;background:#08151c}
+body.immersive .flight-screen.viewport-window svg{display:block;width:100%;height:100%;min-height:0;max-height:none;flex:1 1 auto;object-fit:cover;preserveAspectRatio:xMidYMid slice}
+body.immersive .flight-screen .flight-instruments{display:none}
+body.immersive .window-hud{position:absolute;z-index:4;left:16px;right:16px;display:flex;justify-content:space-between;gap:12px;pointer-events:none;color:#c4e7d8;text-shadow:0 1px 5px #000;font:.52rem var(--mono);letter-spacing:.1em}
+body.immersive .hud-top{top:30px}
+body.immersive .hud-bottom{bottom:16px}
+body.immersive .pilot-board{flex:1 1 68%;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding:clamp(6px,.8vw,12px);gap:5px}
+body.immersive .board-heading{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 4px 4px}
+body.immersive .board-heading .screen-label{margin:0}
+body.immersive .autopilot-strip{flex:0 0 auto;margin:0;padding:5px 10px}
+body.immersive .board-grid{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(300px,.88fr) minmax(0,1.35fr);gap:8px}
+body.immersive .board-plan{min-height:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;padding:7px 10px;overflow:hidden}
+body.immersive .board-plan>.screen-label{text-align:center;margin:0 0 3px}
+body.immersive .board-plan>svg{display:block;width:min(100%,390px);height:clamp(115px,20vh,210px);min-height:0;max-height:24vh;margin:0 auto;flex:0 1 auto}
+body.immersive .attitude-views{display:grid;grid-template-columns:1fr 1fr;gap:6px;min-height:0;margin:3px auto 0;width:100%;max-width:540px}
+body.immersive .attitude-view{min-width:0;border:1px solid #29464b;background:linear-gradient(145deg,#0d1b22,#071116);padding:3px 6px 1px}
+body.immersive .attitude-title{display:flex;justify-content:space-between;gap:4px;color:#82c7d2;font:600 .48rem var(--mono);letter-spacing:.08em}
+body.immersive .attitude-title output{color:var(--mint)}
+body.immersive .attitude-view svg{display:block;width:100%;height:clamp(40px,7vh,72px);min-height:0}
+body.immersive .attitude-controls{display:grid;grid-template-columns:auto minmax(55px,1fr) auto minmax(55px,1fr);align-items:center;gap:2px 8px;margin:4px auto 0;width:100%;max-width:540px}
+body.immersive .attitude-controls label{color:var(--muted);font: .45rem var(--mono);white-space:nowrap}
+body.immersive .attitude-controls output{color:var(--mint)}
+body.immersive .attitude-controls input{width:100%;height:10px;accent-color:var(--mint);margin:0}
+body.immersive .plan-readouts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:4px}
+body.immersive .plan-readouts span{font:.43rem var(--mono);white-space:nowrap}
+body.immersive .landing-control{margin-top:4px;padding-top:4px}
+body.immersive .board-controls{min-height:0;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;padding:8px}
+body.immersive .board-controls>.screen-label{flex:0 0 auto;margin-bottom:5px}
+body.immersive .thruster-grid{flex:1 1 auto;min-height:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:6px}
+body.immersive .thruster-control{min-height:0;padding:6px 8px;display:flex;flex-direction:column;justify-content:center}
+body.immersive .thruster-control>b{font-size:.56rem}
+body.immersive .thruster-control label{margin:5px 0 1px;font-size:.49rem}
+body.immersive .thruster-control input{width:100%;height:12px;margin:1px 0;accent-color:var(--mint)}
+body.immersive .pilot-axis{flex:0 0 auto;display:grid;grid-template-columns:auto minmax(60px,1fr) auto minmax(60px,1fr);align-items:center;gap:3px 9px;margin-top:6px;padding:4px 6px}
+body.immersive .pilot-axis label{font-size:.49rem;white-space:nowrap}
+body.immersive .pilot-axis input{width:100%;height:12px;margin:0}
+body.immersive .board-footer{flex:0 0 auto;display:grid;grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr);gap:8px;margin-top:0;padding:5px 8px}
+body.immersive .tower-compact p{min-height:0;margin:3px 0;font-size:.57rem;line-height:1.25}
+body.immersive .telemetry{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;align-content:center}
+body.immersive .telemetry span{font-size:.43rem}
+body.immersive .board-actions{flex:0 0 auto;display:flex;justify-content:flex-end;gap:5px;padding-top:0}
+body.immersive .board-actions .ghostbtn{padding:4px 7px;font-size:.45rem}
+body.immersive .cockpit-bottom{flex:0 0 30px;min-height:30px;padding:4px 18px}
+@media(max-width:900px){
+ body.immersive .board-grid{grid-template-columns:minmax(230px,.8fr) minmax(0,1.2fr)}
+ body.immersive .board-footer{grid-template-columns:1fr}
+ body.immersive .tower-compact{display:none}
+}
+@media(max-width:650px){
+ body.immersive .cockpit-main.cockpit-layout{gap:4px;padding:4px 10px}
+ body.immersive .cockpit-forward{flex-basis:30%;padding:4px}
+ body.immersive .window-header{font-size:.4rem}
+ body.immersive .hud-top,body.immersive .hud-bottom{font-size:.39rem}
+ body.immersive .board-grid{grid-template-columns:minmax(120px,.72fr) minmax(0,1.28fr);gap:4px}
+ body.immersive .board-plan{padding:4px}
+ body.immersive .board-plan>svg{height:clamp(78px,13vh,112px);max-height:15vh}
+ body.immersive .attitude-views{gap:3px;margin-top:2px}
+ body.immersive .attitude-view{padding:2px}
+ body.immersive .attitude-title{font-size:.36rem}
+ body.immersive .attitude-view svg{height:clamp(30px,5vh,44px)}
+ body.immersive .attitude-controls{grid-template-columns:auto minmax(28px,1fr);gap:1px 4px;margin-top:2px}
+ body.immersive .attitude-controls label{font-size:.36rem}
+ body.immersive .attitude-controls input{height:8px}
+ body.immersive .plan-readouts{display:none}
+ body.immersive .landing-control{display:none}
+ body.immersive .board-controls{padding:4px}
+ body.immersive .thruster-grid{gap:3px}
+ body.immersive .thruster-control{padding:3px}
+ body.immersive .thruster-control>b{font-size:.4rem}
+ body.immersive .thruster-control label{font-size:.36rem;margin:2px 0 0}
+ body.immersive .thruster-control input{height:8px}
+ body.immersive .pilot-axis{grid-template-columns:auto minmax(25px,1fr);gap:1px 4px;margin-top:2px;padding:2px}
+ body.immersive .pilot-axis label{font-size:.36rem}
+ body.immersive .pilot-axis input{height:8px}
+ body.immersive .board-heading strong{font-size:.56rem}
+ body.immersive .board-heading .screen-label{font-size:.4rem}
+ body.immersive .autopilot-strip{padding:3px 5px}
+ body.immersive .autopilot-strip b{font-size:.4rem}
+ body.immersive .autopilot-strip small{font-size:.36rem}
+ body.immersive .autopilot-strip .actionbtn{font-size:.38rem;padding:4px 5px}
+ body.immersive .board-footer{display:none}
+ body.immersive .board-actions{display:none}
+ body.immersive .cockpit-bottom{font-size:.43rem}
+}
+@media(max-height:700px){
+ body.immersive .cockpit-main.cockpit-layout{gap:4px;padding-top:4px;padding-bottom:4px}
+ body.immersive .cockpit-forward{flex-basis:30%}
+ body.immersive .board-plan>svg{height:15vh}
+ body.immersive .attitude-view svg{height:5vh}
+ body.immersive .pilot-board{gap:3px;padding:4px}
+ body.immersive .thruster-control{padding:3px 5px}
+ body.immersive .board-actions .ghostbtn{padding:3px 5px}
+}
+@media(prefers-reduced-motion:reduce){body.immersive .flight-screen:before{background:none}}
