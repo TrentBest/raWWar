@@ -53,7 +53,6 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  const render=()=>{
   const laneWidth=progress<70?520-progress*3:310-(progress-70)*5;
   const ratio=offset/Math.max(1,laneWidth/2);
-  el("shuttleGlyph").setAttribute("transform",`translate(${450+clamp(ratio,-1.5,1.5)*145} 390) rotate(${clamp(offset/12,-28,28)})`);
   el("speedReadout").textContent=Math.round(speed);
   el("altitudeReadout").textContent=Math.max(0,Math.round(altitude)).toLocaleString();
   el("offsetReadout").textContent=Math.round(offset);
