@@ -123,3 +123,8 @@ The browser prototype adds independent pitch and roll preview controls to demons
 The panoramic SVG uses a viewport-filling crop so the exterior fills the complete glazed area. At narrow or short display sizes, the composition compresses the attitude projections and secondary telemetry before shrinking the exterior window into a central inset. Actual browser/device testing remains required to confirm all viewport breakpoints.
 
 The plan-view instrument also exposes a yaw preview: rotating the vessel about its vertical axis changes the bow direction in the top projection. The pitch, yaw, and roll previews are independent visual demonstrations and are not yet coupled into physical dynamics.
+
+
+## Side-mounted propulsion and enlarged viewport
+
+The forward pressure window now receives approximately 42% of the cockpit's main vertical area, subject to the available viewport height. The lower flight deck places the attitude/orientation cluster in the center, with the two port thruster controls on its left and the two starboard thruster controls on its right. Each thruster retains independent thrust and gimbal-angle inputs. Master throttle and lateral-vector controls sit beneath the central instrument cluster. Narrow displays reflow the orientation cluster above the two propulsion banks rather than making the side controls unusably narrow.
