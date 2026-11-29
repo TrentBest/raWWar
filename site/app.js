@@ -84,6 +84,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   if(el("busVoltage"))el("busVoltage").textContent=Math.round(820-heat*90)+" V";
   if(el("busCurrent"))el("busCurrent").textContent=Math.round(42+thrusters.reduce((s,c)=>s+Number(c.value),0)*.18)+" A";
   if(el("landingPadStatus"))el("landingPadStatus").textContent=padsDeployed?"PADS DEPLOYED · LOCKS VERIFIED":"PADS STOWED · DEPLOYMENT READY";
+  if(el("landingPads"))el("landingPads").setAttribute("opacity",padsDeployed?"1":"0");
   if(el("deployPadsButton"))el("deployPadsButton").textContent=padsDeployed?"RETRACT LANDING PADS":"DEPLOY LANDING PADS";
   if(el("autopilotStatus"))el("autopilotStatus").textContent=autopilot?"ENGAGED · CORRIDOR HOLD ACTIVE":"STANDBY · PILOT HAS CONTROL";
   if(el("autopilotButton")){el("autopilotButton").textContent=autopilot?"DISENGAGE AUTOPILOT":"ENGAGE AUTOPILOT";el("autopilotButton").setAttribute("aria-pressed",String(autopilot));el("autopilotButton").parentElement.classList.toggle("engaged",autopilot);}
