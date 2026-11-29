@@ -45,8 +45,8 @@
    <div class="board-heading"><div><span class="screen-label">PRIMARY FLIGHT CONTROL / INTEGRATED PILOT STATION</span><strong>SHUTTLE SYSTEMS</strong></div><span class="board-status"><i class="led"></i> SYSTEMS NOMINAL</span></div>
    <div class="autopilot-strip"><div><b>AUTOPILOT</b><small id="autopilotStatus">STANDBY · PILOT HAS CONTROL</small></div><button class="actionbtn primary" id="autopilotButton" aria-pressed="false">ENGAGE AUTOPILOT</button></div>
    <div class="board-grid">
-    <div class="board-plan"><div class="screen-label">SHUTTLE / PLAN VIEW · BOW ↑</div>
-     <svg viewBox="0 0 420 250" role="img" aria-label="Top-down shuttle plan with four individually controlled gimballed thrusters">
+    <div class="board-plan"><div class="screen-label">SHUTTLE / PLAN VIEW · BOW ↑ · GIMBALS STEER</div>
+     <svg viewBox="0 0 420 250" role="img" aria-label="Top-down shuttle plan with four independently steerable gimballed thrusters">
       <defs><linearGradient id="hullMetal" x2="1" y2="1"><stop stop-color="#47636a"/><stop offset=".5" stop-color="#182c34"/><stop offset="1" stop-color="#0a151b"/></linearGradient></defs>
       <path d="M210 15 L238 62 L330 104 L306 210 L210 232 L114 210 L90 104 L182 62Z" fill="url(#hullMetal)" stroke="#9bbeb4" stroke-width="2"/>
       <path d="M210 22V222M106 112H314" stroke="#80a99d" stroke-opacity=".5" stroke-dasharray="5 6"/>
@@ -65,10 +65,10 @@
     <div class="board-controls">
      <div class="screen-label">PROPULSION / INDEPENDENT THRUSTER CONTROL</div>
      <div class="thruster-grid">
-      <div class="thruster-control"><b>01 · PORT AFT</b><label for="thruster1">THRUST <output id="thruster1Value">35%</output></label><input id="thruster1" type="range" min="0" max="100" value="35"><label for="gimbal1">ROTATION <output id="gimbal1Value">0°</output></label><input id="gimbal1" type="range" min="-35" max="35" value="0"></div>
-      <div class="thruster-control"><b>02 · STARBOARD AFT</b><label for="thruster2">THRUST <output id="thruster2Value">35%</output></label><input id="thruster2" type="range" min="0" max="100" value="35"><label for="gimbal2">ROTATION <output id="gimbal2Value">0°</output></label><input id="gimbal2" type="range" min="-35" max="35" value="0"></div>
-      <div class="thruster-control"><b>03 · PORT FORWARD</b><label for="thruster3">THRUST <output id="thruster3Value">35%</output></label><input id="thruster3" type="range" min="0" max="100" value="35"><label for="gimbal3">ROTATION <output id="gimbal3Value">0°</output></label><input id="gimbal3" type="range" min="-35" max="35" value="0"></div>
-      <div class="thruster-control"><b>04 · STARBOARD FORWARD</b><label for="thruster4">THRUST <output id="thruster4Value">35%</output></label><input id="thruster4" type="range" min="0" max="100" value="35"><label for="gimbal4">ROTATION <output id="gimbal4Value">0°</output></label><input id="gimbal4" type="range" min="-35" max="35" value="0"></div>
+      <div class="thruster-control"><b>01 · PORT AFT</b><label for="thruster1">THRUST <output id="thruster1Value">35%</output></label><input id="thruster1" type="range" min="0" max="100" value="35"><label for="gimbal1">GIMBAL ANGLE <output id="gimbal1Value">0°</output></label><input id="gimbal1" type="range" min="-35" max="35" value="0"></div>
+      <div class="thruster-control"><b>02 · STARBOARD AFT</b><label for="thruster2">THRUST <output id="thruster2Value">35%</output></label><input id="thruster2" type="range" min="0" max="100" value="35"><label for="gimbal2">GIMBAL ANGLE <output id="gimbal2Value">0°</output></label><input id="gimbal2" type="range" min="-35" max="35" value="0"></div>
+      <div class="thruster-control"><b>03 · PORT FORWARD</b><label for="thruster3">THRUST <output id="thruster3Value">35%</output></label><input id="thruster3" type="range" min="0" max="100" value="35"><label for="gimbal3">GIMBAL ANGLE <output id="gimbal3Value">0°</output></label><input id="gimbal3" type="range" min="-35" max="35" value="0"></div>
+      <div class="thruster-control"><b>04 · STARBOARD FORWARD</b><label for="thruster4">THRUST <output id="thruster4Value">35%</output></label><input id="thruster4" type="range" min="0" max="100" value="35"><label for="gimbal4">GIMBAL ANGLE <output id="gimbal4Value">0°</output></label><input id="gimbal4" type="range" min="-35" max="35" value="0"></div>
      </div>
      <div class="pilot-axis"><label for="throttle">MASTER THROTTLE <output id="throttleValue">58%</output></label><input id="throttle" type="range" min="0" max="100" value="58"><label for="heading">LATERAL VECTOR <output id="headingValue">CENTER</output></label><input id="heading" type="range" min="-100" max="100" value="0"></div>
     </div>
