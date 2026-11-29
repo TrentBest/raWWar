@@ -45,9 +45,10 @@
    <div class="board-heading"><div><span class="screen-label">PRIMARY FLIGHT CONTROL / INTEGRATED PILOT STATION</span><strong>SHUTTLE SYSTEMS</strong></div><span class="board-status"><i class="led"></i> SYSTEMS NOMINAL</span></div>
    <div class="autopilot-strip"><div><b>AUTOPILOT</b><small id="autopilotStatus">STANDBY · PILOT HAS CONTROL</small></div><button class="actionbtn primary" id="autopilotButton" aria-pressed="false">ENGAGE AUTOPILOT</button></div>
    <div class="board-grid">
-    <div class="board-plan"><div class="screen-label">SHUTTLE / PLAN VIEW · BOW ↑ · GIMBALS STEER</div>
+    <div class="board-plan"><div class="screen-label">SHUTTLE / PLAN VIEW · YAW · BOW ↑ <output id="yawValue">0°</output></div>
      <svg viewBox="0 0 420 250" role="img" aria-label="Top-down shuttle plan with four independently steerable gimballed thrusters">
       <defs><linearGradient id="hullMetal" x2="1" y2="1"><stop stop-color="#47636a"/><stop offset=".5" stop-color="#182c34"/><stop offset="1" stop-color="#0a151b"/></linearGradient></defs>
+      <g id="planCraft" transform="rotate(0 210 125)">
       <path d="M210 15 L238 62 L330 104 L306 210 L210 232 L114 210 L90 104 L182 62Z" fill="url(#hullMetal)" stroke="#9bbeb4" stroke-width="2"/>
       <path d="M210 22V222M106 112H314" stroke="#80a99d" stroke-opacity=".5" stroke-dasharray="5 6"/>
       <g id="landingPads" opacity="0" stroke="#e8bd78" stroke-width="4" fill="#e8bd78"><path d="M118 120L66 145M302 120L354 145M118 190L66 215M302 190L354 215" fill="none" stroke-linecap="round"/><circle cx="62" cy="147" r="8"/><circle cx="358" cy="147" r="8"/><circle cx="62" cy="217" r="8"/><circle cx="358" cy="217" r="8"/></g>
@@ -59,7 +60,8 @@
       <g id="nozzle-port-b" transform="translate(113 185)"><path d="M-13 -7L-10 13M13 -7L10 13" fill="none" stroke="#d5e8dd" stroke-width="2.5" stroke-linecap="round"/><circle cx="-13" cy="-7" r="2.5" fill="#e8bd78"/><circle cx="13" cy="-7" r="2.5" fill="#e8bd78"/><rect x="-10" y="-8" width="20" height="25" rx="4" fill="#718d86" stroke="#d5e8dd"/><path id="flame-port-b" d="M-6 17L0 54L6 17Z" fill="#ff9b5c" opacity=".35"/></g>
       <g id="nozzle-starboard-b" transform="translate(307 185)"><path d="M-13 -7L-10 13M13 -7L10 13" fill="none" stroke="#d5e8dd" stroke-width="2.5" stroke-linecap="round"/><circle cx="-13" cy="-7" r="2.5" fill="#e8bd78"/><circle cx="13" cy="-7" r="2.5" fill="#e8bd78"/><rect x="-10" y="-8" width="20" height="25" rx="4" fill="#718d86" stroke="#d5e8dd"/><path id="flame-starboard-b" d="M-6 17L0 54L6 17Z" fill="#ff9b5c" opacity=".35"/></g>
       <g fill="#c9e3d8" font-family="monospace" font-size="10"><text x="210" y="10" text-anchor="middle">BOW</text><text x="210" y="246" text-anchor="middle">STERN</text></g>
-     </svg>
+           </g>
+</svg>
      <div class="attitude-views" aria-label="Live shuttle attitude views">
       <div class="attitude-view">
        <div class="attitude-title">SIDE / PITCH <output id="pitchValue">0°</output></div>
@@ -87,6 +89,7 @@
       </div>
      </div>
      <div class="attitude-controls">
+      <label for="yawControl">YAW PREVIEW <output id="yawControlValue">0°</output></label><input id="yawControl" type="range" min="-45" max="45" value="0">
       <label for="pitchControl">PITCH PREVIEW <output id="pitchControlValue">0°</output></label><input id="pitchControl" type="range" min="-25" max="25" value="0">
       <label for="rollControl">ROLL PREVIEW <output id="rollControlValue">0°</output></label><input id="rollControl" type="range" min="-35" max="35" value="0">
      </div>
