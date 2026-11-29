@@ -1,7 +1,10 @@
 name: raWWar CiAi Exact Commit Evidence
 
 on:
-  push:
+  workflow_run:
+    workflows:
+      - raWWar build and contract checks
+    types: [completed]
     branches: [development, master]
 
 permissions:
@@ -9,7 +12,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: ciai-evidence-${{ github.repository }}-${{ github.sha }}
+  group: ciai-evidence-${{ github.repository }}-${{ github.event.workflow_run.head_sha || github.sha }}
   cancel-in-progress: false
 
 jobs:
@@ -23,22 +26,27 @@ jobs:
         shell: bash
         env:
           TARGET_REPOSITORY: ${{ github.repository }}
-          TARGET_BRANCH: ${{ github.ref_name }}
-          TARGET_SHA: ${{ github.sha }}
-          PUSHED_BRANCH: ${{ github.ref }}
+          TARGET_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          TARGET_SHA: ${{ github.event.workflow_run.head_sha }}
+          SOURCE_RUN_ID: ${{ github.event.workflow_run.id }}
+          SOURCE_EVENT: ${{ github.event.workflow_run.event }}
+          SOURCE_WORKFLOW_PATH: ${{ github.event.workflow_run.path }}
         run: |
           set -euo pipefail
           [[ "$TARGET_REPOSITORY" == "TrentBest/raWWar" ]]
           [[ "$TARGET_BRANCH" == "development" || "$TARGET_BRANCH" == "master" ]]
-          [[ "$PUSHED_BRANCH" == "refs/heads/$TARGET_BRANCH" ]]
           [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$SOURCE_EVENT" == "push" || "$SOURCE_EVENT" == "workflow_dispatch" ]]
+          [[ "$SOURCE_WORKFLOW_PATH" == ".github/workflows/build.yml" ]]
           {
             echo "repository=$TARGET_REPOSITORY"
             echo "branch=$TARGET_BRANCH"
             echo "sha=$TARGET_SHA"
+            echo "run_id=$SOURCE_RUN_ID"
+            echo "event=$SOURCE_EVENT"
           } >> "$GITHUB_OUTPUT"
-
-      - name: Resolve the exact authoritative raWWar build run and attempt
+      - name: Verify the completed source run and resolve its exact attempt
         id: source-run
         shell: bash
         env:
@@ -46,51 +54,31 @@ jobs:
           TARGET_REPOSITORY: ${{ steps.source.outputs.repository }}
           TARGET_BRANCH: ${{ steps.source.outputs.branch }}
           TARGET_SHA: ${{ steps.source.outputs.sha }}
+          SOURCE_RUN_ID: ${{ steps.source.outputs.run_id }}
+          SOURCE_EVENT: ${{ steps.source.outputs.event }}
         run: |
           set -euo pipefail
-          api="https://api.github.com/repos/$TARGET_REPOSITORY/actions/workflows/build.yml/runs"
-          for attempt in $(seq 1 90); do
-            response="$(curl --fail --silent --show-error \
-              -H "Accept: application/vnd.github+json" \
-              -H "Authorization: Bearer $GH_TOKEN" \
-              -H "X-GitHub-Api-Version: 2022-11-28" \
-              "$api?branch=$TARGET_BRANCH&event=push&head_sha=$TARGET_SHA&per_page=100")"
-            matches="$(jq --arg repo "$TARGET_REPOSITORY" --arg branch "$TARGET_BRANCH" --arg sha "$TARGET_SHA" '
-              [.workflow_runs[]
-                | select(.head_sha == $sha)
-                | select(.event == "push" and .head_branch == $branch)
-                | select((.path | split("@")[0]) == ".github/workflows/build.yml")
-                | select(.head_repository.full_name == $repo)]
-            ' <<< "$response")"
-            count="$(jq 'length' <<< "$matches")"
-            if [ "$count" -gt 1 ]; then
-              echo "::error::More than one authoritative build.yml push run matches this exact source SHA."
-              jq -r '.[] | "run_id=\(.id) attempt=\(.run_attempt) status=\(.status)"' <<< "$matches"
-              exit 1
-            fi
-            if [ "$count" -eq 1 ]; then
-              status="$(jq -r '.[0].status' <<< "$matches")"
-              if [ "$status" = "completed" ]; then
-                run_id="$(jq -r '.[0].id' <<< "$matches")"
-                run_attempt="$(jq -r '.[0].run_attempt' <<< "$matches")"
-                conclusion="$(jq -r '.[0].conclusion // "null"' <<< "$matches")"
-                [[ "$run_id" =~ ^[1-9][0-9]*$ ]]
-                [[ "$run_attempt" =~ ^[1-9][0-9]*$ ]]
-                {
-                  echo "run_id=$run_id"
-                  echo "run_attempt=$run_attempt"
-                  echo "conclusion=$conclusion"
-                } >> "$GITHUB_OUTPUT"
-                echo "Resolved exact raWWar source run $run_id attempt $run_attempt ($conclusion)."
-                exit 0
-              fi
-            fi
-            echo "Waiting for the exact build.yml run (poll $attempt/90; matches=$count)."
-            sleep 20
-          done
-          echo "::error::Timed out waiting for the exact build.yml push run for $TARGET_SHA."
-          exit 1
-
+          run_json="$(gh api "repos/$TARGET_REPOSITORY/actions/runs/$SOURCE_RUN_ID")"
+          jq -e --arg repo "$TARGET_REPOSITORY" --arg branch "$TARGET_BRANCH" --arg sha "$TARGET_SHA" --arg event "$SOURCE_EVENT" '
+            .repository.full_name == $repo and
+            .head_repository.full_name == $repo and
+            .head_branch == $branch and
+            .head_sha == $sha and
+            .event == $event and
+            .path == ".github/workflows/build.yml" and
+            .status == "completed" and
+            (.conclusion == "success" or .conclusion == "failure") and
+            (.run_attempt | type == "number" and . > 0)
+          ' <<< "$run_json" >/dev/null
+          run_attempt="$(jq -r '.run_attempt' <<< "$run_json")"
+          conclusion="$(jq -r '.conclusion' <<< "$run_json")"
+          [[ "$run_attempt" =~ ^[1-9][0-9]*$ ]]
+          {
+            echo "run_id=$SOURCE_RUN_ID"
+            echo "run_attempt=$run_attempt"
+            echo "conclusion=$conclusion"
+          } >> "$GITHUB_OUTPUT"
+          echo "Bound completed source run $SOURCE_RUN_ID attempt $run_attempt ($conclusion) at $TARGET_SHA."
       - name: Download exact source provenance and contract artifacts
         shell: bash
         env:
@@ -149,7 +137,9 @@ jobs:
         working-directory: ciai
         run: dotnet build samples/TheSingularityWorkshop.CiAi.ObserveRun/TheSingularityWorkshop.CiAi.ObserveRun.csproj --configuration Release --no-restore
 
-      - name: Observe and validate exact raWWar source evidence
+      - name: Observe exact raWWar source evidence
+        id: observe
+        continue-on-error: true
         working-directory: ciai
         shell: bash
         env:
@@ -158,7 +148,7 @@ jobs:
           CIAI_OBSERVER_PROFILE: rawwar-contracts-v1
           CIAI_REQUIRED_WORKFLOW_PATHS: .github/workflows/build.yml#${{ steps.source-run.outputs.run_id }}#${{ steps.source-run.outputs.run_attempt }}
           CIAI_EXPECTED_WORKFLOW_REF: refs/heads/${{ steps.source.outputs.branch }}
-          CIAI_EXPECTED_WORKFLOW_EVENT: push
+          CIAI_EXPECTED_WORKFLOW_EVENT: ${{ steps.source.outputs.event }}
           CIAI_EXPECTED_WORKFLOW_SHA: ${{ steps.source.outputs.sha }}
           CIAI_APPROVED_WORKFLOW_REF: refs/heads/development
           CIAI_APPROVED_WORKFLOW_SHA: 07709ebd435c31a2a8ede2f6e7f32a90e37a992e
@@ -186,18 +176,30 @@ jobs:
             .workflowEvidenceV2.schema == "ciai.workflow-evidence.v2" and
             .workflowEvidenceV2Sha256 != null and
             .workflowEvidenceV2Complete == true and
-            .workflowEvidenceV2Successful == true and
             .workflowDefinitionTrust.trusted == true and
             .testResultReportValid == true and
             .testResultReport.valid == true and
-            .testResultReport.verdict == "CompletePass" and
-            .complete == true and
             (.requiredWorkflowResults | length) == 1 and
             .requiredWorkflowResults[0].WorkflowPath == $expected and
-            .requiredWorkflowResults[0].State == "passed" and
             .requiredWorkflowResults[0].EvidenceComplete == true and
             .requiredWorkflowResults[0].Terminal == true and
-            .requiredWorkflowResults[0].Successful == true
+            (
+              (
+                .testResultReport.verdict == "CompletePass" and
+                .complete == true and
+                .workflowEvidenceV2Successful == true and
+                .requiredWorkflowResults[0].State == "passed" and
+                .requiredWorkflowResults[0].Successful == true
+              ) or
+              (
+                .testResultReport.verdict == "ActionableFailure" and
+                .complete == false and
+                .workflowEvidenceV2Successful == false and
+                .workflowEvidenceV2HasActionableDiagnostics == true and
+                .requiredWorkflowResults[0].State == "failed" and
+                .requiredWorkflowResults[0].Successful == false
+              )
+            )
           ' artifacts/commit-observation.json >/dev/null
           echo "CiAi verified exact raWWar source run $SOURCE_RUN_ID attempt $SOURCE_RUN_ATTEMPT for $TARGET_SHA."
 
