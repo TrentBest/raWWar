@@ -31,7 +31,7 @@ Dimensions and positions are first-pass authoring values, not certified vehicle 
 
 ## Thruster control model
 
-Each thruster has independent commanded throttle (0–100%) and gimbal angle. The browser prototype exposes four independent throttle controls and visibly rotates each nozzle. A future vehicle-domain model must define thrust axis, maximum thrust, gimbal limits/rate, fuel/energy use, thermal limits, failure modes, and force/torque contribution. The current visitor flight exercise does not claim those forces are integrated into a rigid-body solution.
+Each thruster has independent commanded throttle (0–100%) and a steering gimbal angle. The gimbal pivots the nozzle left/right around its fixed mount axis relative to the chassis; it holds the commanded angle rather than continuously spinning. In the plan view, this is a wheel-steering-like yaw pivot, not rotation about the nozzle's own thrust axis. The browser prototype exposes four independent throttle controls and four held steering-angle controls. Each nozzle group pivots about its own fixed mount point in the plan view, so the visible change is left/right thrust-vector steering relative to the hull. A future vehicle-domain model must define thrust axis, maximum thrust, gimbal limits/rate, fuel/energy use, thermal limits, failure modes, and force/torque contribution. The current visitor flight exercise does not claim those forces are integrated into a rigid-body solution.
 
 ## Pilot station and viewport
 
@@ -89,3 +89,10 @@ The cockpit panels begin as unlit, dark physical surfaces. GUI and raw GUI conte
 - The current browser autopilot is a simple deterministic heuristic for the training exercise. It does not consume a Physics rigid-body trajectory.
 - The current heat envelope is a visual placeholder. Physics issue #65 tracks the real model and evidence required before calling it Physics-driven.
 - Renderer and Visualize remain integration targets. This browser SVG is not a Renderer frame, Visualize GPU execution, or a host-mounted world-space cockpit.
+
+
+## Cockpit screen-fit and visual direction
+
+The cockpit is composed as a single fixed-height pilot display: a compact framed forward window above one integrated console, with the viewport, autopilot, plan view, gimbal/thrust controls, mission control, and telemetry fitted within the available screen. The layout uses responsive compression rather than page-level scrolling. On narrow/mobile screens, secondary tower telemetry and nonessential action rows are suppressed before the primary controls are removed.
+
+Visual direction references reviewed: compact, framed forward cockpit glazing and tactile console proportions; dark industrial hull framing; restrained cyan/green HUD markings; and a legible central flight corridor. These are mood/composition references only—the implementation remains original SVG/CSS artwork rather than copied reference imagery.
