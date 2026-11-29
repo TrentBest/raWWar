@@ -33,9 +33,22 @@ Dimensions and positions are first-pass authoring values, not certified vehicle 
 
 Each thruster has independent commanded throttle (0–100%) and gimbal angle. The browser prototype exposes four independent throttle controls and visibly rotates each nozzle. A future vehicle-domain model must define thrust axis, maximum thrust, gimbal limits/rate, fuel/energy use, thermal limits, failure modes, and force/torque contribution. The current visitor flight exercise does not claim those forces are integrated into a rigid-body solution.
 
-## Viewport and exterior
+## Pilot station and viewport
 
-The forward viewport is a camera aperture into the exterior scene. The planet, atmospheric limb, clouds, terrain, approach platform, and re-entry envelope are exterior scene objects—not decorative wallpaper behind the cockpit. The camera is observer-relative; camera/view state is distinct from world transforms.
+The pilot occupies a single integrated cockpit station rather than facing a bank of disconnected screens.
+
+- The forward pressure window is deliberately smaller than a panoramic wall display and is framed by the surrounding hull.
+- The exterior planet, atmospheric limb, clouds, terrain, and approach platform are seen through that window.
+- The HUD is optically overlaid on the window. It communicates the permitted flight corridor, alignment, altitude, vertical speed, and thermal warnings without becoming a second physical screen.
+- The main control board sits below the window as one continuous console.
+- Its persistent plan view identifies the hull and all four thrusters. Each motor exposes independent thrust and gimbal/rotation controls.
+- Flight status includes speed, altitude, lateral offset, range, hull temperature, electrical bus voltage/current, and landing-system state.
+- Mission actions appear on the same board. Landing-pad deployment is an explicit control.
+- Engage/disengage autopilot remains visible immediately above the plan view. Manual flight remains available.
+
+The browser cockpit is an interaction/presentation prototype. Its autopilot is a deterministic training heuristic, not a certified guidance controller. Readouts that are not backed by Physics are illustrative state derived by the browser exercise.
+
+The planet, atmospheric limb, clouds, terrain, approach platform, and re-entry envelope are exterior scene objects—not decorative wallpaper behind the cockpit. The camera is observer-relative; camera/view state is distinct from world transforms.
 
 ## Renderer boundary
 
@@ -51,9 +64,11 @@ Renderer owns observer-relative representation and computational detail. Visuali
 
 ## Physics boundary
 
-Physics remains renderer-independent. It should receive vehicle state and physical parameters, calculate physical consequences, and publish state for observation. Re-entry heat, exhaust, and the thermal field must be driven by physical state once Physics exposes the required contracts. The current SVG heat envelope is a visual placeholder driven by the training exercise's speed/approach state, not a Physics result.
+Physics remains renderer-independent. It should receive vehicle state and physical parameters, calculate physical consequences, and publish state for observation.
 
-The existing Physics foundations do not yet establish an articulated four-thruster rigid-body vehicle or coupled atmospheric aerothermodynamics. Do not invent those capabilities in raWWar.
+The current SVG heat envelope and hull-temperature readout are **not Physics results**. They are prototype visual/readout values driven by the browser exercise. They must not be presented as real aerodynamic heating, shock-layer plasma, or material thermal response.
+
+The required cross-repository Physics work is tracked in [Physics issue #65: atmospheric-entry heating and vehicle thermal-envelope capability](https://github.com/TrentBest/TheSingularityWorkshop.Physics/issues/65). That work explicitly separates atmospheric-entry flow/heating, vehicle thermal response, and propulsion exhaust/plumes. It must reuse and extend verified Physics foundations, and coordinate with the deterministic world-stepper (#31) and articulated-mechanics (#1) dependencies. Do not invent those capabilities in raWWar.
 
 ## Dark surfaces and GUI composition
 
@@ -66,3 +81,11 @@ The cockpit panels begin as unlit, dark physical surfaces. GUI and raw GUI conte
 3. Establish the Visualize browser-capable adapter or AnyApp host path before claiming GPU presentation.
 4. Extend Physics with verified rigid-body, articulated-thruster, and thermal/aerodynamic contracts before calling the flames or heat field physically simulated.
 5. Mount GUI and raw GUI through the host's semantic surface attachment contract; keep the underlying surfaces dark when no content is attached.
+
+
+## Current browser cockpit implementation status
+
+- Implemented in the browser prototype: framed forward window, corridor HUD, one integrated pilot board, plan-view shuttle with four independently adjustable thrusters, master throttle/lateral vector, always-visible autopilot control, landing-pad deployment control, and status readouts.
+- The current browser autopilot is a simple deterministic heuristic for the training exercise. It does not consume a Physics rigid-body trajectory.
+- The current heat envelope is a visual placeholder. Physics issue #65 tracks the real model and evidence required before calling it Physics-driven.
+- Renderer and Visualize remain integration targets. This browser SVG is not a Renderer frame, Visualize GPU execution, or a host-mounted world-space cockpit.
