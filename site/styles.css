@@ -494,3 +494,44 @@ body.immersive #cinematicWorld>g{transition:opacity 1.15s ease}
  body.immersive .flight-screen.viewport-window{height:clamp(220px,34vh,340px)}
 }
 @media(prefers-reduced-motion:reduce){body.immersive #cinematicWorld>g{transition:none}}
+
+
+/* Fighter canopy presentation: the world fills the pilot's forward field of view. */
+body.immersive .cockpit-main.cockpit-layout{justify-content:flex-start;gap:clamp(5px,.8vh,10px);padding:clamp(5px,.7vh,9px) clamp(8px,1.5vw,22px)}
+body.immersive .cockpit-forward.fighter-canopy{position:relative;isolation:isolate;flex:0 0 55%;width:100%;max-width:none;margin:0;padding:clamp(8px,.9vw,14px);border:1px solid #536f70;border-radius:clamp(28px,5vw,76px) clamp(28px,5vw,76px) 12px 12px / 11% 11% 12px 12px;background:linear-gradient(180deg,#26383d 0,#0b171c 18%,#050b10 100%);box-shadow:inset 0 2px 0 #c3d7c533,inset 0 -22px 34px #000c,0 18px 50px #000c}
+body.immersive .fighter-canopy .window-header{flex:0 0 18px;padding:0 clamp(22px,5vw,76px) 4px;color:#b0c9be;font-size:.52rem}
+body.immersive .fighter-canopy .flight-screen.viewport-window{height:auto;min-height:0;flex:1 1 auto;width:100%;border:2px solid #1b3035;border-radius:clamp(35px,6vw,90px) clamp(35px,6vw,90px) 8px 8px / 14% 14% 8px 8px;box-shadow:inset 0 0 75px #0009,0 0 0 1px #8ba99a55,0 0 38px #5fc6b326}
+body.immersive .fighter-canopy .flight-screen:before{background:radial-gradient(ellipse at 50% 42%,transparent 35%,#02070b22 72%,#02070bd9 100%),linear-gradient(115deg,#d6fff00b,transparent 28%,transparent 72%,#d6fff008)}
+body.immersive .fighter-canopy .canopy-glass{position:absolute;z-index:4;pointer-events:none;inset:22px 0 0;opacity:.8}
+body.immersive .fighter-canopy .canopy-glass svg{display:block;width:100%;height:100%}
+body.immersive .fighter-canopy .window-hud{z-index:5;left:clamp(30px,5vw,78px);right:clamp(30px,5vw,78px);font-size:clamp(.46rem,.55vw,.58rem)}
+body.immersive .fighter-canopy .hud-top{top:34px}
+body.immersive .fighter-canopy .hud-bottom{bottom:18px}
+body.immersive .pilot-board{flex:1 1 0;min-height:0;border-color:#50666a;background:linear-gradient(160deg,#18282d,#071116 54%,#111e23);box-shadow:inset 0 1px #c1d9cc2b,inset 0 -8px 20px #000a,0 16px 42px #000b}
+body.immersive .board-grid{grid-template-columns:minmax(170px,.82fr) minmax(330px,1.35fr) minmax(170px,.82fr);gap:clamp(5px,.8vw,10px)}
+body.immersive .propulsion-bank .thruster-control{background:linear-gradient(145deg,#101e23,#071116);border-color:#314a50;box-shadow:inset 0 1px #b2d2c41a}
+body.immersive .board-plan{background:linear-gradient(145deg,#0a171d,#03090d);border-color:#3b555a}
+body.immersive .autopilot-strip{background:linear-gradient(90deg,#071116,#13242a);border-color:#4b6665}
+body.immersive .cockpit-top{background:linear-gradient(90deg,#071116,#15272b 50%,#071116);border-color:#49615f}
+body.immersive .cockpit-shell:before,body.immersive .cockpit-shell:after{width:clamp(8px,1.3vw,20px);background:linear-gradient(90deg,#020609,#34484a 42%,#091318);box-shadow:inset 0 0 10px #000,0 0 22px #0008}
+@media(max-width:1050px){
+ body.immersive .cockpit-forward.fighter-canopy{flex-basis:49%}
+ body.immersive .board-grid{grid-template-columns:minmax(145px,.78fr) minmax(260px,1.35fr) minmax(145px,.78fr)}
+ body.immersive .fighter-canopy .window-hud{left:28px;right:28px}
+}
+@media(max-width:760px){
+ body.immersive .cockpit-forward.fighter-canopy{flex-basis:42%;min-height:190px}
+ body.immersive .fighter-canopy .window-header{font-size:.4rem;padding-left:22px;padding-right:22px}
+ body.immersive .fighter-canopy .canopy-glass{inset:18px 0 0}
+ body.immersive .fighter-canopy .window-hud{left:22px;right:22px;font-size:.4rem}
+ body.immersive .board-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto}
+ body.immersive .board-plan{grid-column:1/-1;grid-row:1}
+ body.immersive .propulsion-port{grid-column:1;grid-row:2}
+ body.immersive .propulsion-starboard{grid-column:2;grid-row:2}
+}
+@media(max-height:760px){
+ body.immersive .cockpit-forward.fighter-canopy{flex-basis:47%}
+ body.immersive .fighter-canopy .window-header{flex-basis:15px}
+ body.immersive .board-plan>svg{height:clamp(88px,13vh,135px)}
+}
+@media(prefers-reduced-motion:reduce){body.immersive .fighter-canopy .flight-screen:before{background:none}}
