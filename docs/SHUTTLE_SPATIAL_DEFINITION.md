@@ -121,3 +121,5 @@ The vessel attitude presentation uses orthographic views with explicit aircraft-
 The browser prototype adds independent pitch and roll preview controls to demonstrate how those rotations appear in the side and rear projections. They are visualization controls only: they do not yet apply torques to a physical vehicle state or feed a Physics rigid-body solution. The existing lateral-vector and gimbal controls are likewise training-exercise inputs, not proof of integrated six-degree-of-freedom flight dynamics.
 
 The panoramic SVG uses a viewport-filling crop so the exterior fills the complete glazed area. At narrow or short display sizes, the composition compresses the attitude projections and secondary telemetry before shrinking the exterior window into a central inset. Actual browser/device testing remains required to confirm all viewport breakpoints.
+
+The plan-view instrument also exposes a yaw preview: rotating the vessel about its vertical axis changes the bow direction in the top projection. The pitch, yaw, and roll previews are independent visual demonstrations and are not yet coupled into physical dynamics.
