@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const views=["arrival","galaxy","factions","summons","soldier","world","archive","engineering"];
+const views=["arrival","pilot","galaxy","factions","summons","soldier","world","archive","engineering"];
 function go(name){views.forEach(v=>$("#view-"+v).classList.toggle("active",v===name));$$(".navitem").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#crumb").textContent=name.toUpperCase().replaceAll("-"," ");$("#rail").classList.remove("open");window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
 $$("[data-view]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
 $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
@@ -40,3 +40,79 @@ const terminal=$("#missionTerminal");const initial=terminal.innerHTML;
 const outcomes={comply:['[CHOICE / COMPLY]','The Commander proceeds. The immediate execution branch is avoided.','The summons continues toward the palace. The Empress\'s motive remains undisclosed.','[OPEN THREAD] What does the Empress need—and why now?'],refuse:['[CHOICE / REFUSE]','The guards raise their weapons. A warning is issued.','A three-second countdown begins. The Commander is executed.','[OUTCOME] The campaign ends here for this Commander.'],inspect:['[OBSERVATION / CITY]','Rain moves across the public square. Lightning reveals the palace facade.','Civilians and institutions occupy the space below. Their individual identities are not yet authored.','[OPEN THREAD] What does the city know that the Commander does not?']};
 $$("[data-choice]").forEach(b=>b.addEventListener("click",()=>{const lines=outcomes[b.dataset.choice];terminal.innerHTML=lines.map((x,i)=>'<div class="line '+(i===0?"stamp":i===3?"accent":"")+'">'+x+'</div>').join("")+'<div class="line muted">[SIMULATION STATUS] Narrative branch preview only. No game state was changed.</div>';terminal.scrollTop=terminal.scrollHeight;}));
 $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
+
+/* Browser pilot experience: deterministic visitor-facing training simulation. */
+(()=>{
+ const el=id=>document.getElementById(id);
+ if(!el("throttle"))return;
+ const throttle=el("throttle"),heading=el("heading");
+ let speed=180,offset=0,progress=0,altitude=1200,banking=0,landed=false,failed=false,recoveryUsed=false,last=0,raf=0;
+ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+ const say=(message,call)=>{el("towerMessage").textContent=message;el("towerCall").textContent=call;};
+ const limit=()=>progress<35?220:progress<70?150:85;
+ const render=()=>{
+  const laneWidth=progress<70?520-progress*3:310-(progress-70)*5;
+  const ratio=offset/Math.max(1,laneWidth/2);
+  el("shuttleGlyph").setAttribute("transform",`translate(${450+clamp(ratio,-1.5,1.5)*145} 390) rotate(${clamp(offset/12,-28,28)})`);
+  el("speedReadout").textContent=Math.round(speed);
+  el("altitudeReadout").textContent=Math.max(0,Math.round(altitude)).toLocaleString();
+  el("offsetReadout").textContent=Math.round(offset);
+  el("distanceReadout").textContent=Math.max(0,(12.4*(1-progress/100))).toFixed(1);
+  el("flightPhase").textContent=landed?"TOUCHDOWN CONFIRMED":failed?"APPROACH ABORTED":`FINAL APPROACH · ${(12.4*(1-progress/100)).toFixed(1)} KM`;
+  el("limitReadout").textContent=limit()+" m/s";
+  el("corridorReadout").textContent=Math.abs(offset)<laneWidth*.34?"NOMINAL":Math.abs(offset)<laneWidth*.5?"CAUTION":"BREACH";
+  el("gearReadout").textContent=progress>78?"DEPLOYED":"STOWED";
+  el("sceneStatus").textContent=Math.abs(offset)>laneWidth*.5?"FLIGHT LANE BREACH":speed>limit()?"OVERSPEED WARNING":"CORRIDOR NOMINAL";
+  el("throttleValue").textContent=throttle.value+"%";
+  el("headingValue").textContent=Number(heading.value)===0?"CENTER":(heading.value<0?"PORT ":"STARBOARD ")+Math.abs(heading.value)+"%";
+  el("portThrust").textContent=Math.round(35+Math.max(0,-Number(heading.value))*.55+banking*18)+"%";
+  el("starboardThrust").textContent=Math.round(35+Math.max(0,Number(heading.value))*.55+banking*18)+"%";
+  el("forwardThrust").textContent=throttle.value+"%";
+  el("gravityThrust").textContent=Math.round(34+progress*.25)+"%";
+  el("flightObjective").textContent=landed?"OBJECTIVE COMPLETE":failed?"RECOVERY REQUIRED":"OBJECTIVE: LAND WITHIN THE FLIGHT ENVELOPE";
+ };
+ const finish=success=>{
+  landed=success;failed=!success;
+  el("landingResult").hidden=false;
+  el("landingTitle").textContent=success?"Touchdown confirmed.":"Approach aborted.";
+  el("landingCopy").textContent=success?"The shuttle settles onto the platform. The tower confirms a safe landing. You made it home—and just experienced a small slice of the kind of systems-driven interaction raWWar wants to make possible.":"The landing envelope was exceeded. The tower pulled you off the approach before the shuttle could make a safe touchdown. Try again; the recovery vector is available.";
+  say(success?"Tower confirms touchdown. Nice flying, pilot.":"Tower has taken you off the approach. Stabilize and request a new vector.","FLIGHT CONTROL // "+(success?"LANDING CONFIRMED":"APPROACH ABORT"));
+  cancelAnimationFrame(raf);render();
+ };
+ const tick=t=>{
+  if(!last)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;
+  if(!landed&&!failed){
+   const target=Number(throttle.value)*2.65;
+   speed+=clamp(target-speed,-38*dt,24*dt);
+   if(banking>0){speed=Math.max(0,speed-72*dt);banking=Math.max(0,banking-dt);}
+   offset+=Number(heading.value)*1.55*dt;
+   progress+=Math.max(0,speed)/260*dt*5.2;
+   altitude=Math.max(0,1200-progress*12);
+   const width=progress<70?520-progress*3:310-(progress-70)*5;
+   if(Math.abs(offset)>width*.5){
+    say("Shuttle, you have left your assigned flight lane. Correct immediately. Tower is calculating an emergency recovery vector.","WARNING // FLIGHT LANE DEVIATION");
+    if(Math.abs(offset)>width*.82){failed=true;finish(false);}
+   }else if(speed>limit()+28){
+    say("You are above the speed envelope for this segment. Reduce thrust now or we will call you off.","WARNING // OVERSPEED");
+   }else if(progress>68&&speed>limit()){
+    say("Final approach speed is too high. Use a lateral bank to bleed velocity before the platform.","TOWER // REDUCE SPEED");
+   }else if(progress>78){
+    say("Landing gear is down. Keep the nose aligned. Small corrections only from here.","TOWER // LANDING CLEARANCE PENDING");
+   }
+   if(progress>=100){
+    if(speed>=28&&speed<=92&&Math.abs(offset)<95)finish(true);
+    else finish(false);
+   }
+   render();
+  }
+  if(!landed&&!failed)raf=requestAnimationFrame(tick);
+ };
+ const start=()=>{cancelAnimationFrame(raf);speed=180;offset=0;progress=0;altitude=1200;banking=0;landed=false;failed=false;recoveryUsed=false;last=0;throttle.value=58;heading.value=0;el("landingResult").hidden=true;el("vectorPanel").hidden=true;say("Shuttle, tower. You are cleared for final approach. Hold the centerline and begin reducing speed. We have you on scope.","TOWER // CLEARANCE GRANTED");render();raf=requestAnimationFrame(tick);};
+ throttle.addEventListener("input",render);heading.addEventListener("input",render);
+ el("bankButton").addEventListener("click",()=>{banking=2.1;heading.value=String(clamp(Number(heading.value),-25,25));say("Bank maneuver acknowledged. Lateral thrusters are bleeding off forward velocity. Recover to centerline when speed is inside the envelope.","MANEUVER // BANK / SPEED BLEED");render();});
+ el("redirectButton").addEventListener("click",()=>{el("vectorPanel").hidden=!el("vectorPanel").hidden;});
+ el("closeVector").addEventListener("click",()=>el("vectorPanel").hidden=true);
+ el("recoverButton").addEventListener("click",()=>{offset=0;speed=Math.min(speed,135);progress=Math.max(0,progress-8);altitude=1200-progress*12;heading.value=0;banking=0;failed=false;landed=false;recoveryUsed=true;el("landingResult").hidden=true;say("Emergency maneuver Alpha Seven. Shuttle redirected to the pre-calculated recovery point. Re-enter the flight corridor and resume approach.","EMERGENCY // ALPHA SEVEN");render();if(!raf){last=0;raf=requestAnimationFrame(tick);}});
+ el("restartFlight").addEventListener("click",start);
+ start();
+})();
