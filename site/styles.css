@@ -440,3 +440,17 @@ body.immersive .guide-caution .guide-index{color:#e8bd78}
  body.immersive .guide-heading>p{margin-top:10px}
  body.immersive .guide-grid{grid-template-columns:1fr}
 }
+
+
+/* Active flight-director cues: illuminate the actual control the current training state calls for. */
+body.immersive .board-heading-actions{display:flex;align-items:center;gap:10px}
+body.immersive .voice-toggle{font-size:.52rem;padding:5px 9px;white-space:nowrap}
+body.immersive .pilot-cue-panel{margin-top:7px;padding:7px 10px;border-left:3px solid #69c9a5;background:rgba(36,92,72,.16)}
+body.immersive .pilot-cue-panel>span{display:block;color:#8de0ba;font:600 .48rem var(--mono);letter-spacing:.1em}
+body.immersive .pilot-cue-panel p{margin:3px 0 0;color:#d7e8df;font-size:.68rem;line-height:1.35}
+body.immersive .pilot-cue-active{position:relative!important;z-index:2!important;border-color:#f2c66d!important;box-shadow:0 0 0 1px rgba(242,198,109,.72),0 0 18px rgba(242,198,109,.38)!important;animation:pilot-control-breathe 1.35s ease-in-out infinite}
+body.immersive button.pilot-cue-active{color:#fff2cf!important;background:linear-gradient(135deg,#785522,#3e321e)!important}
+body.immersive input.pilot-cue-active{accent-color:#f2c66d;filter:drop-shadow(0 0 5px rgba(242,198,109,.9))}
+@keyframes pilot-control-breathe{0%,100%{opacity:.72;filter:brightness(.92)}50%{opacity:1;filter:brightness(1.45)}}
+@media(prefers-reduced-motion:reduce){body.immersive .pilot-cue-active{animation:none;outline:2px solid #f2c66d;outline-offset:2px}}
+@media(max-width:650px){body.immersive .board-heading-actions{gap:4px}body.immersive .voice-toggle{font-size:.34rem;padding:3px 4px}body.immersive .pilot-cue-panel{display:none}}
