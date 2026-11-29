@@ -188,14 +188,17 @@ jobs:
 
   ciai-adp-build:
     name: CiAi reusable ADP build and evidence contract
-    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/ciai-repository.yml@760fa09073b1cce8d55e35fe850a6d3e68fcce91
+    uses: TrentBest/TheSingularityWorkshop.CiAi/.github/workflows/ciai-repository.yml@cc3c40e5b6aa844849753db0c8a47160eb0306ab
     with:
-      ciai-ref: 760fa09073b1cce8d55e35fe850a6d3e68fcce91
+      ciai-ref: cc3c40e5b6aa844849753db0c8a47160eb0306ab
       target-sha: ${{ github.event.pull_request.head.sha || github.sha }}
       solution-path: raWWar.sln
       test-project: tests/raWWar.ContractTests/raWWar.ContractTests.csproj
       test-mode: dotnet-run
       dotnet-version: 10.0.x
       build-configuration: Release
+    secrets:
+      CIAI_REPORT_ENDPOINT: ${{ secrets.CIAI_REPORT_ENDPOINT }}
+      CIAI_REPORT_TOKEN: ${{ secrets.CIAI_REPORT_TOKEN }}
     permissions:
       contents: read
