@@ -483,3 +483,14 @@ body.immersive .autopilot-strip.engaged~.master-flight-controls #throttle,
 body.immersive .autopilot-strip.engaged~.master-flight-controls #heading{accent-color:#e8bd78;filter:drop-shadow(0 0 5px #e8bd7880)}
 @media(max-width:760px){body.immersive .cockpit-forward{flex-basis:32%}body.immersive .master-flight-controls .pilot-axis{grid-template-columns:auto minmax(50px,1fr);gap:3px 8px}body.immersive .board-footer{padding:4px}}
 @media(max-height:760px){body.immersive .cockpit-forward{flex-basis:30%}body.immersive .board-plan>svg{height:clamp(92px,13vh,140px);max-height:15vh}body.immersive .attitude-view svg{height:clamp(34px,5vh,48px)}body.immersive .propulsion-bank .thruster-control input{height:16px}body.immersive .board-footer{padding:3px 6px}body.immersive .board-actions .ghostbtn{padding:4px 7px}}
+
+
+/* Make the forward window the dominant surface for the planetary arrival sequence. */
+body.immersive .cockpit-forward{flex-basis:42%;width:min(100%,1500px)}
+body.immersive .flight-screen.viewport-window{height:clamp(270px,38vh,480px)}
+body.immersive #cinematicWorld>g{transition:opacity 1.15s ease}
+@media(max-height:760px){
+ body.immersive .cockpit-forward{flex-basis:40%}
+ body.immersive .flight-screen.viewport-window{height:clamp(220px,34vh,340px)}
+}
+@media(prefers-reduced-motion:reduce){body.immersive #cinematicWorld>g{transition:none}}
