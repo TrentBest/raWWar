@@ -168,3 +168,12 @@ Voice callouts are opt-in through the cockpit's Voice Callouts control. When ena
 Important boundary: the current training model only changes trajectory through master throttle, lateral vector, and the scripted bank/speed-bleed action. Individual thruster throttle/gimbal controls and yaw/pitch/roll previews still do not affect the trajectory. They are therefore not falsely highlighted as corrective flight controls. When articulated propulsion and attitude are integrated with authoritative Physics state, the guidance layer can graduate to coordinated multi-control cues (for example, differential thrust plus a rotation) generated from actual force/torque and trajectory requirements.
 
 Landing-pad deployment is now an explicit pilot action in the training sequence, enabled from the approach gate and visually called out. It remains a training-state action, not a verified mechanical actuator model.
+
+
+## Demonstration autopilot and compact control deck
+
+The training autopilot now demonstrates a continuous landing profile rather than stepping between three fixed throttle presets. It eases the target speed from 180 m/s toward 65 m/s over the approach and continuously adjusts the lateral-vector slider to remove centreline error. The pilot can see both commanded controls move in real time. At the final-approach gate, the training autopilot deploys the landing pads and reports the action before continuing toward touchdown.
+
+The sequence is intentionally limited to controls that currently affect the training trajectory: master throttle and lateral vector. The four independent thruster sliders and yaw/pitch/roll previews remain manually operable visual demonstrations; the autopilot does not animate them as if they produced physical forces. The training autopilot is still a deterministic browser heuristic, not a Physics-backed guidance computer.
+
+The cockpit layout was tightened below the forward window. The main throttle and lateral-vector sliders now span the control deck and have larger tracks; propulsion sliders receive more height. The tower message, flight-director cue, telemetry, action row, and bottom objective strip use compact spacing so the freed display area is returned to the instruments rather than left empty.
