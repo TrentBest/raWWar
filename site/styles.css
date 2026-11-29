@@ -48,3 +48,34 @@ body.immersive .flight-console .tower:after{content:"";display:block;height:42px
 .panel-surface{height:58px;background:#010406;border:1px solid #14252c;box-shadow:inset 0 0 22px #000;position:relative;overflow:hidden}
 .panel-surface:after{content:"";position:absolute;inset:5px;border:1px solid #0a171d;opacity:.7}
 @media(max-width:600px){.panel-surface{height:38px}}
+
+/* Single-seat shuttle cockpit: one compact pressure window and one continuous pilot control board. */
+body.immersive .cockpit-shell{gap:0;background:linear-gradient(180deg,#101b20 0,#050b0f 35%,#080e12 100%);position:relative}
+body.immersive .cockpit-main.cockpit-layout{display:flex;flex-direction:column;gap:0;padding:clamp(10px,2vh,22px) clamp(12px,3vw,44px);overflow:auto}
+body.immersive .cockpit-forward{position:relative;width:min(100%,1100px);margin:0 auto 14px;padding:14px 18px 12px;background:linear-gradient(145deg,#27383d,#0a141a 28%,#17262b 70%,#050b0f);border:3px solid #34474b;border-radius:24px 24px 12px 12px;box-shadow:inset 0 0 0 2px #080e12,0 18px 40px #000b}
+body.immersive .window-header{display:flex;justify-content:space-between;font:.58rem var(--mono);letter-spacing:.13em;color:#8ca9a0;padding:0 8px 8px}
+body.immersive .flight-screen.viewport-window{height:clamp(210px,35vh,390px);border:7px solid #050a0d;border-radius:48% 48% 18px 18px / 18% 18% 12px 12px;overflow:hidden;box-shadow:inset 0 0 35px #000,0 0 0 2px #668077,0 0 28px #55a89522}
+body.immersive .flight-screen.viewport-window svg{height:100%;min-height:0;max-height:none;object-fit:cover}
+body.immersive .flight-screen:after{inset:8px;border-radius:inherit}
+body.immersive .window-hud{position:absolute;z-index:5;left:8%;right:8%;display:flex;justify-content:space-between;gap:12px;pointer-events:none;font:.58rem var(--mono);letter-spacing:.08em;color:#b8e8d8;text-shadow:0 1px 5px #001}
+body.immersive .hud-top{top:62px}.hud-bottom{bottom:30px;color:#91c7ba}
+body.immersive .window-hud b{color:#e6f8ed}
+body.immersive .cockpit-main .flight-instruments{display:none}
+body.immersive .pilot-board{width:100%;max-width:1500px;margin:0 auto;padding:clamp(12px,1.5vw,22px);background:linear-gradient(160deg,#1a292d,#0b1419 45%,#111d21);border:2px solid #35494b;border-radius:12px;box-shadow:inset 0 1px #78958b33,0 20px 50px #000a}
+.board-heading,.autopilot-strip,.board-footer,.board-actions,.landing-control{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.board-heading{padding-bottom:12px;border-bottom:1px solid #314449}.board-heading strong{display:block;font:700 .95rem var(--mono);letter-spacing:.12em;color:#d5e7dc}.board-status{font:.58rem var(--mono);color:#91b8a8}
+.autopilot-strip{margin:12px 0;padding:10px 14px;background:#071116;border:1px solid #456057;border-radius:5px}.autopilot-strip b,.landing-control b{display:block;font:.68rem var(--mono);letter-spacing:.12em;color:#d9e9df}.autopilot-strip small,.landing-control small{display:block;margin-top:4px;font:.56rem var(--mono);color:#8aa69d}
+.autopilot-strip .actionbtn{min-width:220px}.autopilot-strip.engaged{border-color:#73d5a8;box-shadow:0 0 20px #4acb9230}
+.board-grid{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.6fr);gap:12px}
+.board-plan,.board-controls{padding:12px;background:#050c10;border:1px solid #263a40;min-width:0}.board-plan svg{display:block;width:100%;height:210px}
+.plan-readouts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px 0;border-top:1px solid #263a40}.plan-readouts span,.telemetry span{font:.54rem var(--mono);color:#829d95}.plan-readouts b,.telemetry b{display:block;color:#bfe4d4;font-size:.7rem;margin-top:4px}
+.landing-control{padding:10px 0 0;border-top:1px solid #263a40}.landing-control .ghostbtn{font-size:.58rem}
+.thruster-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.thruster-control{padding:9px;background:#0a151a;border:1px solid #24383e}.thruster-control>b{font:.59rem var(--mono);color:#c0d7ce;letter-spacing:.08em}.thruster-control label,.pilot-axis label{display:flex;justify-content:space-between;margin:9px 0 3px;font:.53rem var(--mono);color:#8fa9a0}.thruster-control output,.pilot-axis output{color:#a9e5cb}.thruster-control input,.pilot-axis input{width:100%;accent-color:#79cdb0}
+.pilot-axis{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;padding:8px 10px;margin-top:8px;background:#081217;border:1px solid #263a40}
+.board-footer{align-items:stretch;margin-top:10px;padding:10px;background:#071116;border:1px solid #293c42}.tower-compact{flex:1;min-width:180px}.tower-compact p{margin:0 0 5px;color:#c5d8d0;font-size:.72rem;line-height:1.45}.tower-compact small{font:.54rem var(--mono);color:#d5b77f}.telemetry{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;align-content:center;min-width:48%}
+.board-actions{justify-content:flex-end;padding-top:10px}.board-actions .ghostbtn{font-size:.56rem}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+body.immersive .cockpit-bottom{display:none}body.immersive .cockpit-top{background:#0a1419;border-color:#34484b}
+body.immersive .flight-screen:before{border-radius:inherit}
+@media(max-width:850px){.board-grid{grid-template-columns:1fr}.board-plan svg{height:170px}.telemetry{min-width:0}.board-footer{flex-direction:column}}
+@media(max-width:560px){body.immersive .cockpit-forward{padding:9px 8px}.window-header{font-size:.48rem}.flight-screen.viewport-window{height:230px}.window-hud{font-size:.46rem!important;left:5%!important;right:5%!important}.hud-top{top:49px!important}.hud-bottom{bottom:24px!important}.thruster-grid{grid-template-columns:1fr 1fr}.autopilot-strip{align-items:flex-start}.autopilot-strip .actionbtn{min-width:0;font-size:.55rem;padding:10px 8px}.plan-readouts{grid-template-columns:1fr}.landing-control{align-items:flex-start;flex-direction:column}.telemetry{grid-template-columns:repeat(3,1fr)}.board-actions{flex-wrap:wrap;justify-content:flex-start}}
