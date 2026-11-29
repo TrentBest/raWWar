@@ -401,3 +401,42 @@ body.immersive .board-plan{grid-column:2;grid-row:1}
  body.immersive .propulsion-bank .thruster-control{padding:3px 5px}
  body.immersive .propulsion-bank .thruster-control input{height:9px}
 }
+
+
+/* Cockpit composition: wide outside view, with propulsion flanking the attitude instruments. */
+body.immersive .cockpit-forward{width:min(100%,1400px)}
+body.immersive .flight-screen.viewport-window{height:clamp(300px,48vh,620px)}
+body.immersive .board-grid{grid-template-columns:minmax(190px,.78fr) minmax(430px,1.65fr) minmax(190px,.78fr);align-items:stretch;gap:10px}
+body.immersive .board-plan{grid-column:2;grid-row:1}
+body.immersive .propulsion-port{grid-column:1;grid-row:1}
+body.immersive .propulsion-starboard{grid-column:3;grid-row:1}
+body.immersive .propulsion-bank .thruster-control{border-left:2px solid #4c7568}
+body.immersive .propulsion-starboard .thruster-control{border-left-color:#6d7180}
+body.immersive .flight-guide{width:min(100%,1400px);margin:22px auto 0;padding:clamp(16px,2vw,28px);background:linear-gradient(145deg,#101d22,#080f13);border:1px solid #30464a;border-radius:10px}
+body.immersive .guide-heading{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-bottom:16px;border-bottom:1px solid #30464a}
+body.immersive .guide-heading h2{margin:5px 0 0;color:#dcebe2;font-size:clamp(1.25rem,2vw,1.8rem)}
+body.immersive .guide-heading>p{max-width:620px;margin:0;color:#9eb5aa;font-size:.78rem;line-height:1.6}
+body.immersive .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+body.immersive .guide-card{padding:14px;background:#0a151a;border:1px solid #263a40}
+body.immersive .guide-index{color:#83cdb1;font: .55rem var(--mono);letter-spacing:.12em}
+body.immersive .guide-card h3{margin:8px 0;color:#d4e6dc;font-size:.9rem}
+body.immersive .guide-card p{margin:0;color:#9db2a9;font-size:.72rem;line-height:1.65}
+body.immersive .guide-card b{color:#c9e9d8}
+body.immersive .guide-caution{border-color:#725c3c}
+body.immersive .guide-caution .guide-index{color:#e8bd78}
+@media(max-width:1050px){
+ body.immersive .board-grid{grid-template-columns:minmax(150px,.8fr) minmax(280px,1.45fr) minmax(150px,.8fr);gap:6px}
+ body.immersive .flight-screen.viewport-window{height:clamp(280px,43vh,520px)}
+ body.immersive .guide-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ body.immersive .cockpit-forward{flex-basis:auto}
+ body.immersive .flight-screen.viewport-window{height:clamp(260px,42vh,440px)}
+ body.immersive .board-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto}
+ body.immersive .board-plan{grid-column:1 / -1;grid-row:1}
+ body.immersive .propulsion-port{grid-column:1;grid-row:2}
+ body.immersive .propulsion-starboard{grid-column:2;grid-row:2}
+ body.immersive .guide-heading{display:block}
+ body.immersive .guide-heading>p{margin-top:10px}
+ body.immersive .guide-grid{grid-template-columns:1fr}
+}
