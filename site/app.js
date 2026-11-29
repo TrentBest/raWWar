@@ -70,6 +70,32 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  const say=(message,call)=>{el("towerMessage").textContent=message;el("towerCall").textContent=call;};
  const limit=()=>progress<35?220:progress<70?150:85;
  const smoothstep=t=>{const x=clamp(t,0,1);return x*x*(3-2*x);};
+ const blend=(p,a,b)=>smoothstep((p-a)/(b-a));
+ const sceneStage=p=>{
+  const stages=[["ORBITAL DESCENT",0],["ATMOSPHERIC ENTRY",18],["CLOUD BREAK",40],["TERRAIN ACQUIRED",60],["CITY FLYOVER",78],["SPACEPORT APPROACH",94]];
+  return stages.reduce((v,s)=>p>=s[1]?s[0]:v,"ORBITAL DESCENT");
+ };
+ const updateWorld=()=>{
+  const p=clamp(progress,0,100);
+  const weights=[
+   ["orbitLayer",1-blend(p,12,25)],
+   ["atmosphereLayer",blend(p,12,27)*(1-blend(p,36,48))],
+   ["cloudLayer",blend(p,34,49)*(1-blend(p,56,67))],
+   ["terrainLayer",blend(p,54,67)*(1-blend(p,75,84))],
+   ["cityLayer",blend(p,73,84)*(1-blend(p,91,97))],
+   ["spaceportLayer",blend(p,89,98)]
+  ];
+  weights.forEach(([id,value])=>el(id)?.setAttribute("opacity",String(value)));
+  const orbitScale=1+p*.004;
+  el("orbitLayer")?.setAttribute("transform",`translate(${450*(1-orbitScale)} ${470*(1-orbitScale)}) scale(${orbitScale})`);
+  el("atmosphereLayer")?.setAttribute("transform",`translate(0 ${(p-18)*-1.1}) scale(${1+Math.max(0,p-18)*.003} 1)`);
+  el("cloudLayer")?.setAttribute("transform",`translate(0 ${(p-40)*-1.5}) scale(${1+Math.max(0,p-40)*.004} 1)`);
+  el("terrainLayer")?.setAttribute("transform",`translate(0 ${(p-60)*-2.2}) scale(${1+Math.max(0,p-60)*.008} 1)`);
+  el("cityLayer")?.setAttribute("transform",`translate(0 ${(p-78)*-4}) scale(${1+Math.max(0,p-78)*.018} 1)`);
+  el("spaceportLayer")?.setAttribute("transform",`translate(0 ${(p-94)*-9}) scale(${1+Math.max(0,p-94)*.045} 1)`);
+  const stage=sceneStage(p);
+  if(el("flightPhase"))el("flightPhase").textContent=landed?"SPACEPORT TOUCHDOWN CONFIRMED":failed?"APPROACH ABORTED":stage+" · "+(12.4*(1-p/100)).toFixed(1)+" KM";
+ };
  const autopilotPhase=()=>{
   if(progress<22)return "PROFILE: STABILIZE / HOLD CENTERLINE";
   if(progress<58)return "PROFILE: CONTROLLED DECELERATION";
@@ -118,8 +144,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   if(el("pitchControlValue"))el("pitchControlValue").textContent=pitch+"°";
   if(el("rollControlValue"))el("rollControlValue").textContent=roll+"°";
   const heat=clamp((speed-95)/125,0,1)*clamp(progress/35,0,1);el("reentryHeatField").setAttribute("opacity",String(heat*.85));document.body.classList.toggle("entry-vibration",heat>.18);document.body.classList.toggle("severe-entry",heat>.68);
-  const scale=1+(progress/100)*.38;el("planetView").setAttribute("transform","translate("+(450*(1-scale))+" "+(338*(1-scale))+") scale("+scale+")");
-  el("landingPlatform").setAttribute("transform","translate(0 "+(-progress*1.4)+") scale("+(1+progress*.006)+" 1)");
+  updateWorld();
   el("flightObjective").textContent=landed?"OBJECTIVE COMPLETE":failed?"RECOVERY REQUIRED":"OBJECTIVE: LAND WITHIN THE FLIGHT ENVELOPE";
   if(el("hudAltitude"))el("hudAltitude").textContent=Math.max(0,Math.round(altitude)).toLocaleString()+" M";
   if(el("hudVertical"))el("hudVertical").textContent="-"+Math.round(speed*.1)+" M/S";
@@ -159,7 +184,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
    if(banking>0){speed=Math.max(0,speed-72*dt);banking=Math.max(0,banking-dt);}
    offset+=Number(heading.value)*1.55*dt;
    progress+=Math.max(0,speed)/260*dt*5.2;
-   altitude=Math.max(0,1200-progress*12);
+   altitude=Math.max(0,400000-progress*4000);
    const width=progress<70?520-progress*3:310-(progress-70)*5;
    if(Math.abs(offset)>width*.5){
     say("Shuttle, you have left your assigned flight lane. Correct immediately. Tower is calculating an emergency recovery vector.","WARNING // FLIGHT LANE DEVIATION");
@@ -172,14 +197,14 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
     say("Landing gear is down. Keep the nose aligned. Small corrections only from here.","TOWER // LANDING CLEARANCE PENDING");
    }
    if(progress>=100){
-    if(speed>=28&&speed<=92&&Math.abs(offset)<95)finish(true);
+    if(padsDeployed&&speed>=28&&speed<=92&&Math.abs(offset)<95)finish(true);
     else finish(false);
    }
    render();
   }
   if(!landed&&!failed)raf=requestAnimationFrame(tick);
  };
- const start=()=>{cancelAnimationFrame(raf);autopilot=false;padsDeployed=false;speed=180;offset=0;progress=0;altitude=1200;banking=0;landed=false;failed=false;recoveryUsed=false;last=0;throttle.value=58;heading.value=0;thrusters.forEach(control=>control.value=35);gimbals.forEach(control=>control.value=0);if(yawControl)yawControl.value=0;if(pitchControl)pitchControl.value=0;if(rollControl)rollControl.value=0;el("landingResult").hidden=true;el("vectorPanel").hidden=true;say("Shuttle, tower. You are cleared for final approach. Hold the centerline and begin reducing speed. We have you on scope.","TOWER // CLEARANCE GRANTED");render();raf=requestAnimationFrame(tick);};
+ const start=()=>{cancelAnimationFrame(raf);autopilot=false;padsDeployed=false;speed=180;offset=0;progress=0;altitude=400000;banking=0;landed=false;failed=false;recoveryUsed=false;last=0;throttle.value=58;heading.value=0;thrusters.forEach(control=>control.value=35);gimbals.forEach(control=>control.value=0);if(yawControl)yawControl.value=0;if(pitchControl)pitchControl.value=0;if(rollControl)rollControl.value=0;el("landingResult").hidden=true;el("vectorPanel").hidden=true;say("Shuttle, tower. You are cleared for final approach. Hold the centerline and begin reducing speed. We have you on scope.","TOWER // CLEARANCE GRANTED");render();raf=requestAnimationFrame(tick);};
  yawControl?.addEventListener("input",render);pitchControl?.addEventListener("input",render);rollControl?.addEventListener("input",render);
  throttle.addEventListener("input",render);heading.addEventListener("input",render);thrusters.forEach(control=>control.addEventListener("input",render));gimbals.forEach(control=>control.addEventListener("input",render));
  if(voiceButton)voiceButton.addEventListener("click",()=>{
@@ -197,7 +222,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  el("bankButton").addEventListener("click",()=>{banking=2.1;heading.value=String(clamp(Number(heading.value),-25,25));say("Bank maneuver acknowledged. Lateral thrusters are bleeding off forward velocity. Recover to centerline when speed is inside the envelope.","MANEUVER // BANK / SPEED BLEED");render();});
  el("redirectButton").addEventListener("click",()=>{el("vectorPanel").hidden=!el("vectorPanel").hidden;});
  el("closeVector").addEventListener("click",()=>el("vectorPanel").hidden=true);
- el("recoverButton").addEventListener("click",()=>{offset=0;speed=Math.min(speed,135);progress=Math.max(0,progress-8);altitude=1200-progress*12;heading.value=0;banking=0;failed=false;landed=false;recoveryUsed=true;el("landingResult").hidden=true;say("Emergency maneuver Alpha Seven. Shuttle redirected to the pre-calculated recovery point. Re-enter the flight corridor and resume approach.","EMERGENCY // ALPHA SEVEN");render();if(!raf){last=0;raf=requestAnimationFrame(tick);}});
+ el("recoverButton").addEventListener("click",()=>{offset=0;speed=Math.min(speed,135);progress=Math.max(0,progress-8);altitude=400000-progress*4000;heading.value=0;banking=0;failed=false;landed=false;recoveryUsed=true;el("landingResult").hidden=true;say("Emergency maneuver Alpha Seven. Shuttle redirected to the pre-calculated recovery point. Re-enter the flight corridor and resume approach.","EMERGENCY // ALPHA SEVEN");render();if(!raf){last=0;raf=requestAnimationFrame(tick);}});
  el("restartFlight").addEventListener("click",start);
  start();
 })();
