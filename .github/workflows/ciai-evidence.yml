@@ -164,6 +164,17 @@ jobs:
           mkdir -p artifacts
           dotnet run --project samples/TheSingularityWorkshop.CiAi.ObserveRun --configuration Release --no-build -- \
             "$TARGET_REPOSITORY" "$TARGET_SHA" artifacts/commit-observation.json
+
+      - name: Validate pass or actionable-failure evidence
+        working-directory: ciai
+        shell: bash
+        env:
+          TARGET_REPOSITORY: ${{ steps.source.outputs.repository }}
+          TARGET_SHA: ${{ steps.source.outputs.sha }}
+          SOURCE_RUN_ID: ${{ steps.source-run.outputs.run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ steps.source-run.outputs.run_attempt }}
+        run: |
+          set -euo pipefail
           expected=".github/workflows/build.yml#$SOURCE_RUN_ID#$SOURCE_RUN_ATTEMPT"
           jq -e --arg repo "$TARGET_REPOSITORY" --arg sha "$TARGET_SHA" --arg expected "$expected" '
             .schema == "ciai.commit-observation.v2" and
@@ -202,7 +213,6 @@ jobs:
             )
           ' artifacts/commit-observation.json >/dev/null
           echo "CiAi verified exact raWWar source run $SOURCE_RUN_ID attempt $SOURCE_RUN_ATTEMPT for $TARGET_SHA."
-
       - name: Retain JSON and Markdown evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
