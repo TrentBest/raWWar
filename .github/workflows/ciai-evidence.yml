@@ -38,7 +38,7 @@ jobs:
           [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]
           [[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]*$ ]]
           [[ "$SOURCE_EVENT" == "push" || "$SOURCE_EVENT" == "workflow_dispatch" ]]
-          [[ "$SOURCE_WORKFLOW_PATH" == ".github/workflows/build.yml" ]]
+          [[ "${SOURCE_WORKFLOW_PATH%%@*}" == ".github/workflows/build.yml" ]]
           {
             echo "repository=$TARGET_REPOSITORY"
             echo "branch=$TARGET_BRANCH"
@@ -65,7 +65,7 @@ jobs:
             .head_branch == $branch and
             .head_sha == $sha and
             .event == $event and
-            .path == ".github/workflows/build.yml" and
+            (.path | split("@")[0]) == ".github/workflows/build.yml" and
             .status == "completed" and
             (.conclusion == "success" or .conclusion == "failure") and
             (.run_attempt | type == "number" and . > 0)
