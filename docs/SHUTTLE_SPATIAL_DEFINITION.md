@@ -125,6 +125,27 @@ The panoramic SVG uses a viewport-filling crop so the exterior fills the complet
 The plan-view instrument also exposes a yaw preview: rotating the vessel about its vertical axis changes the bow direction in the top projection. The pitch, yaw, and roll previews are independent visual demonstrations and are not yet coupled into physical dynamics.
 
 
-## Side-mounted propulsion and enlarged viewport
+## Flanking propulsion controls, panoramic viewport, and instrument literacy
 
-The forward pressure window now receives approximately 42% of the cockpit's main vertical area, subject to the available viewport height. The lower flight deck places the attitude/orientation cluster in the center, with the two port thruster controls on its left and the two starboard thruster controls on its right. Each thruster retains independent thrust and gimbal-angle inputs. Master throttle and lateral-vector controls sit beneath the central instrument cluster. Narrow displays reflow the orientation cluster above the two propulsion banks rather than making the side controls unusably narrow.
+The forward pressure window is enlarged to approximately 48% of the available viewport height (bounded by responsive minimum and maximum sizes) and widened to the cockpit's full presentation width. The outside approach scene is the dominant visual surface; the HUD remains an overlay rather than a separate inset.
+
+The lower flight deck uses a three-column composition: port propulsion controls on the left, the central plan/attitude instrument group, and starboard propulsion controls on the right. The two attitude projections—side/pitch and rear/roll—remain grouped directly beneath the plan view. Master throttle and lateral-vector controls remain below the central group. Narrow displays reflow the central instrument group above the two propulsion banks.
+
+Thruster numbering follows the plan-view geometry with bow at the top:
+- 01: port forward (upper-left)
+- 02: starboard forward (upper-right)
+- 03: port aft (lower-left)
+- 04: starboard aft (lower-right)
+
+Port and starboard are defined from the pilot's forward-facing orientation. This keeps the control labels, nozzle SVG transforms, and visible hull positions in agreement.
+
+A flight-school guide now explains the forward window, speed/altitude/offset/range readouts, yaw/pitch/roll projections, thruster placement, and the actual behavior of the training model. It explicitly distinguishes calculated training values from presentation-only cues.
+
+Current behavior boundaries remain important:
+- Master throttle changes a scripted forward-speed target; lateral vector changes corridor offset.
+- The bank command temporarily reduces speed; the autopilot uses simple scripted throttle and lateral-vector targets.
+- Individual thruster thrust and gimbal controls currently animate the nozzle/flame visualization only. They do not yet generate physical force or torque.
+- Yaw, pitch, and roll controls rotate their respective projections only; they do not alter the simulated trajectory.
+- Thermal glow, hull temperature, bus voltage/current, and vibration are illustrative heuristics, not validated Physics outputs.
+
+This is a browser SVG/CSS training prototype, not a six-degree-of-freedom vehicle simulation. The next engineering step is to define each displayed quantity's source, units, and causal relationship, then connect propulsion and attitude controls to an authoritative rigid-body model only after the required Physics contracts exist. Actual browser/device testing remains required before claiming universal no-clipping behavior.
