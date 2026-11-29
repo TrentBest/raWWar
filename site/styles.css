@@ -79,3 +79,10 @@ body.immersive .cockpit-bottom{display:none}body.immersive .cockpit-top{backgrou
 body.immersive .flight-screen:before{border-radius:inherit}
 @media(max-width:850px){.board-grid{grid-template-columns:1fr}.board-plan svg{height:170px}.telemetry{min-width:0}.board-footer{flex-direction:column}}
 @media(max-width:560px){body.immersive .cockpit-forward{padding:9px 8px}.window-header{font-size:.48rem}.flight-screen.viewport-window{height:230px}.window-hud{font-size:.46rem!important;left:5%!important;right:5%!important}.hud-top{top:49px!important}.hud-bottom{bottom:24px!important}.thruster-grid{grid-template-columns:1fr 1fr}.autopilot-strip{align-items:flex-start}.autopilot-strip .actionbtn{min-width:0;font-size:.55rem;padding:10px 8px}.plan-readouts{grid-template-columns:1fr}.landing-control{align-items:flex-start;flex-direction:column}.telemetry{grid-template-columns:repeat(3,1fr)}.board-actions{flex-wrap:wrap;justify-content:flex-start}}
+
+/* Cinematic entry vibration is presentation-only until driven by Physics motion observations. */
+@keyframes entryRattle{0%{transform:translate3d(-.4px,.2px,0)}25%{transform:translate3d(.5px,-.3px,0)}50%{transform:translate3d(.2px,.45px,0)}75%{transform:translate3d(-.3px,-.35px,0)}100%{transform:translate3d(.4px,.1px,0)}}
+body.entry-vibration .cockpit-forward{animation:entryRattle .13s linear infinite}
+body.severe-entry .cockpit-forward{animation-duration:.075s;filter:drop-shadow(0 0 10px #e8793c22)}
+body.entry-vibration .flight-screen.viewport-window{box-shadow:inset 0 0 45px #000,0 0 0 2px #668077,0 0 34px #ff995533}
+@media(prefers-reduced-motion:reduce){body.entry-vibration .cockpit-forward{animation:none}}
