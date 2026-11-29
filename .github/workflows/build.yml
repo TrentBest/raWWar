@@ -2,7 +2,7 @@ name: raWWar build and contract checks
 
 on:
   push:
-    branches: [master, development]
+    branches: [master, development, 'adp/**']
   pull_request:
     branches: [master, development]
   workflow_dispatch:
