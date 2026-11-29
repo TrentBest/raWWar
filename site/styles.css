@@ -43,3 +43,8 @@ body.immersive .flight-console .tower,body.immersive .flight-console .control-ba
 body.immersive .flight-console .tower p{min-height:0;margin:0}
 body.immersive .flight-console .tower:after{content:"";display:block;height:42px;background:#020609;border:1px solid #17262c;box-shadow:inset 0 0 24px #000;margin-top:10px}
 @media(prefers-reduced-motion:reduce){#planetClouds{animation:none}}
+
+.panel-surfaces{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.panel-surface{height:58px;background:#010406;border:1px solid #14252c;box-shadow:inset 0 0 22px #000;position:relative;overflow:hidden}
+.panel-surface:after{content:"";position:absolute;inset:5px;border:1px solid #0a171d;opacity:.7}
+@media(max-width:600px){.panel-surface{height:38px}}
