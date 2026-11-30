@@ -5,6 +5,9 @@ on:
     branches: [development]
     paths:
       - "site/**"
+      - "samples/SoldierField/WebGpuRunner/**"
+      - "docs/images/soldier-field/**"
+      - "docs/SOLDIER_RENDERING_ROADMAP.md"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -28,10 +31,16 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Upload site artifact
+      - name: Assemble site and Soldier Field exhibit
+        run: |
+          mkdir -p _site/soldier-lab _site/images/soldier-field
+          cp -R site/. _site/
+          cp -R samples/SoldierField/WebGpuRunner/. _site/soldier-lab/
+          cp -R docs/images/soldier-field/. _site/images/soldier-field/
+      - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _site
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
