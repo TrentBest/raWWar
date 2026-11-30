@@ -1465,6 +1465,31 @@ Check(emergencyRelease.Accepted &&
       !emergencyRelease.After.InterfaceConnected &&
       !emergencyRelease.After.ControlRigRaised,
     "Emergency egress releases the occupant and rig without depending on station power");
+var postReleaseControl = emergencyRelease.After.TryApplyControl(
+    88, TheSingularityWorkshop.raWWar.Interaction.PilotInputSource.Desktop, pilotAxes);
+Check(!postReleaseControl.Accepted &&
+      postReleaseControl.BlockReason == TheSingularityWorkshop.raWWar.Interaction.PilotStationBlockReason.NoOccupant,
+    "Emergency release immediately revokes the former occupant's ability to command the station");
+var repeatedEmergencyRelease = emergencyRelease.After.TryEmergencyRelease();
+Check(!repeatedEmergencyRelease.Accepted &&
+      repeatedEmergencyRelease.BlockReason == TheSingularityWorkshop.raWWar.Interaction.PilotStationBlockReason.NoOccupant &&
+      repeatedEmergencyRelease.After == repeatedEmergencyRelease.Before,
+    "A repeated emergency release is an explicit no-op rather than a second state transition");
+var boundaryAxes = new TheSingularityWorkshop.raWWar.Interaction.PilotControlAxes(-1, 1, -1, 1);
+var boundaryInput = raisedPilot.After.TryApplyControl(
+    42, TheSingularityWorkshop.raWWar.Interaction.PilotInputSource.Accessibility, boundaryAxes);
+Check(boundaryInput.Accepted && boundaryInput.Request?.Axes == boundaryAxes,
+    "Inclusive normalized control boundaries and the accessibility input source are accepted");
+Check(raisedPilot.After.ControlsReady && raisedPilot.After.OccupantId == 42,
+    "Accepting pilot intent returns a request without mutating the immutable station state");
+var invalidStationIdentityRejected = false;
+try { _ = TheSingularityWorkshop.raWWar.Interaction.FighterPilotStation.Create(0); }
+catch (ArgumentOutOfRangeException) { invalidStationIdentityRejected = true; }
+Check(invalidStationIdentityRejected, "Station identity zero is rejected");
+var invalidOccupantIdentityRejected = false;
+try { _ = emptyPilotStation.TrySeat(0, fighterPilotQualified: true); }
+catch (ArgumentOutOfRangeException) { invalidOccupantIdentityRejected = true; }
+Check(invalidOccupantIdentityRejected, "Occupant identity zero is rejected");
 
 var damagedStation = TheSingularityWorkshop.raWWar.Interaction.FighterPilotStation.Create(9004, controlsIntact: false);
 var damagedSeated = damagedStation.TrySeat(101, fighterPilotQualified: true).After;
