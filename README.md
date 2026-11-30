@@ -221,7 +221,7 @@ Each example must say whether it is verified, source-shaped, or conceptual; name
 |---|---|
 | Type | Manifest-oriented game Experience |
 | Primary host direction | AnyApp first; MyVR and other manifestations follow |
-| Implementation baseline | .NET 8 |
+| Implementation baseline | .NET 10 |
 | Architecture | Experience domain + manifest + MicroBundles + FSM_COS composition + host |
 | Status | Active design and engineering; the end-to-end playable Experience is not yet complete |
 | License | See [LICENSE](LICENSE) |
