@@ -1,14 +1,32 @@
 # Fighter Pilot Action Slice — Station to World Consequence
 
-**Status:** Candidate design sketch / implementation gated on design readiness  
-**Scope:** raWWar only; no changes to Workshop dependencies or APIs  
+**Status:** Partially implemented station-readiness contract; aircraft motion and hosted presentation remain unimplemented  
+**Scope:** raWWar owns the pilot/vehicle experience; Physics owns physical state evolution  
 **Host direction:** AnyApp first; desktop and VR are manifestations of the same semantic procedure
 
 ## Purpose
 
-This document is a proposed vertical-slice sketch, not a statement that a `FighterPilotStation` implementation currently exists on the active branch. It must be reconciled with the canonical game-design documents and any creator decisions before implementation. The desired proof is a narrow causal chain from an authorized physical interaction to an authoritative aircraft-state change.
+This document tracks the first fighter-pilot vertical slice from an authorized physical interaction toward an authoritative aircraft-state change. The station readiness portion now exists in [`FighterPilotStation.cs`](../src/raWWar/Interaction/FighterPilotStation.cs), with executable checks in [the contract-test program](../tests/raWWar.ContractTests/Program.cs). The implementation is deliberately narrow: it accepts bounded pilot intent only after station and qualification gates pass.
 
-If and when this concept is selected for implementation, the slice should close that gap without pretending the station is a complete flight simulator. It should prove one small causal chain from an authorized physical interaction to a world-state change, with a durable explanation of what happened.
+It does not yet assign the request to an aircraft, apply a flight-control law, advance physical state, commit a causal event, or present a rendered flight experience. The remaining work must close those gaps without turning the station prototype into a competing Physics or Workshop interaction engine.
+
+## Current implementation boundary
+
+Implemented in raWWar:
+- Immutable-style station transitions for seating, securing, connecting, raising the rig, and emergency release.
+- Pilot qualification, occupant identity, power, control integrity, and normalized input validation.
+- Equivalent semantic request shape across desktop, VR, controller, and accessibility input sources.
+- Explicit rejection reasons and before/after state snapshots.
+
+Not implemented:
+- Authoritative pilot-to-aircraft assignment/access checks.
+- Aircraft control state or control-law execution.
+- Physical aircraft motion, angular response, lift, landing, or collision/contact.
+- Durable event-history commit for accepted/rejected flight commands.
+- A camera/observer pipeline or a rendered planet, spaceport, or cockpit.
+- End-to-end AnyApp loading and execution.
+
+The station is a real domain contract, not a playable flight simulator. Accepted input is a request; it is not proof that the aircraft moved.
 
 ## The causal chain
 
