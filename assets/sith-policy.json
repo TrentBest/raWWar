@@ -6,14 +6,15 @@
     "master"
   ],
   "actual_branches": [
+    "adp/rawwar-diagnostic-evidence-bridge",
     "adp/rawwar-trusted-build-evidence",
     "development",
     "integration/autonomous-development-pipeline",
     "master"
   ],
-  "branch_count": 4,
+  "branch_count": 5,
   "status": "NON-COMPLIANT",
-  "evaluated_at": "2026-11-29T13:22:30Z",
-  "workflow_run": "https://github.com/TrentBest/raWWar/actions/runs/46267089427",
-  "triggering_commit": "0296ab4a66cb611213d88faf75523531f92c9b8a"
+  "evaluated_at": "2026-11-30T15:24:45Z",
+  "workflow_run": "https://github.com/TrentBest/raWWar/actions/runs/46449967863",
+  "triggering_commit": "94e99cd11e8ddfbfde78642e12445519670db6f4"
 }
