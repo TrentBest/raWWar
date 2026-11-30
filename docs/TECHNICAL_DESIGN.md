@@ -62,11 +62,26 @@ The goal is to express behavior through data, relationships, requirements, provi
 
 Gestures extend this model into physical motion. A Gesture is a sequence of poses plus a mathematical transition rule. Gesture FSMs can be supplied by the capability that owns a physical interaction, such as a vehicle or building MicroBundle. The general Gesture pipeline remains an architectural direction; do not infer that a complete runtime pipeline exists from this description.
 
-### Fighter-pilot station contract — historical prototype, not current code
+### Fighter-pilot station contract — implemented domain slice
 
-A narrow `FighterPilotStation` domain prototype was previously implemented at code/test head `7ec40343f15a15639951a096165169cf991d7920`. Its executable contract suite passed 195/195 checks in [CI run 38001820718](https://github.com/TrentBest/raWWar/actions/runs/38001820718), covering occupancy, qualification, restraint/connect/raise ordering, bounded pilot intent, desktop/VR intent parity, failure gates, and emergency release. That prototype was subsequently reverted; the current branch must not be described as containing it or its tests until they are reintroduced and verified.
+The current development tree contains [`FighterPilotStation`](../src/raWWar/Interaction/FighterPilotStation.cs), an immutable-style Experience-owned contract for station occupancy, pilot qualification, restraint securing, interface connection, rig readiness, bounded input, and emergency release. Its transition methods return explicit before/after snapshots; rejected transitions preserve the prior state. Accepted pilot input produces a `PilotControlRequest` and does **not** move the aircraft or mutate station state.
 
-The historical prototype was a **domain-contract experiment**, not the reusable Workshop physical-interaction capability. Even at that revision, it did not animate restraints or hands, model actual forces, persist an event stream, run aircraft control laws, move a vehicle, or prove AnyApp execution. The candidate [Fighter Pilot Action Slice](FIGHTER_PILOT_ACTION_SLICE.md) records a possible future causal chain; it is not implementation evidence.
+The executable checks live in [the contract-test program](../tests/raWWar.ContractTests/Program.cs). They cover empty/occupied stations, qualification, readiness ordering, power and damaged-control gates, wrong occupants, invalid input, desktop/VR intent parity, emergency egress, post-release revocation, repeated-release behavior, accessibility input, normalized boundary values, immutable request handling, and non-zero identities. The additional post-release and boundary checks were added in commit [`bba3d0c`](https://github.com/TrentBest/raWWar/commit/bba3d0cc680b78ab69b70aa8187a870c1567b94b). A successful CI run for that exact commit has not yet been established in this document.
+
+This remains a **domain-contract prototype**, not the reusable Workshop physical-interaction capability. It does not animate restraints or hands, model forces, persist an event stream, validate aircraft access against an authoritative campaign roster, run an aircraft control law, move a vehicle, or prove AnyApp execution. The normalized pitch/roll/yaw/throttle axes remain candidate semantics, not creator-confirmed final rig design.
+
+### Powered flight provider — candidate, not yet consumed
+
+Physics development now contains [`FlightDynamicsStepper`](https://github.com/TrentBest/TheSingularityWorkshop.Physics/blob/development/Physics/Dynamics/FlightDynamicsStepper.cs), which accepts a vehicle definition, rigid-body state, throttle, explicit gravity, wind, air density, and a timestep. It returns achieved translational state plus thrust, drag, gravity, net-force, and acceleration observations.
+
+Its declared scope is deliberately limited: no lift, control-surface moments, angular response, stall, compressibility, propellant depletion, or landing/contact response. It must not be described as a complete six-degree-of-freedom aircraft model.
+
+The provider boundary is not yet ready for a raWWar runtime reference:
+- raWWar currently targets .NET 8; the Physics project currently targets .NET 10.
+- raWWar does not declare Physics as a verified dependency in `.ciai/repository.json`.
+- The flight-stepper source exists on Physics `development`, but the exact provider commit/workflow evidence and compatible consumption surface still need to be established under [raWWar issue #11](https://github.com/TrentBest/raWWar/issues/11).
+
+Until that gate is satisfied, raWWar must not copy the solver, add an unverified package reference, or claim that pilot axes move a vehicle. The next valid integration is a thin adapter from an accepted semantic pilot request to a compatible, verified Physics capability, with the host owning fixed-step scheduling and the observer consuming achieved state.
 
 ### Current spatiotemporal implementation slice
 
