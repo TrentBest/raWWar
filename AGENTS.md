@@ -520,3 +520,16 @@ Latest observed development head before this checkpoint update: `6ad150bf453c3db
 - **Provider gate remains Waiting:** raWWar and Physics now both target .NET 10, but raWWar does not declare Physics in `.ciai/repository.json`, and exact Physics candidate commit/workflow evidence plus a verified consumption artifact have not yet been established. Do not copy the solver, add an unverified dependency, or claim the pilot axes move a vehicle.
 - Latest known raWWar development head after the .NET 10 migration: `2c6f862bab72f4c32b184f325f8adef1ee1db6f6`. The runtime, contract-test executable, and KeplerOrbit example target `net10.0`; CI installs .NET 10. GitHub Actions result for this exact head has not yet been independently confirmed through the available workflow evidence surface.
 - Next: verify the exact Physics candidate and CI evidence, resolve target-framework/package compatibility through the existing dependency gate, then implement only the thin raWWar adapter from an accepted pilot request to the verified Physics translational stepper. Keep unsupported pitch/roll/yaw response explicit. A rendered planet/spaceport and end-to-end AnyApp flight session remain future proof points.
+
+
+## Creator direction checkpoint — VR-first Gesture ghosts (2026-11-30)
+
+- Native player experience is VR: tracked hands/body spatially manipulate the world. Desktop is a reversal/adapter of the same embodied Gesture semantics, not the design baseline.
+- A Gesture is a time-ordered rig-pose flipbook plus mathematical motion between poses; it may cover hands, feet, head, torso, equipment, and contact relationships.
+- Ghost performers demonstrate ideal pose/path/contact/timing. They are guidance/reference only and never execute actions or mutate authoritative world state.
+- Players may select among multiple ghost performances/techniques. Combat examples: right-leg kick, left evasive roll, forward head strike. Traversal example: choose a climbing route by matching handholds, foot placements, weight shifts, and timing.
+- Evaluate the player's actual performance against the selected reference using spatial/angular/temporal/contact/sequence error and world constraints. Matching the ghost does not bypass reach, balance, collision, grip, target state, or authority.
+- Desktop synthesizes visible avatar/rig motion through the same Gesture pipeline; it must not teleport, snap-to-control, or replace embodied actions with instant commands except as explicit accessibility assistance.
+- Existing raWWar foundations: docs/GESTURES_DESIGN.md, docs/SKILL_AS_GESTURE_EXECUTION.md, docs/ENGINEERING_WATCH_AND_GESTURE_EXECUTION.md, data/embodied-interaction-and-control.json, data/diegetic-interaction-contract.json, and FighterPilotStation readiness contract.
+- Missing runtime: ghost performer rendering/playback, ghost selection/choreography, tracked player rig input, live pose matching/scoring, full-body combat/climbing Gesture content, and desktop-to-embodied-motion adapter. No playable implementation is implied.
+- Documentation commits: 86cc36bfd72187e909186f6a3d76301323dbcc59 and 05aea02196f2b1fdf90b7174d95f389bee1a524c.
