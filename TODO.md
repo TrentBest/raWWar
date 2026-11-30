@@ -306,3 +306,10 @@ Start by reading this file, then inspect the actual current GitHub state (branch
 - Sith Policy failed: [run 45278895832](https://github.com/TrentBest/raWWar/actions/runs/45278895832), solely at permanent branch policy evaluation. Current branches remain `master`, `development`, and `integration/autonomous-development-pipeline`. The extra branch remains unapproved for deletion and its safe ancestry is not established.
 - The campaign seed is a structured opening slice, not a complete campaign or a playable hosted experience. Next priority is creator illumination of the Empire, factions, war, capital, Empress, and warp constraints, then the historical/political/galactic atlases.
 - No branch deletion, master merge, release, deployment, privileged workflow dispatch, or package publication.
+
+## .NET 10 migration — 2026-11-29
+
+- [x] Retarget the raWWar runtime, executable contract checks, and KeplerOrbit example from .NET 8 to .NET 10.
+- [x] Update the build workflow to install .NET 10 and update the README/example guidance and implementation baseline.
+- [ ] Verify the exact resulting development head with the full build, local package-content checks, executable contracts, event-frame verifier, and checked-in example. Do not infer success from the target-framework edits.
+- [ ] Keep the Physics provider gate separate: matching target frameworks do not establish a verified Physics dependency, exact candidate evidence, package artifact, or permission to publish.
