@@ -535,3 +535,17 @@ body.immersive .cockpit-shell:before,body.immersive .cockpit-shell:after{width:c
  body.immersive .board-plan>svg{height:clamp(88px,13vh,135px)}
 }
 @media(prefers-reduced-motion:reduce){body.immersive .fighter-canopy .flight-screen:before{background:none}}
+
+/* Soldier Field exhibit */
+.soldier-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 24px}
+.soldier-gallery figure{margin:0;min-width:0;overflow:hidden;border:1px solid var(--line);background:linear-gradient(155deg,#14232c,#080e13)}
+.soldier-gallery a{display:block;overflow:hidden;background:#070d13}
+.soldier-gallery img{display:block;width:100%;height:auto;aspect-ratio:720/760;object-fit:cover;transition:transform .35s ease}
+.soldier-gallery a:hover img{transform:scale(1.035)}
+.soldier-gallery figcaption{display:flex;flex-direction:column;gap:4px;padding:12px 14px;font:.68rem var(--mono);color:var(--muted)}
+.soldier-gallery figcaption b{color:var(--ink);font-size:.74rem;letter-spacing:.06em}
+.soldier-lab-callout{display:flex;align-items:center;justify-content:space-between;gap:24px;margin:22px 0;padding:22px;background:linear-gradient(120deg,#13272b,#0b151b 72%);border-color:#45645d}
+.soldier-lab-callout p{max-width:720px;margin-bottom:0}
+.soldier-lab-callout .actionbtn{flex:0 0 auto;white-space:nowrap}
+@media(max-width:900px){.soldier-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.soldier-gallery{gap:8px}.soldier-gallery figcaption{padding:9px}.soldier-lab-callout{display:block}.soldier-lab-callout .actionbtn{display:inline-block;margin-top:16px;white-space:normal}}
