@@ -40,3 +40,18 @@ Accessibility requirements remain to be defined and should not be treated as inc
 - accessibility modes;
 - communication interfaces;
 - spectator/observer presentation.
+
+
+## VR is native; desktop is the reversal
+
+The primary experience assumes a VR player whose hands and body spatially manipulate the environment. Desktop support is derived from that same embodied interaction contract. Do not design a desktop point-and-click action first and later bolt tracked hands onto it.
+
+The central teaching/challenge device is a **ghost performer**: a translucent avatar that demonstrates an ideal sequence of rig poses and the motion between them. The player tries to make their own avatar match the ghost in space and time. A ghost is guidance and a target for comparison; it never executes the action for the player.
+
+A ghost performance can require one hand, both hands, feet, head, torso, or a full-body movement. The player may choose among multiple ghost techniques when a situation supports alternatives. Their choice determines the reference sequence, while actual reach, balance, collision, contact, target condition, and domain rules still determine what is possible.
+
+Examples include reproducing a right-leg kick, a left evasive roll, or a forward head strike during combat; and selecting a climbing route across a precarious facade by matching successive handholds, foot placements, weight shifts, and timing. Equipment operation uses the same model: the ghost demonstrates how to physically reach and manipulate the real control.
+
+Desktop reversal must preserve the same semantics. Keyboard/mouse/gamepad can select a technique and synthesize an avatar's movement through the Gesture pipeline, with assistive simplification where needed. It must not teleport the avatar, silently snap a hand to a control, or turn a physical performance into an instant menu command unless that is explicitly an accessibility mode with its assistance made clear.
+
+The repository currently contains design contracts for breathing guidance, tracked VR hands, semantic action parity, and Gesture-based procedures. It does **not** yet contain a runtime ghost performer, player-vs-ghost pose comparison, selectable combat/climbing performances, tracked-hand/body input pipeline, or desktop-to-embodied-motion adapter. See GESTURES_DESIGN.md and data/embodied-interaction-and-control.json for related foundations.
