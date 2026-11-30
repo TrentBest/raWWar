@@ -77,9 +77,9 @@ Physics development now contains [`FlightDynamicsStepper`](https://github.com/Tr
 Its declared scope is deliberately limited: no lift, control-surface moments, angular response, stall, compressibility, propellant depletion, or landing/contact response. It must not be described as a complete six-degree-of-freedom aircraft model.
 
 The provider boundary is not yet ready for a raWWar runtime reference:
-- raWWar currently targets .NET 8; the Physics project currently targets .NET 10.
-- raWWar does not declare Physics as a verified dependency in `.ciai/repository.json`.
-- The flight-stepper source exists on Physics `development`, but the exact provider commit/workflow evidence and compatible consumption surface still need to be established under [raWWar issue #11](https://github.com/TrentBest/raWWar/issues/11).
+- raWWar and the Physics project now both target .NET 10.
+- raWWar does not declare Physics as a verified dependency in `.ciai/repository.json`, and no verified package/artifact consumption path is established.
+- The flight-stepper source exists on Physics `development`, but its exact candidate commit/workflow evidence and a verified consumption artifact still need to be established under [raWWar issue #11](https://github.com/TrentBest/raWWar/issues/11).
 
 Until that gate is satisfied, raWWar must not copy the solver, add an unverified package reference, or claim that pilot axes move a vehicle. The next valid integration is a thin adapter from an accepted semantic pilot request to a compatible, verified Physics capability, with the host owning fixed-step scheduling and the observer consuming achieved state.
 
