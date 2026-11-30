@@ -21,7 +21,7 @@ The examples demonstrate focused implemented slices, not a complete galaxy simul
 
 ## In-progress first-person slice
 
-- [Fighter Pilot Action Slice](../docs/FIGHTER_PILOT_ACTION_SLICE.md) — a **candidate** design sketch for connecting a future station interaction to an authoritative aircraft-state transition, causal history, and observable feedback. It is not evidence of an existing station implementation, not a selected implementation commitment, and not a runnable example. Reconcile it with canonical game-design decisions before using it to drive code.
+- [Fighter Pilot Action Slice](../docs/FIGHTER_PILOT_ACTION_SLICE.md) — the station-readiness contract is implemented and covered by executable checks in [`FighterPilotStation.cs`](../src/raWWar/Interaction/FighterPilotStation.cs) and the [contract-test program](../tests/raWWar.ContractTests/Program.cs). It accepts bounded pilot intent but does not assign an aircraft, run a flight-control law, advance physical state, or launch a playable experience. The next provider handoff is gated on verified Physics capability and compatible target frameworks; see [Technical Design](../docs/TECHNICAL_DESIGN.md). No runnable flight example exists yet.
 
 ## Run the executable examples
 
