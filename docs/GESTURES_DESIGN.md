@@ -221,3 +221,42 @@ The standalone [TheSingularityWorkshop.Gestures](https://github.com/TrentBest/Th
 The [TheSingularityWorkshop.Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize) package is the GPU-facing presentation layer. It consumes evaluated pose/instance data and executes the representation selected by Renderer. It does not define what a Gesture means, decide whether an interaction is valid, or own authoritative FSM transitions. GPU results remain disposable presentation data.
 
 The current four-channel 8-bit state-texture concept is only one possible GPU layout. The canonical pose schema and data layout must be selected from actual Gesture math, equipment attachment needs, precision constraints, and measurements—not frozen before those requirements are understood.
+
+
+## VR-first player performance and ghost choreography
+
+**Creator direction:** VR is the native interaction model. Desktop is a compatibility/reversal layer that must preserve the same embodied action, timing, target, and consequence; it is not the design reference.
+
+A player-facing Gesture is an authored performance: a time-ordered flipbook of rig poses plus the mathematical motion law that carries the rig between poses. It is not merely a button binding, a static hand pose, or a baked animation clip. The performance may include the full body, head, hands, feet, equipment, and contact relationships.
+
+### Ghost performer as the challenge
+
+When a character or machine needs to perform an action, the world can reveal a translucent ghost performer demonstrating the ideal Gesture. The ghost shows the target body/rig pose, spatial path, contact points, sequence, and timing. It demonstrates; it never performs the player's action or changes authoritative world state.
+
+The player's task is to make their embodied avatar converge on the ghost:
+
+- hand/controller placement and orientation;
+- one-hand or two-hand grips and contact points;
+- body, head, shoulder, hip, and foot placement where relevant;
+- movement direction, path, timing, hold duration, and release;
+- interaction with the actual target object or environment.
+
+The challenge can expose several ghost performances for the same situation. The player chooses an approach, and the selected ghost becomes the reference performance. The world evaluates the player's executed motion against that reference while still enforcing reach, collision, grip, equipment condition, authority, and other physical/domain constraints.
+
+### Examples
+
+- **Combat:** one ghost demonstrates a right-leg button kick; another demonstrates a leftward evasive roll; another demonstrates a forward head strike. The player reproduces the chosen full-body movement, not just the named action. Controller triggers or buttons may select/assist a semantic action, but cannot replace the physical performance in the VR-native path.
+- **Climbing:** a thief faces a precarious facade. Ghosts can demonstrate different reachable handholds, foot placements, weight shifts, and transitions. The player chooses a route and matches the sequence with one or both tracked hands and their body. A hand merely touching the target is not enough if balance, reach, support, or timing is invalid.
+- **Operating equipment:** the ghost avatar demonstrates how to reach, grasp, manipulate, hold, and release a real control. The control's authoritative state—not the ghost—determines whether the operation succeeds.
+
+### Evaluation boundary
+
+The ideal Gesture is the reference, the player's tracked rig is the observed performance, and the simulation resolves the result. Score or feedback should be derived from spatial, angular, temporal, contact, sequence, and constraint error—not from a hidden success roll. A successful match does not override world constraints; a blocked or unsafe action remains blocked.
+
+Ghost visibility is contextual and player-controllable where appropriate. It can appear as instruction, an optional challenge, a replay/teaching aid, or a selectable technique preview. Hiding the ghost must not change the physical rules.
+
+### Desktop reversal
+
+Desktop input should synthesize an equivalent embodied performance through the same rig/Gesture pipeline. Mouse, keyboard, or gamepad input may steer/select a ghost, drive a virtual hand/body path, or provide accessibility assistance. It must not become a separate instant-action implementation that bypasses reach, pose progression, contact, timing, or world-state validation. The avatar should still visibly perform the action.
+
+This section establishes the raWWar experience direction. The reusable pose schema, evaluator, and math remain owned by TheSingularityWorkshop.Gestures; raWWar owns the authored situations, ghost selection/choreography, actor/world constraints, and player-facing challenge.
