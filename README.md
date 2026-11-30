@@ -166,7 +166,7 @@ The current integration work is not yet proof of end-to-end host loading: the ch
 
 For readers, start with the [Game Design Document](docs/GAME_DESIGN_DOCUMENT.md). For a compact view of the intended boundary, read [Experience Architecture](docs/EXPERIENCE_ARCHITECTURE.md).
 
-For developers with the .NET 8 SDK installed, from the repository root:
+For developers with the .NET 10 SDK installed, from the repository root:
 
 ```bash
 dotnet build raWWar.sln --configuration Release
