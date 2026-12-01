@@ -636,3 +636,14 @@ body.immersive .master-flight-controls label{
 @media(prefers-reduced-motion:reduce){
  body.immersive #flightScene{transition:none}
 }
+
+/* Pilot-seat direct look interaction */
+.flight-screen{cursor:grab;touch-action:pan-y}
+.flight-screen.looking{cursor:grabbing;touch-action:none}
+.look-hint{
+ position:absolute;z-index:5;right:18px;top:14px;padding:6px 9px;
+ color:#c3e5d7;background:#071116b8;border:1px solid #8bb5a044;
+ font:600 9px/1.2 ui-monospace,monospace;letter-spacing:.13em;
+ text-shadow:0 1px 3px #000;pointer-events:none;opacity:.76;
+}
+@media(max-width:700px){.look-hint{right:8px;top:34px;font-size:8px}}
