@@ -647,3 +647,12 @@ body.immersive .master-flight-controls label{
  text-shadow:0 1px 3px #000;pointer-events:none;opacity:.76;
 }
 @media(max-width:700px){.look-hint{right:8px;top:34px;font-size:8px}}
+
+/* Real-time planetary exterior. SVG remains an accessible fallback if WebGL2 is unavailable. */
+body.immersive .flight-screen{position:relative;overflow:hidden;background:#030a11}
+body.immersive .planet-renderer{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1;opacity:0;transition:opacity .7s ease}
+body.immersive .planet-renderer.renderer-ready{opacity:1}
+body.immersive #flightScene{position:relative;z-index:0;transition:opacity .7s ease}
+body.immersive .flight-screen:has(.planet-renderer.renderer-ready) #flightScene{opacity:0}
+body.immersive .flight-screen>.screen-label,body.immersive .flight-screen>.look-hint{z-index:5;position:absolute}
+@media(prefers-reduced-motion:reduce){body.immersive .planet-renderer{transition:none}}
