@@ -172,7 +172,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   landed=success;failed=!success;
   el("landingResult").hidden=false;
   el("landingTitle").textContent=success?"Touchdown confirmed.":"Approach aborted.";
-  el("landingCopy").textContent=success?"The shuttle settles onto the platform. The tower confirms a safe landing. You made it home—and just experienced a small slice of the kind of systems-driven interaction raWWar wants to make possible.":"The landing envelope was exceeded. The tower pulled you off the approach before the shuttle could make a safe touchdown. Try again; the recovery vector is available.";
+  el("landingCopy").textContent=success?"The shuttle settles onto the platform. The tower confirms a safe landing. You made it home. From here, continue into the installation tour to see the people, facilities, and support systems that make a place like this work.":"The landing envelope was exceeded. The tower pulled you off the approach before the shuttle could make a safe touchdown. Try again; the recovery vector is available.";
   say(success?"Tower confirms touchdown. Nice flying, pilot.":"Tower has taken you off the approach. Stabilize and request a new vector.","FLIGHT CONTROL // "+(success?"LANDING CONFIRMED":"APPROACH ABORT"));
   cancelAnimationFrame(raf);raf=0;render();
  };
