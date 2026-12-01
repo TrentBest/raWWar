@@ -176,6 +176,13 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   if(el("rollControlValue"))el("rollControlValue").textContent=roll+"°";
   const heat=clamp((speed-95)/125,0,1)*clamp(progress/35,0,1);el("reentryHeatField").setAttribute("opacity",String(heat*.85));document.body.classList.toggle("entry-vibration",heat>.18);document.body.classList.toggle("severe-entry",heat>.68);
   updateWorld();
+  window.raWWarPlanetRenderer?.update({
+   progress,
+   yaw:yaw*Math.PI/180,
+   pitch:pitch*Math.PI/180,
+   roll:roll*Math.PI/180,
+   offset
+  });
   el("flightObjective").textContent=landed?"OBJECTIVE COMPLETE":failed?"RECOVERY REQUIRED":"OBJECTIVE: LAND WITHIN THE FLIGHT ENVELOPE";
   if(el("hudAltitude"))el("hudAltitude").textContent=Math.max(0,Math.round(altitude)).toLocaleString()+" M";
   if(el("hudVertical"))el("hudVertical").textContent="-"+Math.round(speed*.1)+" M/S";
