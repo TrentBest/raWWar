@@ -70,8 +70,8 @@ test("Soldier Field can highlight and frame a selected semantic part", async () 
   assert.match(page, /id="frame-part"/);
   assert.match(page, /buildSoldierGeometry\(\{highlightPartId:partSelect\.value\|\|null\}\)/);
   assert.match(page, /function frameSelectedPart\(\)/);
-  assert.match(page, /cameraState\.targetX=part\.at\[0\]/);
-  assert.match(page, /cameraState\.targetZ=part\.at\[2\]/);
+  assert.match(page, /cameraState\.targetX=part\.at\[0\]\*/);
+  assert.match(page, /cameraState\.targetZ=3-part\.at\[0\]/);
   assert.match(page, /size:32,usage:GPUBufferUsage\.UNIFORM\|GPUBufferUsage\.COPY_DST/);
   assert.match(page, /struct Camera \{ params: vec4f, target: vec4f \}/);
 });
