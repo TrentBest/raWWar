@@ -20,7 +20,7 @@ The Soldier Field experiment currently provides:
 - Selectable part records and derived JSON cut sheets.
 - A small fictional research-lab loop for impact and thermal-response demonstrations.
 
-This is a useful technical seed, not a finished soldier. The six SVGs are static projections, not GPU screenshots. The live WebGPU page renders actual 3D geometry, but the geometry is still a silhouette blockout.
+This is a useful technical seed, not a finished soldier. The six SVGs are static projections, not GPU screenshots. The live WebGPU page renders actual 3D geometry and now supports uniform-driven horizontal orbit, vertical orbit, and distance controls. The geometry is still a silhouette blockout; the camera is an inspection aid, not a fidelity upgrade.
 
 ## 2. What “fully rendered” must mean
 
