@@ -134,6 +134,21 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   el("headingValue").textContent=Number(heading.value)===0?"CENTER":(heading.value<0?"PORT ":"STARBOARD ")+Math.abs(heading.value)+"%";
   thrusters.forEach((control,i)=>{const value=Number(control.value);const angle=Number(gimbals[i].value);el("thruster"+(i+1)+"Value").textContent=value+"%";el("gimbal"+(i+1)+"Value").textContent=angle+"°";const nozzleIds=["nozzle-port-a","nozzle-starboard-a","nozzle-port-b","nozzle-starboard-b"];const flameIds=["flame-port-a","flame-starboard-a","flame-port-b","flame-starboard-b"];const bases=["translate(113 84)","translate(307 84)","translate(113 185)","translate(307 185)"];el(nozzleIds[i]).setAttribute("transform",bases[i]+" rotate("+angle+")");el(flameIds[i]).setAttribute("opacity",String(value/100));el(flameIds[i]).setAttribute("transform","scale(1 "+(.35+value/100)+")");});
   const yaw=Number(yawControl?.value||0),pitch=Number(pitchControl?.value||0),roll=Number(rollControl?.value||0);
+  // Translate pilot inputs into a camera-relative view, not just decorative instrument readouts.
+  const scene=el("flightScene");
+  if(scene){
+   const laneWidth=progress<70?520-progress*3:310-(progress-70)*5;
+   const lateral=clamp(offset/Math.max(1,laneWidth*.5),-1,1);
+   const bank=clamp(roll*.55+heading.value*.035+lateral*5,-18,18);
+   const nose=clamp(pitch*.42+(speed-90)*.018,-12,12);
+   const drift=clamp(-lateral*24+yaw*.22,-42,42);
+   const descent=clamp((progress-18)*.035,-1,3);
+   scene.style.transform=`perspective(1100px) translate3d(${drift}px,${descent}px,0) rotateX(${nose}deg) rotateZ(${bank}deg) scale(1.035)`;
+   scene.style.transformOrigin="50% 52%";
+   scene.style.filter=`saturate(${1.02+Math.min(.22,progress*.002)}) contrast(1.04)`;
+   el("flightScene").parentElement.style.setProperty("--canopy-bank",bank+"deg");
+   el("flightScene").parentElement.style.setProperty("--canopy-drift",drift+"px");
+  }
   if(el("planCraft"))el("planCraft").setAttribute("transform","rotate("+yaw+" 210 125)");
   if(el("yawValue"))el("yawValue").textContent=yaw+"°";
   if(el("yawControlValue"))el("yawControlValue").textContent=yaw+"°";
