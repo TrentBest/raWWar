@@ -259,6 +259,14 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   if(lookPointer!==event.pointerId)return;
   lookPointer=null;flightViewport?.classList.remove("looking");
  };
+ document.addEventListener("keydown",event=>{
+  if(event.target.closest("input,textarea,select,button,[contenteditable=true]"))return;
+  const yawStep=event.shiftKey?8:3,pitchStep=event.shiftKey?6:2;
+  if(event.key==="ArrowLeft"&&yawControl){yawControl.value=String(clamp(Number(yawControl.value)-yawStep,-180,180));event.preventDefault();render();}
+  else if(event.key==="ArrowRight"&&yawControl){yawControl.value=String(clamp(Number(yawControl.value)+yawStep,-180,180));event.preventDefault();render();}
+  else if(event.key==="ArrowUp"&&pitchControl){pitchControl.value=String(clamp(Number(pitchControl.value)-pitchStep,-65,65));event.preventDefault();render();}
+  else if(event.key==="ArrowDown"&&pitchControl){pitchControl.value=String(clamp(Number(pitchControl.value)+pitchStep,-65,65));event.preventDefault();render();}
+ });
  flightViewport?.addEventListener("pointerup",endLook);
  flightViewport?.addEventListener("pointercancel",endLook);
  yawControl?.addEventListener("input",render);pitchControl?.addEventListener("input",render);rollControl?.addEventListener("input",render);
