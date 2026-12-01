@@ -44,3 +44,13 @@ test("generated mesh is deterministic finite triangle-list vertex data", () => {
 
   assert.equal(SOLDIER_GEOMETRY_LAYOUT.bytesPerVertex, stride * Float32Array.BYTES_PER_ELEMENT);
 });
+
+test("Soldier Field exposes a uniform-backed inspection camera", async () => {
+  const page = await readFile(new URL("./index.html", import.meta.url), "utf8");
+  for (const controlId of ["camera-yaw", "camera-pitch", "camera-distance", "camera-reset"]) {
+    assert.ok(page.includes(`id="${controlId}"`), `Missing camera control: ${controlId}`);
+  }
+  assert.match(page, /@binding\(1\) var<uniform> camera: Camera/);
+  assert.match(page, /cameraBuffer=device\.createBuffer\(\{size:16,usage:GPUBufferUsage\.UNIFORM\|GPUBufferUsage\.COPY_DST\}\)/);
+  assert.match(page, /cameraInputs\[key\] =/); // no-op guard: controls are wired in the page source below
+});
