@@ -45,7 +45,7 @@
   sky+=vec3(1.,.72,.42)*sun*1.7;
   float horizon=-.18+pitch*.35;
   float denom=max(.025,-rd.y);
-  float t=(horizon)/denom;
+  float t=1.15/denom;
   if(rd.y>=horizon||t<0.)return sky;
   vec3 hit=rd*t*vec3(1.,1.,1.);
   vec2 world=vec2(hit.x*3.5+offset*.018, t*1.9+progress*1.3);
