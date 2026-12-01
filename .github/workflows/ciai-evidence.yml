@@ -48,12 +48,12 @@ jobs:
           abort "validation job is not restricted to pull_request" unless document.dig("jobs", "validate-workflow", "if") == "github.event_name == 'pull_request'"
           observer_steps = document.dig("jobs", "observe", "steps")
           checkout = observer_steps.find { |step| step["name"] == "Check out pinned CiAi observer source" }
-          abort "observer is not pinned to the canonical Execution V1 producer" unless checkout&.dig("with", "ref") == "bc2507efee90d9e46af53169ce0ce49ccd0a3c9c"
+          abort "observer is not pinned to the canonical initial CiAi producer" unless checkout&.dig("with", "ref") == "660248e9732d3c2cb69bb5922d7ad3cc403485cc"
           validator = observer_steps.find { |step| step["name"] == "Validate pass or actionable-failure evidence" }
           validator_script = validator && validator["run"]
-          abort "V1 evidence envelope is not required" unless validator_script&.include?('ciai.workflow-evidence.v1')
+          abort "initial evidence envelope is not required" unless validator_script&.include?('ciai.workflow-evidence')
           abort "typed actionable-failure verdict is not accepted" unless validator_script&.include?('"ActionableFailure"')
-          puts "PASS: YAML, source-event boundaries, pinned V1 producer, and pass/failure evidence contract are explicit."
+          puts "PASS: YAML, source-event boundaries, pinned initial producer, and pass/failure evidence contract are explicit."
           RUBY
 
   observe:
@@ -161,7 +161,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: TrentBest/TheSingularityWorkshop.CiAi
-          ref: bc2507efee90d9e46af53169ce0ce49ccd0a3c9c
+          ref: 660248e9732d3c2cb69bb5922d7ad3cc403485cc
           path: ciai
           submodules: recursive
           persist-credentials: false
@@ -186,7 +186,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CIAI_GITHUB_TOKEN: ${{ github.token }}
-          CIAI_OBSERVER_PROFILE: rawwar-contracts-v1
+          CIAI_OBSERVER_PROFILE: rawwar-contracts
           CIAI_REQUIRED_WORKFLOW_PATHS: .github/workflows/build.yml#${{ steps.source-run.outputs.run_id }}#${{ steps.source-run.outputs.run_attempt }}
           CIAI_EXPECTED_WORKFLOW_REF: refs/heads/${{ steps.source.outputs.branch }}
           CIAI_EXPECTED_WORKFLOW_EVENT: ${{ steps.source.outputs.event }}
@@ -225,7 +225,7 @@ jobs:
             .exactRunBindingConfigured == true and
             .exactRunBindingValid == true and
             .workflowProvenanceValid == true and
-            .workflowEvidence.schema == "ciai.workflow-evidence.v1" and
+            .workflowEvidence.schema == "ciai.workflow-evidence" and
             .workflowEvidenceSha256 != null and
             .workflowEvidenceComplete == true and
             .workflowDefinitionTrust.trusted == true and
