@@ -1,4 +1,5 @@
 name: raWWar build and contract checks
+run-name: raWWar build and contract checks ${{ github.event_name == 'workflow_dispatch' && inputs.contract_failure_fixture && '[CONTROLLED FAILURE FIXTURE]' || '' }}
 
 on:
   push:
