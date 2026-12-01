@@ -52,5 +52,6 @@ test("Soldier Field exposes a uniform-backed inspection camera", async () => {
   }
   assert.match(page, /@binding\(1\) var<uniform> camera: Camera/);
   assert.match(page, /cameraBuffer=device\.createBuffer\(\{size:16,usage:GPUBufferUsage\.UNIFORM\|GPUBufferUsage\.COPY_DST\}\)/);
-  assert.match(page, /cameraInputs\[key\] =/); // no-op guard: controls are wired in the page source below
+  assert.match(page, /input\.addEventListener\("input"/);
+  assert.match(page, /camera-reset.*addEventListener\("click"/);
 });
