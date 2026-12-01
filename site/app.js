@@ -224,5 +224,6 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  el("closeVector").addEventListener("click",()=>el("vectorPanel").hidden=true);
  el("recoverButton").addEventListener("click",()=>{offset=0;speed=Math.min(speed,135);progress=Math.max(0,progress-8);altitude=400000-progress*4000;heading.value=0;banking=0;failed=false;landed=false;recoveryUsed=true;el("landingResult").hidden=true;say("Emergency maneuver Alpha Seven. Shuttle redirected to the pre-calculated recovery point. Re-enter the flight corridor and resume approach.","EMERGENCY // ALPHA SEVEN");render();if(!raf){last=0;raf=requestAnimationFrame(tick);}});
  el("restartFlight").addEventListener("click",start);
+ el("restartFlightFooter")?.addEventListener("click",start);
  start();
 })();
