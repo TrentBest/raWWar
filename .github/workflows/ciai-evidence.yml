@@ -192,7 +192,7 @@ jobs:
           CIAI_EXPECTED_WORKFLOW_EVENT: ${{ steps.source.outputs.event }}
           CIAI_EXPECTED_WORKFLOW_SHA: ${{ steps.source.outputs.sha }}
           CIAI_APPROVED_WORKFLOW_REF: refs/heads/development
-          CIAI_APPROVED_WORKFLOW_SHA: 07709ebd435c31a2a8ede2f6e7f32a90e37a992e
+          CIAI_APPROVED_WORKFLOW_SHA: 4abb6b403a2cda30f0cfc47a8e8ce793e50ba843
           CIAI_REQUIRE_WORKFLOW_PROVENANCE: "true"
           CIAI_WORKFLOW_PROVENANCE_ARCHIVE_PATH: ../artifacts/workflow-provenance.zip
           CIAI_TEST_RESULTS_ARCHIVE_PATH: ../artifacts/test-results.zip
