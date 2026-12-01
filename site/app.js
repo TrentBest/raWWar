@@ -107,9 +107,6 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
    el(id)?.setAttribute("opacity",String(opacity));
    el(id)?.setAttribute("transform",`translate(${450*(1-scale)+x} ${470*(1-scale)+y}) rotate(${cameraRoll*depth} 450 235) scale(${scale})`);
   });
-  // Atmospheric drift is deliberately subtle; it adds depth without obscuring flight cues.
-  const cloudDrift=Math.sin(performance.now()*.00012)*5;
-  el("cloudLayer")?.setAttribute("data-drift",String(cloudDrift));
   const stage=sceneStage(p);
   if(el("flightPhase"))el("flightPhase").textContent=landed?"SPACEPORT TOUCHDOWN CONFIRMED":failed?"APPROACH ABORTED":stage+" · "+(12.4*(1-p/100)).toFixed(1)+" KM";
  };
