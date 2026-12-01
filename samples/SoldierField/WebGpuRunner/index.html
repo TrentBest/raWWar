@@ -71,7 +71,7 @@ async function initializeCutSheets(){
   partBundle=await response.json();
   partSelect.replaceChildren();
   for(const record of partBundle.records||[]){const option=document.createElement("option");option.value=record.partId;option.textContent=record.displayName+" ["+record.partId+"]";partSelect.append(option);}
-  partSelect.value=partBundle.records?.[0]?.partId||"";renderPartCutSheet();
+  partSelect.value=partBundle.records?.[0]?.partId||"";renderPartCutSheet();framePartButton.disabled=!partSelect.value;rebuildHighlightedMesh();
   partStatus.textContent="Loaded "+(partBundle.records?.length||0)+" stable part records.";if(demoCatalog)renderResearchState();
  }catch(error){partStatus.textContent="Part records unavailable: "+String(error);}
 }
@@ -128,7 +128,7 @@ demoSelect.addEventListener("change",renderResearchState);requestDemoButton.addE
 function frameSelectedPart(){
  const part=SOLDIER_PARTS.find(item=>item.id===partSelect.value);if(!part)return;
  const dimensions=part.shape==="ellipsoid"?part.radii.map(value=>value*2):part.size;
- cameraState.targetX=part.at[0];cameraState.targetY=part.at[1];cameraState.targetZ=part.at[2];
+ cameraState.targetX=part.at[0]*(-0.9063)+part.at[2]*0.4226;cameraState.targetY=part.at[1];cameraState.targetZ=3-part.at[0]*0.4226-part.at[2]*0.9063;
  cameraState.distance=Math.max(4,Math.min(180,Math.max(...dimensions)*5.5));
  cameraInputs.distance.value=String(Math.round(cameraState.distance));updateCamera();rebuildHighlightedMesh();
 }
