@@ -55,3 +55,23 @@ test("Soldier Field exposes a uniform-backed inspection camera", async () => {
   assert.match(page, /input\.addEventListener\("input"/);
   assert.match(page, /camera-reset.*addEventListener\("click"/);
 });
+
+test("semantic part highlighting preserves mesh layout and vertex count", () => {
+  const baseline = buildSoldierGeometry();
+  const highlighted = buildSoldierGeometry({ highlightPartId: "helmet.shell" });
+  const unknown = buildSoldierGeometry({ highlightPartId: "not-a-real-part" });
+  assert.equal(highlighted.length, baseline.length);
+  assert.deepEqual(unknown, baseline);
+  assert.notDeepEqual(highlighted, baseline);
+});
+
+test("Soldier Field can highlight and frame a selected semantic part", async () => {
+  const page = await readFile(new URL("./index.html", import.meta.url), "utf8");
+  assert.match(page, /id="frame-part"/);
+  assert.match(page, /buildSoldierGeometry\(\{highlightPartId:partSelect\.value\|\|null\}\)/);
+  assert.match(page, /function frameSelectedPart\(\)/);
+  assert.match(page, /cameraState\.targetX=part\.at\[0\]/);
+  assert.match(page, /cameraState\.targetZ=part\.at\[2\]/);
+  assert.match(page, /size:32,usage:GPUBufferUsage\.UNIFORM\|GPUBufferUsage\.COPY_DST/);
+  assert.match(page, /struct Camera \{ params: vec4f, target: vec4f \}/);
+});
