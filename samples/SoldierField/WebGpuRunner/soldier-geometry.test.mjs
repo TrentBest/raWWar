@@ -53,7 +53,7 @@ test("Soldier Field exposes a uniform-backed inspection camera", async () => {
   assert.match(page, /@binding\(1\) var<uniform> camera: Camera/);
   assert.match(page, /cameraBuffer=device\.createBuffer\(\{size:16,usage:GPUBufferUsage\.UNIFORM\|GPUBufferUsage\.COPY_DST\}\)/);
   assert.match(page, /input\.addEventListener\("input"/);
-  assert.match(page, /camera-reset.*addEventListener\("click"/);
+  assert.match(page, /querySelector\("#camera-reset"\)\.addEventListener\("click"/);
 });
 
 test("semantic part highlighting preserves mesh layout and vertex count", () => {
