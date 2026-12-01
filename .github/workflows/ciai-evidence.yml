@@ -75,6 +75,7 @@ jobs:
           fixture_artifact = observer_steps.find { |step| step["name"] == "Verify explicit controlled failure fixture in exact TRX" }
           fixture_script = fixture_artifact && fixture_artifact["run"]
           abort "manual observer does not verify the explicit failure fixture in the exact TRX" unless fixture_script&.include?("RAWWAR_CONTRACT_FAILURE_FIXTURE was explicitly enabled.")
+          abort "manual source workflow_dispatch failure is not tied to exact TRX validation" unless fixture_artifact&.dig("if") == "steps.source.outputs.event == 'workflow_dispatch' && steps.source-run.outputs.conclusion == 'failure'"
           validator = observer_steps.find { |step| step["name"] == "Validate pass or actionable-failure evidence" }
           validator_script = validator && validator["run"]
           abort "initial evidence envelope is not required" unless validator_script&.include?('ciai.workflow-evidence')
@@ -206,7 +207,7 @@ jobs:
           echo "Downloaded exact source artifacts: ${provenance_ids[0]} and ${test_ids[0]}."
 
       - name: Verify explicit controlled failure fixture in exact TRX
-        if: github.event_name == 'workflow_dispatch'
+        if: steps.source.outputs.event == 'workflow_dispatch' && steps.source-run.outputs.conclusion == 'failure'
         shell: bash
         run: |
           set -euo pipefail
