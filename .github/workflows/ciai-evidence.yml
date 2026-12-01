@@ -48,7 +48,7 @@ jobs:
           abort "validation job is not restricted to pull_request" unless document.dig("jobs", "validate-workflow", "if") == "github.event_name == 'pull_request'"
           observer_steps = document.dig("jobs", "observe", "steps")
           checkout = observer_steps.find { |step| step["name"] == "Check out pinned CiAi observer source" }
-          abort "observer is not pinned to the canonical initial CiAi producer" unless checkout&.dig("with", "ref") == "a0b5bb9a3a05ad50634eeae1e4a697d50b75c214"
+          abort "observer is not pinned to the canonical initial CiAi producer" unless checkout&.dig("with", "ref") == "892846ebf0f5284fa512d47e06bdc036be2fb4a2"
           validator = observer_steps.find { |step| step["name"] == "Validate pass or actionable-failure evidence" }
           validator_script = validator && validator["run"]
           abort "initial evidence envelope is not required" unless validator_script&.include?('ciai.workflow-evidence')
@@ -161,7 +161,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: TrentBest/TheSingularityWorkshop.CiAi
-          ref: a0b5bb9a3a05ad50634eeae1e4a697d50b75c214
+          ref: 892846ebf0f5284fa512d47e06bdc036be2fb4a2
           path: ciai
           submodules: recursive
           persist-credentials: false
