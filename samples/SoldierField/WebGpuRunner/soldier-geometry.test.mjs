@@ -51,7 +51,7 @@ test("Soldier Field exposes a uniform-backed inspection camera", async () => {
     assert.ok(page.includes(`id="${controlId}"`), `Missing camera control: ${controlId}`);
   }
   assert.match(page, /@binding\(1\) var<uniform> camera: Camera/);
-  assert.match(page, /cameraBuffer=device\.createBuffer\(\{size:16,usage:GPUBufferUsage\.UNIFORM\|GPUBufferUsage\.COPY_DST\}\)/);
+  assert.match(page, /cameraBuffer=device\.createBuffer\(\{size:32,usage:GPUBufferUsage\.UNIFORM\|GPUBufferUsage\.COPY_DST\}\)/);
   assert.match(page, /input\.addEventListener\("input"/);
   assert.match(page, /querySelector\("#camera-reset"\)\.addEventListener\("click"/);
 });
