@@ -72,7 +72,7 @@ jobs:
           source_script = source_identity && source_identity["run"]
           abort "manual observer branch is not exact" unless source_script&.include?("adp/rawwar-diagnostic-evidence-bridge")
           abort "manual observer does not require the explicit fixture marker" unless source_script&.include?("[CONTROLLED FAILURE FIXTURE]")
-          abort "manual observer does not verify the failing contract step" unless source_script&.include?("Run executable contract checks")
+          abort "manual observer does not verify the failing contract step" unless source_script&.include?("Fail closed when required provider checks did not pass")
           validator = observer_steps.find { |step| step["name"] == "Validate pass or actionable-failure evidence" }
           validator_script = validator && validator["run"]
           abort "initial evidence envelope is not required" unless validator_script&.include?('ciai.workflow-evidence')
@@ -124,7 +124,7 @@ jobs:
             display_title="$(jq -r '.display_title // .name // ""' <<< "$run_json")"
             [[ "$display_title" == *"[CONTROLLED FAILURE FIXTURE]"* ]]
             jobs_json="$(gh api "repos/$TARGET_REPOSITORY/actions/runs/$SOURCE_RUN_ID/jobs?per_page=100")"
-            jq -e 'any(.jobs[]; any(.steps[]; .name == "Run executable contract checks" and .conclusion == "failure"))' <<< "$jobs_json" >/dev/null
+            jq -e 'any(.jobs[]; any(.steps[]; .name == "Fail closed when required provider checks did not pass" and .conclusion == "failure"))' <<< "$jobs_json" >/dev/null
           fi
           run_attempt="$(jq -r '.run_attempt // 0' <<< "$run_json")"
           [[ "$run_attempt" =~ ^[1-9][0-9]*$ ]]
