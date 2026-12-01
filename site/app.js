@@ -137,8 +137,8 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   // Translate pilot inputs into a camera-relative view, not just decorative instrument readouts.
   const scene=el("flightScene");
   if(scene){
-   const laneWidth=progress<70?520-progress*3:310-(progress-70)*5;
-   const lateral=clamp(offset/Math.max(1,laneWidth*.5),-1,1);
+   const cameraLaneWidth=progress<70?520-progress*3:310-(progress-70)*5;
+   const lateral=clamp(offset/Math.max(1,cameraLaneWidth*.5),-1,1);
    const bank=clamp(roll*.55+heading.value*.035+lateral*5,-18,18);
    const nose=clamp(pitch*.42+(speed-90)*.018,-12,12);
    const drift=clamp(-lateral*24+yaw*.22,-42,42);
