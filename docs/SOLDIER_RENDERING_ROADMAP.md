@@ -120,7 +120,7 @@ The Renderer decides what detail the observer needs. Visualize owns GPU-facing p
 1. Promote Soldier Field from a repository-only experiment to a directly accessible Pages exhibit.
 2. Give visitors a six-view gallery and a one-click route into the interactive WebGPU lab.
 3. Improve the geometry in controlled increments while preserving the 38-part identity contract until a versioned inventory migration is justified.
-4. Add camera orbit/inspection and selectable part highlighting before adding expensive surface detail.
+4. Add selectable part highlighting and camera-target framing so inspection can move from the whole soldier to an individual component.
 5. Establish the Level 1 body/armor design and capture creator decisions before committing to a final visual language.
 6. Add geometry, rig, material, and rendering acceptance tests as each layer becomes real.
 
