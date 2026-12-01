@@ -236,6 +236,31 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   if(!landed&&!failed)raf=requestAnimationFrame(tick);
  };
  const start=()=>{cancelAnimationFrame(raf);autopilot=false;padsDeployed=false;speed=180;offset=0;progress=0;altitude=400000;banking=0;landed=false;failed=false;recoveryUsed=false;last=0;throttle.value=58;heading.value=0;thrusters.forEach(control=>control.value=35);gimbals.forEach(control=>control.value=0);if(yawControl)yawControl.value=0;if(pitchControl)pitchControl.value=0;if(rollControl)rollControl.value=0;el("landingResult").hidden=true;el("vectorPanel").hidden=true;say("Shuttle, tower. You are cleared for final approach. Hold the centerline and begin reducing speed. We have you on scope.","TOWER // CLEARANCE GRANTED");render();raf=requestAnimationFrame(tick);};
+
+ // Direct canopy look: drag the forward window to look around from the pilot seat.
+ // The same attitude controls drive the shared world camera and remain synchronized with the instruments.
+ const flightViewport=el("flightScene")?.closest(".flight-screen");
+ let lookPointer=null,lastLookX=0,lastLookY=0;
+ flightViewport?.addEventListener("pointerdown",event=>{
+  if(event.button!==0||event.target.closest("button,input,a"))return;
+  lookPointer=event.pointerId;lastLookX=event.clientX;lastLookY=event.clientY;
+  flightViewport.setPointerCapture?.(lookPointer);
+  flightViewport.classList.add("looking");
+ });
+ flightViewport?.addEventListener("pointermove",event=>{
+  if(lookPointer!==event.pointerId)return;
+  const dx=event.clientX-lastLookX,dy=event.clientY-lastLookY;
+  lastLookX=event.clientX;lastLookY=event.clientY;
+  if(yawControl)yawControl.value=String(clamp(Number(yawControl.value)-dx*.18,-180,180));
+  if(pitchControl)pitchControl.value=String(clamp(Number(pitchControl.value)+dy*.16,-65,65));
+  render();
+ });
+ const endLook=event=>{
+  if(lookPointer!==event.pointerId)return;
+  lookPointer=null;flightViewport?.classList.remove("looking");
+ };
+ flightViewport?.addEventListener("pointerup",endLook);
+ flightViewport?.addEventListener("pointercancel",endLook);
  yawControl?.addEventListener("input",render);pitchControl?.addEventListener("input",render);rollControl?.addEventListener("input",render);
  throttle.addEventListener("input",render);heading.addEventListener("input",render);thrusters.forEach(control=>control.addEventListener("input",render));gimbals.forEach(control=>control.addEventListener("input",render));
  if(voiceButton)voiceButton.addEventListener("click",()=>{
