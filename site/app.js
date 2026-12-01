@@ -86,13 +86,30 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
    ["spaceportLayer",blend(p,89,98)]
   ];
   weights.forEach(([id,value])=>el(id)?.setAttribute("opacity",String(value)));
-  const orbitScale=1+p*.004;
-  el("orbitLayer")?.setAttribute("transform",`translate(${450*(1-orbitScale)} ${470*(1-orbitScale)}) scale(${orbitScale})`);
-  el("atmosphereLayer")?.setAttribute("transform",`translate(0 ${(p-18)*-1.1}) scale(${1+Math.max(0,p-18)*.003} 1)`);
-  el("cloudLayer")?.setAttribute("transform",`translate(0 ${(p-40)*-1.5}) scale(${1+Math.max(0,p-40)*.004} 1)`);
-  el("terrainLayer")?.setAttribute("transform",`translate(0 ${(p-60)*-2.2}) scale(${1+Math.max(0,p-60)*.008} 1)`);
-  el("cityLayer")?.setAttribute("transform",`translate(0 ${(p-78)*-4}) scale(${1+Math.max(0,p-78)*.018} 1)`);
-  el("spaceportLayer")?.setAttribute("transform",`translate(0 ${(p-94)*-9}) scale(${1+Math.max(0,p-94)*.045} 1)`);
+  // A single pilot camera drives layered world parallax. Nearby terrain reacts more
+  // strongly than the distant planet, preserving a coherent horizon as the craft moves.
+  const yaw=Number(el("yawControl")?.value||0);
+  const pitch=Number(el("pitchControl")?.value||0);
+  const roll=Number(el("rollControl")?.value||0);
+  const cameraX=clamp(yaw*1.35,-70,70);
+  const cameraY=clamp(-pitch*1.25,-55,55);
+  const cameraRoll=clamp(roll*.22,-9,9);
+  const layers=[
+   ["orbitLayer",1-blend(p,12,25),1+p*.004,0,0,.18],
+   ["atmosphereLayer",blend(p,12,27)*(1-blend(p,36,48)),1+Math.max(0,p-18)*.003,(p-18)*-1.1,0,.32],
+   ["cloudLayer",blend(p,34,49)*(1-blend(p,56,67)),1+Math.max(0,p-40)*.004,(p-40)*-1.5,0,.48],
+   ["terrainLayer",blend(p,54,67)*(1-blend(p,75,84)),1+Math.max(0,p-60)*.008,(p-60)*-2.2,0,.72],
+   ["cityLayer",blend(p,73,84)*(1-blend(p,91,97)),1+Math.max(0,p-78)*.018,(p-78)*-4,0,.9],
+   ["spaceportLayer",blend(p,89,98),1+Math.max(0,p-94)*.045,(p-94)*-9,0,1.15]
+  ];
+  layers.forEach(([id,opacity,scale,stageY,stageX,depth])=>{
+   const x=cameraX*depth+stageX,y=cameraY*depth+stageY;
+   el(id)?.setAttribute("opacity",String(opacity));
+   el(id)?.setAttribute("transform",`translate(${450*(1-scale)+x} ${470*(1-scale)+y}) rotate(${cameraRoll*depth} 450 235) scale(${scale})`);
+  });
+  // Atmospheric drift is deliberately subtle; it adds depth without obscuring flight cues.
+  const cloudDrift=Math.sin(performance.now()*.00012)*5;
+  el("cloudLayer")?.setAttribute("data-drift",String(cloudDrift));
   const stage=sceneStage(p);
   if(el("flightPhase"))el("flightPhase").textContent=landed?"SPACEPORT TOUCHDOWN CONFIRMED":failed?"APPROACH ABORTED":stage+" · "+(12.4*(1-p/100)).toFixed(1)+" KM";
  };
