@@ -549,3 +549,90 @@ body.immersive .cockpit-shell:before,body.immersive .cockpit-shell:after{width:c
 .soldier-lab-callout .actionbtn{flex:0 0 auto;white-space:nowrap}
 @media(max-width:900px){.soldier-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.soldier-gallery{gap:8px}.soldier-gallery figcaption{padding:9px}.soldier-lab-callout{display:block}.soldier-lab-callout .actionbtn{display:inline-block;margin-top:16px;white-space:normal}}
+
+
+/* Flight-deck pass: instrument surfaces read as hardware, while the forward view responds to pilot attitude. */
+body.immersive .cockpit-shell{
+ perspective:1400px;
+ background:
+  radial-gradient(ellipse at 50% -20%,#334b4b66,transparent 55%),
+  linear-gradient(180deg,#111d22 0%,#060c10 48%,#0a1115 100%);
+ border:1px solid #536a66;
+ box-shadow:inset 0 1px #a5c5b533,inset 0 -18px 42px #0009,0 28px 90px #000c;
+}
+body.immersive .cockpit-forward{
+ transform:translateZ(8px);
+ background:
+  linear-gradient(145deg,#34494b 0%,#17272c 18%,#0a1419 42%,#1c3032 72%,#070d11 100%);
+ border:2px solid #607b75;
+ box-shadow:
+  inset 0 2px 1px #c4e2d344,
+  inset 0 -12px 24px #000b,
+  0 22px 48px #000c,
+  0 0 0 1px #020609;
+}
+body.immersive .flight-screen.viewport-window{
+ position:relative;
+ isolation:isolate;
+ background:#071116;
+ border:8px solid #080e12;
+ box-shadow:
+  inset 0 0 0 1px #9cc6b344,
+  inset 0 0 48px #000d,
+  0 0 0 2px #78938a,
+  0 0 0 5px #17282b,
+  0 12px 24px #000b;
+}
+body.immersive .flight-screen.viewport-window:before{
+ content:"";
+ position:absolute;inset:0;z-index:3;pointer-events:none;
+ background:
+  linear-gradient(112deg,transparent 0 8%,#d8fff00b 8.2%,transparent 18% 77%,#d8fff008 77.2%,transparent 88%),
+  linear-gradient(180deg,#d9fff00c,transparent 18% 78%,#0005);
+ box-shadow:inset 0 0 55px #000a;
+}
+body.immersive .flight-screen.viewport-window:after{
+ content:"";
+ position:absolute;inset:0;z-index:4;pointer-events:none;
+ background:linear-gradient(116deg,transparent 0 14%,#d9fff012 14.2%,transparent 25% 74%,#d9fff00a 74.2%,transparent 85%);
+ mix-blend-mode:screen;
+}
+body.immersive #flightScene{
+ transition:transform 180ms ease-out,filter 300ms ease;
+ will-change:transform;
+ backface-visibility:hidden;
+}
+body.immersive .pilot-board{
+ transform:translateZ(2px);
+ border-color:#536d68;
+ background:
+  linear-gradient(155deg,#25383a 0%,#101d21 22%,#081116 70%,#17282a 100%);
+ box-shadow:inset 0 1px #c2e2d522,inset 0 -12px 24px #0009,0 22px 52px #000a;
+}
+body.immersive .master-flight-controls{
+ background:linear-gradient(180deg,#0b151a,#18272a 48%,#091116);
+ border:1px solid #4d625e;
+ box-shadow:inset 0 1px #c1ddd522,inset 0 -5px 12px #0009;
+}
+body.immersive .master-flight-controls input[type=range]{
+ appearance:none;-webkit-appearance:none;height:9px;border-radius:8px;
+ background:linear-gradient(180deg,#03080b,#263a3a 48%,#080e12);
+ border:1px solid #617872;box-shadow:inset 0 2px 4px #000c,0 1px #b5d3c522;
+ accent-color:#91d7bd;cursor:ew-resize;
+}
+body.immersive .master-flight-controls input[type=range]::-webkit-slider-thumb{
+ appearance:none;-webkit-appearance:none;width:23px;height:23px;border-radius:50%;
+ background:radial-gradient(circle at 35% 28%,#f1f6f1 0 10%,#9aa9a5 24%,#414e50 58%,#11191c 74%);
+ border:2px solid #d1e4db;box-shadow:0 2px 5px #000c,inset 0 1px #fff8;
+}
+body.immersive .master-flight-controls input[type=range]::-moz-range-thumb{
+ width:20px;height:20px;border-radius:50%;
+ background:radial-gradient(circle at 35% 28%,#f1f6f1 0 10%,#9aa9a5 24%,#414e50 58%,#11191c 74%);
+ border:2px solid #d1e4db;box-shadow:0 2px 5px #000c,inset 0 1px #fff8;
+}
+body.immersive .master-flight-controls label{
+ color:#9db8ae;text-shadow:0 1px 2px #000;letter-spacing:.14em;
+}
+@media(prefers-reduced-motion:reduce){
+ body.immersive #flightScene{transition:none}
+}
