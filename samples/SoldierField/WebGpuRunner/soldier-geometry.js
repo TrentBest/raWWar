@@ -94,10 +94,10 @@ function appendEllipsoid(out,center,radii,color,segments=10,rings=6){
   for(const j of [0,1,2,0,2,3])out.push(...p[j],...color);
  }
 }
-export function buildSoldierGeometry(){
+export function buildSoldierGeometry({highlightPartId=null,highlightColor=[1,0.48,0.08]}={}){
  const out=[];
  for(const part of SOLDIER_PARTS){
-  const color=MATERIALS[part.material];
+  const color=part.id===highlightPartId?highlightColor:MATERIALS[part.material];
   if(part.shape==="box")appendBox(out,part.at,part.size,color);
   else if(part.shape==="ellipsoid")appendEllipsoid(out,part.at,part.radii,color,part.segments??10,part.rings??6);
   else throw new Error("Unsupported geometry primitive: "+part.shape);
