@@ -157,7 +157,9 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
    const nose=clamp(pitch*.42+(speed-90)*.018,-12,12);
    const drift=clamp(-lateral*24+yaw*.22,-42,42);
    const descent=clamp((progress-18)*.035,-1,3);
-   scene.style.transform=`perspective(1100px) translate3d(${drift}px,${descent}px,0) rotateX(${nose}deg) rotateZ(${bank}deg) scale(1.035)`;
+   // The world layers already receive the shared camera transform below.
+   // Keep only optical response here; applying a second SVG transform would double-count pilot input.
+   scene.style.transform="none";
    scene.style.transformOrigin="50% 52%";
    scene.style.filter=`saturate(${1.02+Math.min(.22,progress*.002)}) contrast(1.04)`;
    el("flightScene").parentElement.style.setProperty("--canopy-bank",bank+"deg");
