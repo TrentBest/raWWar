@@ -67,7 +67,7 @@ jobs:
           abort "validation job is not restricted to pull_request" unless document.dig("jobs", "validate-workflow", "if") == "github.event_name == 'pull_request'"
           observer_steps = document.dig("jobs", "observe", "steps")
           checkout = observer_steps.find { |step| step["name"] == "Check out pinned CiAi observer source" }
-          abort "observer is not pinned to the canonical initial CiAi producer" unless checkout&.dig("with", "ref") == "69f65e4ab1d727851d4d1ff93eb9bcece2d92e9f"
+          abort "observer is not pinned to the canonical initial CiAi producer" unless checkout&.dig("with", "ref") == "59814da0c4c01fd9ece4f75edc783ba7758ab8dd"
           source_identity = observer_steps.find { |step| step["name"] == "Validate source identity" }
           source_script = source_identity && source_identity["run"]
           abort "manual observer branch is not exact" unless source_script&.include?("adp/rawwar-diagnostic-evidence-bridge")
@@ -219,7 +219,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: TrentBest/TheSingularityWorkshop.CiAi
-          ref: 69f65e4ab1d727851d4d1ff93eb9bcece2d92e9f
+          ref: 59814da0c4c01fd9ece4f75edc783ba7758ab8dd
           path: ciai
           submodules: recursive
           persist-credentials: false
