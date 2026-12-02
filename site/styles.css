@@ -656,3 +656,58 @@ body.immersive #flightScene{position:relative;z-index:0;transition:opacity .7s e
 body.immersive .flight-screen:has(.planet-renderer.renderer-ready) #flightScene{opacity:0}
 body.immersive .flight-screen>.screen-label,body.immersive .flight-screen>.look-hint{z-index:5;position:absolute}
 @media(prefers-reduced-motion:reduce){body.immersive .planet-renderer{transition:none}}
+
+
+/* Flight deck: tactile instrument bezels, restrained status illumination and layered hardware depth. */
+body.immersive .pilot-board{
+ position:relative;
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse at 50% 0%,#41615a25,transparent 48%),
+  repeating-linear-gradient(0deg,#ffffff03 0 1px,transparent 1px 4px),
+  linear-gradient(155deg,#25383a 0%,#101d21 22%,#081116 70%,#17282a 100%);
+}
+body.immersive .board-grid>section,
+body.immersive .master-flight-controls,
+body.immersive .autopilot-strip,
+body.immersive .board-footer{
+ position:relative;
+ border-radius:5px;
+ box-shadow:inset 0 1px #d4f2e51a,inset 0 -2px 5px #000b,0 2px 5px #0007;
+}
+body.immersive .propulsion-bank .thruster-control{
+ position:relative;
+ border-radius:4px;
+ background:
+  linear-gradient(90deg,#ffffff08,transparent 18% 82%,#0005),
+  linear-gradient(160deg,#1b2c30,#081116 70%);
+}
+body.immersive .propulsion-bank .thruster-control:before{
+ content:"";
+ position:absolute;left:7px;right:7px;top:4px;height:1px;
+ background:linear-gradient(90deg,transparent,#9bc7b65c,transparent);
+ pointer-events:none;
+}
+body.immersive .board-plan{
+ position:relative;
+ background:
+  radial-gradient(ellipse at 50% 45%,#183b3c 0,#0a171c 65%,#050b0f 100%);
+ box-shadow:inset 0 0 28px #000d,inset 0 1px #b8d9c522,0 2px 7px #0009;
+}
+body.immersive .telemetry{
+ text-shadow:0 0 9px #8be0bd30;
+}
+body.immersive .cockpit-top,
+body.immersive .cockpit-bottom{
+ box-shadow:inset 0 1px #c5e4d31b,inset 0 -1px #000a,0 2px 8px #0008;
+}
+body.immersive .pilot-cue-panel{
+ border-radius:3px;
+ box-shadow:inset 0 0 18px #50c38b12;
+}
+body.immersive .flight-screen.viewport-window{
+ box-shadow:inset 0 0 0 1px #b7d8cb55,inset 0 0 48px #000d,0 0 0 2px #78938a,0 0 0 5px #17282b,0 12px 24px #000b;
+}
+@media(prefers-reduced-motion:reduce){
+ body.immersive .pilot-cue-active{animation:none}
+}
