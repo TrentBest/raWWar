@@ -80,7 +80,29 @@ jobs:
           validator_script = validator && validator["run"]
           abort "initial evidence envelope is not required" unless validator_script&.include?('ciai.workflow-evidence')
           abort "typed actionable-failure verdict is not accepted" unless validator_script&.include?('"ActionableFailure"')
-          puts "PASS: YAML, source-event boundaries, pinned initial producer, and pass/failure evidence contract are explicit."
+
+          build = YAML.load_file(".github/workflows/build.yml")
+          build_triggers = build["on"] || build[true]
+          dispatch_inputs = build_triggers&.dig("workflow_dispatch", "inputs")
+          %w[candidate_ref candidate_sha request_id operation_id idempotency_key].each do |key|
+            input = dispatch_inputs && dispatch_inputs[key]
+            abort "build workflow is missing optional CiAi dispatch input #{key}" unless input && input["required"] == false && input["type"] == "string"
+          end
+          fixture = dispatch_inputs && dispatch_inputs["contract_failure_fixture"]
+          abort "controlled failure fixture must remain opt-in and false by default" unless fixture && fixture["type"] == "boolean" && fixture["default"] == false
+
+          build_steps = build.dig("jobs", "build-and-contracts", "steps")
+          %w[Resolve\ CiAi\ candidate\ ref Verify\ CiAi\ candidate\ checkout Create\ CiAi\ dispatch\ run\ marker Upload\ CiAi\ dispatch\ run\ marker].each do |step_name|
+            abort "build workflow is missing required step #{step_name}" unless build_steps&.any? { |step| step["name"] == step_name }
+          end
+          marker_creator = build_steps.find { |step| step["name"] == "Create CiAi dispatch run marker" }
+          abort "dispatch marker does not use the unnumbered contract identity" unless marker_creator&.dig("run")&.include?('execution.ciai-dispatch-marker')
+          marker_upload = build_steps.find { |step| step["name"] == "Upload CiAi dispatch run marker" }
+          abort "dispatch marker artifact name does not match the exact-run observer profile" unless marker_upload&.dig("with", "name") == 'ciai-dispatch-marker-${{ github.run_attempt }}'
+          provenance = build_steps.find { |step| step["name"] == "Create exact workflow provenance record" }
+          abort "workflow provenance does not use the unnumbered initial schema" unless provenance&.dig("run")&.include?('ciai.workflow-provenance') && !provenance["run"].include?('ciai.workflow-provenance.v1')
+          abort "approved workflow SHA is not sourced from the protected repository variable" unless document.dig("env", "CIAI_APPROVED_WORKFLOW_SHA") == '${{ vars.CIAI_APPROVED_WORKFLOW_SHA }}'
+          puts "PASS: YAML, source-event boundaries, pinned initial producer, exact candidate checkout, run marker, and unnumbered evidence contracts are explicit."
           RUBY
 
   observe:
