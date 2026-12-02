@@ -41,12 +41,6 @@ jobs:
   build-and-contracts:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out trusted workflow source
-        uses: actions/checkout@v4
-        with:
-          ref: ${{ github.workflow_sha }}
-          path: trusted-workflow
-          persist-credentials: false
       - name: Resolve CiAi candidate ref
         if: ${{ inputs.candidate_ref != '' || inputs.candidate_sha != '' || inputs.request_id != '' || inputs.operation_id != '' || inputs.idempotency_key != '' }}
         shell: bash
