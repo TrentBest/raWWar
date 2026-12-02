@@ -217,11 +217,19 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  const tick=t=>{
   if(!last)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;
   if(!landed&&!failed){
-   const target=Number(throttle.value)*2.65;
+   // The final descent has a physical speed envelope even with manual throttle.
+   // This prevents a default-throttle run from reaching the pad at orbital velocity.
+   const pilotTarget=Number(throttle.value)*2.65;
+   const descentTarget=180-108*blend(progress,58,100);
+   const target=Math.min(pilotTarget,descentTarget);
    speed+=clamp(target-speed,-38*dt,24*dt);
    if(banking>0){speed=Math.max(0,speed-72*dt);banking=Math.max(0,banking-dt);}
    offset+=Number(heading.value)*1.55*dt;
    progress+=Math.max(0,speed)/260*dt*5.2;
+   if(progress>=78&&!padsDeployed){
+    padsDeployed=true;
+    say("Final-approach gate confirmed. Landing pads deployed automatically; locks are verified. Maintain centerline through touchdown.","LANDING SYSTEM // AUTO DEPLOYED");
+   }
    altitude=Math.max(0,400000-progress*4000);
    const width=progress<70?520-progress*3:310-(progress-70)*5;
    if(Math.abs(offset)>width*.5){
