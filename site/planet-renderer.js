@@ -20,6 +20,7 @@
  float box(vec3 p,vec3 b){vec3 q=abs(p)-b;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.);}
  mat3 camera(){float cy=cos(yaw),sy=sin(yaw),cp=cos(pitch),sp=sin(pitch),cr=cos(roll),sr=sin(roll);return mat3(cy,0.,-sy,sy*sp,cp,cy*sp,sy*cp,-sp,cy*cp)*mat3(cr,sr,0.,-sr,cr,0.,0.,0.,1.);}
  vec3 planet(vec3 ro,vec3 rd,float p){
+  // Preserve the first orbital reveal, then physically advance the pilot camera toward the globe.
   vec3 center=vec3(0.,mix(-.82,-.05,smoothstep(.02,.42,p)),-1.5);
   float radius=mix(.78,2.35,smoothstep(.02,.48,p));
   vec3 oc=ro-center;float b=dot(oc,rd),c=dot(oc,oc)-radius*radius,disc=b*b-c;
@@ -98,16 +99,18 @@
  void main(){
   vec2 screen=(gl_FragCoord.xy-.5*resolution)/resolution.y;
   vec3 rd=normalize(camera()*vec3(screen*1.22,-1.3));
-  vec3 ro=vec3(0.,.12,2.8);
+  float approach=smoothstep(.22,.49,p);
+  vec3 ro=vec3(0.,.12,mix(2.8,-.72,approach));
   float p=clamp(progress/100.,0.,1.);
   vec3 stars=vec3(.012,.026,.044)+vec3(.55,.78,.82)*step(.9975,hash(floor(rd*850.)));
   vec3 orbital=planet(ro,rd,p);
   if(orbital.x<0.)orbital=stars;
   vec3 arrival=arrivalWorld(screen,rd,p);
-  float transition=smoothstep(.34,.52,p);
+  // Atmospheric handoff overlaps camera travel: never park on a static full-disc planet.
+  float transition=smoothstep(.39,.57,p);
   vec3 result=mix(orbital,arrival,transition);
   // Re-entry glow peaks during atmospheric crossing, then clears for the surface flyover.
-  float heat=(1.-smoothstep(.28,.52,p))*smoothstep(.22,.36,p);
+  float heat=(1.-smoothstep(.38,.62,p))*smoothstep(.27,.43,p);
   result+=vec3(1.,.25,.07)*heat*.11*(.6+.4*sin(time*9.));
   float vignette=1.-smoothstep(.48,.95,length(screen));
   result*=.72+.28*vignette;
