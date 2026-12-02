@@ -227,7 +227,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   el("landingResult").hidden=false;
   el("landingTitle").textContent=success?"Touchdown confirmed.":"Approach aborted.";
   el("landingCopy").textContent=success?"The shuttle settles onto the platform. The tower confirms a safe landing. You made it home. From here, continue into the installation tour to see the people, facilities, and support systems that make a place like this work.":"The landing envelope was exceeded. The tower pulled you off the approach before the shuttle could make a safe touchdown. Try again; the recovery vector is available.";
-  say(success?"Tower confirms touchdown. Nice flying, pilot.":"Tower has taken you off the approach. Stabilize and request a new vector.","FLIGHT CONTROL // "+(success?"LANDING CONFIRMED":"APPROACH ABORT"));
+  announce(success?"Tower confirms touchdown at pad "+assignedLandingPad+". Landing clamps secure. Welcome to the installation.":"Tower has taken you off the approach. Stabilize and request a new vector.","FLIGHT CONTROL // "+(success?"LANDING CONFIRMED":"APPROACH ABORT"));
   cancelAnimationFrame(raf);raf=0;render();
  };
  const tick=t=>{
@@ -269,7 +269,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   }
   if(!landed&&!failed)raf=requestAnimationFrame(tick);
  };
- const start=()=>{cancelAnimationFrame(raf);autopilot=true;padsDeployed=false;speed=180;offset=0;progress=0;altitude=400000;banking=0;landed=false;failed=false;recoveryUsed=false;last=0;lastAnnouncedStage="";assignedLandingPad=7;throttle.value=68;heading.value=0;thrusters.forEach(control=>control.value=35);gimbals.forEach(control=>control.value=0);if(yawControl)yawControl.value=0;if(pitchControl)pitchControl.value=0;if(rollControl)rollControl.value=0;el("landingResult").hidden=true;el("vectorPanel").hidden=true;announce("Welcome aboard. Shuttle systems nominal. Autopilot engaged. We are beginning the standard planetary arrival sequence. You may disengage autopilot at any time to take manual control.","FLIGHT COMPUTER // ARRIVAL SEQUENCE");render();raf=requestAnimationFrame(tick);};
+ const start=()=>{cancelAnimationFrame(raf);autopilot=true;padsDeployed=false;speed=180;offset=0;progress=0;altitude=400000;banking=0;landed=false;failed=false;recoveryUsed=false;last=0;lastAnnouncedStage="orbital";assignedLandingPad=7;throttle.value=68;heading.value=0;thrusters.forEach(control=>control.value=35);gimbals.forEach(control=>control.value=0);if(yawControl)yawControl.value=0;if(pitchControl)pitchControl.value=0;if(rollControl)rollControl.value=0;el("landingResult").hidden=true;el("vectorPanel").hidden=true;announce("Welcome aboard. Shuttle systems nominal. Autopilot engaged. We are beginning the standard planetary arrival sequence. You may disengage autopilot at any time to take manual control.","FLIGHT COMPUTER // ARRIVAL SEQUENCE");render();raf=requestAnimationFrame(tick);};
 
  // Direct canopy look: drag the forward window to look around from the pilot seat.
  // The same attitude controls drive the shared world camera and remain synchronized with the instruments.
