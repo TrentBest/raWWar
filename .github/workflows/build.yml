@@ -53,8 +53,8 @@ jobs:
           IDEMPOTENCY_KEY: ${{ inputs.idempotency_key }}
         run: |
           set -euo pipefail
-          [[ "$CANDIDATE_REF" =~ ^refs/heads/feature/[A-Za-z0-9._/-]+$ ]] || {
-            echo "::error::CiAi candidate ref must be an isolated refs/heads/feature/* branch."
+          [[ "$CANDIDATE_REF" =~ ^refs/heads/(feature|adp|integration|work)/[A-Za-z0-9._/-]+$ ]] || {
+            echo "::error::CiAi candidate ref must be an isolated feature, adp, integration, or work branch."
             exit 1
           }
           case "$CANDIDATE_REF" in
