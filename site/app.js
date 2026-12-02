@@ -233,12 +233,15 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  const tick=t=>{
   if(!last)last=t;const dt=Math.min(.05,(t-last)/1000);last=t;
   if(!landed&&!failed){
-   // The final descent has a physical speed envelope even with manual throttle.
-   // This prevents a default-throttle run from reaching the pad at orbital velocity.
+   // Autopilot owns its guidance commands only while engaged. Disengaging it
+   // leaves throttle and lateral-vector inputs entirely in the pilot's hands.
+   if(autopilot){
+    const guidedSpeed=180-115*smoothstep(progress/100);
+    throttle.value=String(clamp(Math.round(guidedSpeed/2.65),0,100));
+    heading.value=String(Math.round(clamp(-offset*.45,-35,35)));
+   }
    const pilotTarget=Number(throttle.value)*2.65;
-   const descentTarget=180-108*blend(progress,58,100);
-   const target=Math.min(pilotTarget,descentTarget);
-   speed+=clamp(target-speed,-38*dt,24*dt);
+   speed+=clamp(pilotTarget-speed,-38*dt,24*dt);
    if(banking>0){speed=Math.max(0,speed-72*dt);banking=Math.max(0,banking-dt);}
    offset+=Number(heading.value)*1.55*dt;
    progress+=Math.max(0,speed)/260*dt*5.2;
