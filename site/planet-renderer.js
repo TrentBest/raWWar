@@ -100,7 +100,7 @@
   vec2 screen=(gl_FragCoord.xy-.5*resolution)/resolution.y;
   vec3 rd=normalize(camera()*vec3(screen*1.22,-1.3));
   float approach=smoothstep(.22,.49,p);
-  vec3 ro=vec3(0.,.12,mix(2.8,-.72,approach));
+  vec3 ro=vec3(0.,.12,mix(2.8,1.0,approach));
   float p=clamp(progress/100.,0.,1.);
   vec3 stars=vec3(.012,.026,.044)+vec3(.55,.78,.82)*step(.9975,hash(floor(rd*850.)));
   vec3 orbital=planet(ro,rd,p);
