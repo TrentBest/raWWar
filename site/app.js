@@ -50,7 +50,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  const thrusters=[1,2,3,4].map(n=>el("thruster"+n));
  const guidanceTargets=["throttle","heading","bankButton","deployPadsButton"];
  const voiceButton=el("voiceToggle");
- let voiceEnabled=false,lastGuidance="";
+ let voiceEnabled=true,lastGuidance="",lastAnnouncedStage="",assignedLandingPad=7;
  const guidance=(key,message,call,targets=[])=>{
   guidanceTargets.forEach(id=>el(id)?.classList.remove("pilot-cue-active"));
   targets.forEach(id=>el(id)?.classList.add("pilot-cue-active"));
@@ -68,6 +68,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  const yawControl=el("yawControl"),pitchControl=el("pitchControl"),rollControl=el("rollControl");
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const say=(message,call)=>{el("towerMessage").textContent=message;el("towerCall").textContent=call;};
+ const announce=(message,call)=>{say(message,call);if(voiceEnabled&&"speechSynthesis"in window){window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(message);utterance.rate=.94;utterance.pitch=.92;utterance.volume=.9;window.speechSynthesis.speak(utterance);}};
  const limit=()=>progress<35?220:progress<70?150:85;
  const smoothstep=t=>{const x=clamp(t,0,1);return x*x*(3-2*x);};
  const blend=(p,a,b)=>smoothstep((p-a)/(b-a));
@@ -111,11 +112,25 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   if(el("flightPhase"))el("flightPhase").textContent=landed?"SPACEPORT TOUCHDOWN CONFIRMED":failed?"APPROACH ABORTED":stage+" · "+(12.4*(1-p/100)).toFixed(1)+" KM";
  };
  const autopilotPhase=()=>{
-  if(progress<22)return "PROFILE: STABILIZE / HOLD CENTERLINE";
-  if(progress<58)return "PROFILE: CONTROLLED DECELERATION";
-  if(progress<78)return "PROFILE: FINAL ALIGNMENT";
+  if(progress<18)return "PROFILE: ORBITAL VECTOR / CENTERLINE";
+  if(progress<40)return "PROFILE: ATMOSPHERIC ENTRY";
+  if(progress<65)return "PROFILE: CLOUD BREAK / TERRAIN ACQUISITION";
+  if(progress<82)return "PROFILE: FINAL APPROACH / PAD "+String(assignedLandingPad).padStart(2,"0");
   if(progress<100)return "PROFILE: LANDING PADS DEPLOYED";
   return "PROFILE: TOUCHDOWN";
+ };
+ const announceFlightPhase=()=>{
+  const phase=progress<18?"orbital":progress<40?"entry":progress<65?"cloudbreak":progress<82?"final":"landing";
+  if(phase===lastAnnouncedStage)return;
+  lastAnnouncedStage=phase;
+  const messages={
+   orbital:["Approach corridor acquired. Autopilot engaged. Shuttle is aligning for planetary descent.","FLIGHT COMPUTER // APPROACH PROFILE"],
+   entry:["Now entering the atmosphere. Thermal load rising. Autopilot is holding the assigned flight corridor.","FLIGHT COMPUTER // ATMOSPHERIC ENTRY"],
+   cloudbreak:["Cloud break in progress. Terrain radar is acquiring the installation. Stand by for landing assignment.","FLIGHT COMPUTER // TERRAIN ACQUISITION"],
+   final:["Now on final approach, entering critical corridor. Autopilot engaged. Landing at pad "+assignedLandingPad+". Landing gear deploying automatically.","TOWER // FINAL APPROACH / PAD "+String(assignedLandingPad).padStart(2,"0")],
+   landing:["Landing pad "+assignedLandingPad+" in sight. Final descent initiated. Maintain restraint unless you choose to disengage autopilot.","TOWER // LANDING SEQUENCE / PAD "+String(assignedLandingPad).padStart(2,"0")]
+  };
+  const [message,call]=messages[phase];announce(message,call);
  };
  const render=()=>{
   if(autopilot&&!landed&&!failed){
@@ -175,6 +190,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   if(el("pitchControlValue"))el("pitchControlValue").textContent=pitch+"°";
   if(el("rollControlValue"))el("rollControlValue").textContent=roll+"°";
   const heat=clamp((speed-95)/125,0,1)*clamp(progress/35,0,1);el("reentryHeatField").setAttribute("opacity",String(heat*.85));document.body.classList.toggle("entry-vibration",heat>.18);document.body.classList.toggle("severe-entry",heat>.68);
+  announceFlightPhase();
   updateWorld();
   window.raWWarPlanetRenderer?.update({
    progress,
@@ -250,7 +266,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   }
   if(!landed&&!failed)raf=requestAnimationFrame(tick);
  };
- const start=()=>{cancelAnimationFrame(raf);autopilot=false;padsDeployed=false;speed=180;offset=0;progress=0;altitude=400000;banking=0;landed=false;failed=false;recoveryUsed=false;last=0;throttle.value=58;heading.value=0;thrusters.forEach(control=>control.value=35);gimbals.forEach(control=>control.value=0);if(yawControl)yawControl.value=0;if(pitchControl)pitchControl.value=0;if(rollControl)rollControl.value=0;el("landingResult").hidden=true;el("vectorPanel").hidden=true;say("Shuttle, tower. You are cleared for final approach. Hold the centerline and begin reducing speed. We have you on scope.","TOWER // CLEARANCE GRANTED");render();raf=requestAnimationFrame(tick);};
+ const start=()=>{cancelAnimationFrame(raf);autopilot=true;padsDeployed=false;speed=180;offset=0;progress=0;altitude=400000;banking=0;landed=false;failed=false;recoveryUsed=false;last=0;lastAnnouncedStage="";assignedLandingPad=7;throttle.value=68;heading.value=0;thrusters.forEach(control=>control.value=35);gimbals.forEach(control=>control.value=0);if(yawControl)yawControl.value=0;if(pitchControl)pitchControl.value=0;if(rollControl)rollControl.value=0;el("landingResult").hidden=true;el("vectorPanel").hidden=true;announce("Welcome aboard. Shuttle systems nominal. Autopilot engaged. We are beginning the standard planetary arrival sequence. You may disengage autopilot at any time to take manual control.","FLIGHT COMPUTER // ARRIVAL SEQUENCE");render();raf=requestAnimationFrame(tick);};
 
  // Direct canopy look: drag the forward window to look around from the pilot seat.
  // The same attitude controls drive the shared world camera and remain synchronized with the instruments.
@@ -297,7 +313,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   else {padsDeployed=true;say("Landing pads deployed. Verify the locks and maintain a stable approach.","LANDING SYSTEM // DEPLOYED");}
   render();
  });
- el("autopilotButton")?.addEventListener("click",()=>{autopilot=!autopilot;say(autopilot?"Autopilot engaged. It will manage the training model's throttle and lateral vector.":"Autopilot disengaged. Pilot has control.","AUTOPILOT // "+(autopilot?"ENGAGED":"DISENGAGED"));render();});
+ el("autopilotButton")?.addEventListener("click",()=>{autopilot=!autopilot;if(autopilot)announce("Autopilot engaged. Flight computer resuming the assigned planetary arrival profile.","AUTOPILOT // ENGAGED");else announce("Autopilot disengaged. You have the controls. Manual flight authority transferred to the pilot. Stay aware of speed, alignment, and atmospheric loads.","AUTOPILOT // PILOT CONTROL");render();});
  el("bankButton").addEventListener("click",()=>{banking=2.1;heading.value=String(clamp(Number(heading.value),-25,25));say("Bank maneuver acknowledged. Lateral thrusters are bleeding off forward velocity. Recover to centerline when speed is inside the envelope.","MANEUVER // BANK / SPEED BLEED");render();});
  el("redirectButton").addEventListener("click",()=>{el("vectorPanel").hidden=!el("vectorPanel").hidden;});
  el("closeVector").addEventListener("click",()=>el("vectorPanel").hidden=true);
