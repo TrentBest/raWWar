@@ -25,6 +25,15 @@ on:
     paths:
       - .github/workflows/build.yml
       - .github/workflows/ciai-evidence.yml
+  push:
+    branches:
+      - feature/**
+      - adp/**
+      - integration/**
+      - work/**
+    paths:
+      - .github/workflows/build.yml
+      - .github/workflows/ciai-evidence.yml
 
 permissions:
   contents: read
@@ -36,7 +45,7 @@ concurrency:
 
 jobs:
   validate-workflow:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -44,7 +53,7 @@ jobs:
       - name: Check out proposed workflow
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
-          ref: ${{ github.event.pull_request.head.sha }}
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
       - name: Parse and assert the observer workflow contract
         shell: bash
@@ -65,7 +74,7 @@ jobs:
           abort "pull_request validation trigger is missing" unless triggers["pull_request"]
           abort "observe job is missing" unless document.dig("jobs", "observe")
           abort "observer event boundary is not exact" unless document.dig("jobs", "observe", "if") == "github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'"
-          abort "validation job is not restricted to pull_request" unless document.dig("jobs", "validate-workflow", "if") == "github.event_name == 'pull_request'"
+          abort "validation job is not restricted to pull_request" unless document.dig("jobs", "validate-workflow", "if") == "github.event_name == 'pull_request' || github.event_name == 'push'"
           observer_steps = document.dig("jobs", "observe", "steps")
           checkout = observer_steps.find { |step| step["name"] == "Check out pinned CiAi observer source" }
           abort "observer is not pinned to the canonical initial CiAi producer" unless checkout&.dig("with", "ref") == "59814da0c4c01fd9ece4f75edc783ba7758ab8dd"
