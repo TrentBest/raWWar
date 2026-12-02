@@ -107,6 +107,44 @@ jobs:
             exit 1
           }
           echo "Checked out exact CiAi candidate SHA $actual_sha."
+      - name: Create CiAi dispatch run marker
+        if: ${{ inputs.candidate_sha != '' }}
+        shell: bash
+        env:
+          REQUEST_ID: ${{ inputs.request_id }}
+          OPERATION_ID: ${{ inputs.operation_id }}
+          IDEMPOTENCY_KEY: ${{ inputs.idempotency_key }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          mkdir -p TestResults/dispatch-marker
+          jq -n \
+            --arg contract "execution.ciai-dispatch-marker" \
+            --arg requestId "$REQUEST_ID" \
+            --arg operationId "$OPERATION_ID" \
+            --arg idempotencyKey "$IDEMPOTENCY_KEY" \
+            --argjson runId "$RUN_ID" \
+            --argjson runAttempt "$RUN_ATTEMPT" \
+            '{
+              contract: $contract,
+              requestId: $requestId,
+              operationId: $operationId,
+              idempotencyKey: $idempotencyKey,
+              runId: $runId,
+              runAttempt: $runAttempt
+            }' > TestResults/dispatch-marker/dispatch-marker.json
+          jq -e '
+            keys | sort == ["contract", "idempotencyKey", "operationId", "requestId", "runAttempt", "runId"]
+          ' TestResults/dispatch-marker/dispatch-marker.json >/dev/null
+      - name: Upload CiAi dispatch run marker
+        if: ${{ inputs.candidate_sha != '' && hashFiles('TestResults/dispatch-marker/dispatch-marker.json') != '' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: ciai-dispatch-marker-${{ github.run_attempt }}
+          path: TestResults/dispatch-marker/dispatch-marker.json
+          if-no-files-found: error
+          retention-days: 14
       - name: Create exact workflow provenance record
         id: provenance
         shell: bash
