@@ -113,7 +113,7 @@ jobs:
           provenance = build_steps.find { |step| step["name"] == "Create exact workflow provenance record" }
           abort "workflow provenance does not use the unnumbered initial schema" unless provenance&.dig("run")&.include?('ciai.workflow-provenance') && !provenance["run"].include?('ciai.workflow-provenance.v1')
           expected_approved_workflow_sha = "$" + "{{ vars.CIAI_APPROVED_WORKFLOW_SHA }}"
-          observe_step = observer_steps.find { |step| step["name"] == "Observe source run" }
+          observe_step = observer_steps.find { |step| step["name"] == "Observe exact raWWar source evidence" }
           abort "approved workflow SHA is not sourced from the protected repository variable" unless observe_step&.dig("env", "CIAI_APPROVED_WORKFLOW_SHA") == expected_approved_workflow_sha
           puts "PASS: YAML, source-event boundaries, pinned initial producer, exact candidate checkout, run marker, and unnumbered evidence contracts are explicit."
           RUBY
