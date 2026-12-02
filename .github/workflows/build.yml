@@ -7,6 +7,26 @@ on:
     branches: [master, development]
   workflow_dispatch:
     inputs:
+      candidate_ref:
+        description: "Exact isolated feature branch ref supplied by CiAi"
+        required: false
+        type: string
+      candidate_sha:
+        description: "Exact candidate commit SHA supplied by CiAi"
+        required: false
+        type: string
+      request_id:
+        description: "Persisted CiAi dispatch request identity"
+        required: false
+        type: string
+      operation_id:
+        description: "Persisted CiAi operation identity"
+        required: false
+        type: string
+      idempotency_key:
+        description: "Persisted CiAi dispatch idempotency identity"
+        required: false
+        type: string
       contract_failure_fixture:
         description: "Emit one deliberate failed contract check to verify TRX failure evidence"
         required: false
@@ -21,11 +41,78 @@ jobs:
   build-and-contracts:
     runs-on: ubuntu-latest
     steps:
-      - name: Check out repository
+      - name: Check out trusted workflow source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.workflow_sha }}
+          path: trusted-workflow
+          persist-credentials: false
+      - name: Resolve CiAi candidate ref
+        if: ${{ inputs.candidate_ref != '' || inputs.candidate_sha != '' || inputs.request_id != '' || inputs.operation_id != '' || inputs.idempotency_key != '' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CANDIDATE_REF: ${{ inputs.candidate_ref }}
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+          REQUEST_ID: ${{ inputs.request_id }}
+          OPERATION_ID: ${{ inputs.operation_id }}
+          IDEMPOTENCY_KEY: ${{ inputs.idempotency_key }}
+        run: |
+          set -euo pipefail
+          [[ "$CANDIDATE_REF" =~ ^refs/heads/feature/[A-Za-z0-9._/-]+$ ]] || {
+            echo "::error::CiAi candidate ref must be an isolated refs/heads/feature/* branch."
+            exit 1
+          }
+          case "$CANDIDATE_REF" in
+            *..*|*//*|*/|*'@{'*|*'~'*|*'^'*|*':'*|*'?'*|*'*'*|*'['*|*']'*)
+              echo "::error::CiAi candidate ref contains unsafe Git ref syntax."
+              exit 1
+              ;;
+          esac
+          [[ "$CANDIDATE_SHA" =~ ^[0-9a-fA-F]{40}$ ]] || {
+            echo "::error::CiAi candidate SHA must be a full commit SHA."
+            exit 1
+          }
+          for identity in "$REQUEST_ID" "$OPERATION_ID" "$IDEMPOTENCY_KEY"; do
+            [[ -n "$identity" && ${#identity} -le 128 && ! "$identity" =~ [[:space:][:cntrl:]] ]] || {
+              echo "::error::CiAi dispatch identities must be present, bounded, and token-safe."
+              exit 1
+            }
+          done
+          branch="${CANDIDATE_REF#refs/heads/}"
+          resolved_sha="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$branch" --jq '.object.sha' | tr '[:upper:]' '[:lower:]')"
+          expected_sha="$(printf '%s' "$CANDIDATE_SHA" | tr '[:upper:]' '[:lower:]')"
+          [[ "$resolved_sha" == "$expected_sha" ]] || {
+            echo "::error::CiAi candidate branch no longer resolves to the requested SHA."
+            exit 1
+          }
+          echo "Resolved exact candidate ref $CANDIDATE_REF to $resolved_sha."
+      - name: Check out source commit
+        if: ${{ inputs.candidate_sha == '' }}
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           persist-credentials: false
+      - name: Check out CiAi candidate SHA
+        if: ${{ inputs.candidate_sha != '' }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate_sha }}
+          persist-credentials: false
+      - name: Verify CiAi candidate checkout
+        if: ${{ inputs.candidate_sha != '' }}
+        shell: bash
+        env:
+          CANDIDATE_SHA: ${{ inputs.candidate_sha }}
+        run: |
+          set -euo pipefail
+          actual_sha="$(git rev-parse HEAD | tr '[:upper:]' '[:lower:]')"
+          expected_sha="$(printf '%s' "$CANDIDATE_SHA" | tr '[:upper:]' '[:lower:]')"
+          [[ "$actual_sha" == "$expected_sha" ]] || {
+            echo "::error::Checked-out source does not match the exact CiAi candidate SHA."
+            exit 1
+          }
+          echo "Checked out exact CiAi candidate SHA $actual_sha."
       - name: Create exact workflow provenance record
         id: provenance
         shell: bash
@@ -61,7 +148,7 @@ jobs:
             --arg checkoutSha "$checkout_sha" \
             --argjson pullRequest "$pull_request" \
             '{
-              schema: "ciai.workflow-provenance.v1",
+              schema: "ciai.workflow-provenance",
               repository: $repository,
               runId: $runId,
               runAttempt: $runAttempt,
@@ -75,7 +162,7 @@ jobs:
               checkout: { ref: $checkoutRef, sha: $checkoutSha }
             }' > TestResults/provenance/workflow-provenance.json
           jq -e '
-            .schema == "ciai.workflow-provenance.v1" and
+            .schema == "ciai.workflow-provenance" and
             (.repository | type == "string" and length > 0) and
             (.runId | type == "number" and . > 0) and
             (.runAttempt | type == "number" and . > 0) and
