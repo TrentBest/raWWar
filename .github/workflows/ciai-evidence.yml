@@ -99,10 +99,12 @@ jobs:
           marker_creator = build_steps.find { |step| step["name"] == "Create CiAi dispatch run marker" }
           abort "dispatch marker does not use the unnumbered contract identity" unless marker_creator&.dig("run")&.include?('execution.ciai-dispatch-marker')
           marker_upload = build_steps.find { |step| step["name"] == "Upload CiAi dispatch run marker" }
-          abort "dispatch marker artifact name does not match the exact-run observer profile" unless marker_upload&.dig("with", "name") == 'ciai-dispatch-marker-${{ github.run_attempt }}'
+          expected_marker_name = "ciai-dispatch-marker-" + "$" + "{{ github.run_attempt }}"
+          abort "dispatch marker artifact name does not match the exact-run observer profile" unless marker_upload&.dig("with", "name") == expected_marker_name
           provenance = build_steps.find { |step| step["name"] == "Create exact workflow provenance record" }
           abort "workflow provenance does not use the unnumbered initial schema" unless provenance&.dig("run")&.include?('ciai.workflow-provenance') && !provenance["run"].include?('ciai.workflow-provenance.v1')
-          abort "approved workflow SHA is not sourced from the protected repository variable" unless document.dig("env", "CIAI_APPROVED_WORKFLOW_SHA") == '${{ vars.CIAI_APPROVED_WORKFLOW_SHA }}'
+          expected_approved_workflow_sha = "$" + "{{ vars.CIAI_APPROVED_WORKFLOW_SHA }}"
+          abort "approved workflow SHA is not sourced from the protected repository variable" unless document.dig("env", "CIAI_APPROVED_WORKFLOW_SHA") == expected_approved_workflow_sha
           puts "PASS: YAML, source-event boundaries, pinned initial producer, exact candidate checkout, run marker, and unnumbered evidence contracts are explicit."
           RUBY
 
