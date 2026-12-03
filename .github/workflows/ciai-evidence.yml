@@ -132,7 +132,7 @@ jobs:
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: TrentBest/TheSingularityWorkshop.CiAi
-          ref: 98bedfe5753efd82c74cad7e059798ec6bc12122
+          ref: cdba6aeb06a6c80f78caf2232c43e9f773dcc6b2
           path: ciai
           submodules: recursive
           persist-credentials: false
@@ -161,7 +161,7 @@ jobs:
           CIAI_EXPECTED_WORKFLOW_EVENT: push
           CIAI_EXPECTED_WORKFLOW_SHA: ${{ steps.source.outputs.sha }}
           CIAI_APPROVED_WORKFLOW_REF: refs/heads/development
-          CIAI_APPROVED_WORKFLOW_SHA: 07709ebd435c31a2a8ede2f6e7f32a90e37a992e
+          CIAI_APPROVED_WORKFLOW_SHA: ${{ vars.CIAI_APPROVED_WORKFLOW_SHA }}
           CIAI_REQUIRE_WORKFLOW_PROVENANCE: "true"
           CIAI_WORKFLOW_PROVENANCE_ARCHIVE_PATH: ../artifacts/workflow-provenance.zip
           CIAI_TEST_RESULTS_ARCHIVE_PATH: ../artifacts/test-results.zip
@@ -171,6 +171,10 @@ jobs:
           SOURCE_RUN_ATTEMPT: ${{ steps.source-run.outputs.run_attempt }}
         run: |
           set -euo pipefail
+          [[ "$CIAI_APPROVED_WORKFLOW_SHA" =~ ^[0-9a-fA-F]{40}$ ]] || {
+            echo "::error::Repository variable CIAI_APPROVED_WORKFLOW_SHA must pin the human-approved development workflow revision."
+            exit 1
+          }
           mkdir -p artifacts
           dotnet run --project samples/TheSingularityWorkshop.CiAi.ObserveRun --configuration Release --no-build -- \
             "$TARGET_REPOSITORY" "$TARGET_SHA" artifacts/commit-observation.json
@@ -179,7 +183,8 @@ jobs:
             .schema == "ciai.commit-observation.v2" and
             .repository == $repo and
             .headSha == $sha and
-            .discoveryComplete == true and
+            .requiredEvidenceDiscoveryComplete == true and
+            .requiredWorkflowPolicyPassing == true and
             .exactRunBindingConfigured == true and
             .exactRunBindingValid == true and
             .workflowProvenanceValid == true and
