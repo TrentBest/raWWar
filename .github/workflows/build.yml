@@ -57,7 +57,7 @@ jobs:
             --arg checkoutSha "$checkout_sha" \
             --argjson pullRequest "$pull_request" \
             '{
-              schema: "ciai.workflow-provenance.v1",
+              schema: "ciai.workflow-provenance",
               repository: $repository,
               runId: $runId,
               runAttempt: $runAttempt,
@@ -71,7 +71,7 @@ jobs:
               checkout: { ref: $checkoutRef, sha: $checkoutSha }
             }' > TestResults/provenance/workflow-provenance.json
           jq -e '
-            .schema == "ciai.workflow-provenance.v1" and
+            .schema == "ciai.workflow-provenance" and
             (.repository | type == "string" and length > 0) and
             (.runId | type == "number" and . > 0) and
             (.runAttempt | type == "number" and . > 0) and
