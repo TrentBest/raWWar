@@ -1,19 +1,125 @@
 name: raWWar CiAi Exact Commit Evidence
 
 on:
-  push:
+  workflow_run:
+    workflows:
+      - raWWar build and contract checks
+    types: [completed]
     branches: [development, master]
+  workflow_dispatch:
+    inputs:
+      source_run_id:
+        description: "Completed raWWar source workflow run ID"
+        required: true
+        type: string
+      expected_source_branch:
+        description: "Exact source branch; manual fixture runs are restricted to the ADP pilot branch"
+        required: true
+        type: string
+      expected_source_sha:
+        description: "Full 40-character SHA of the completed source run"
+        required: true
+        type: string
+  pull_request:
+    branches: [development]
+    paths:
+      - .github/workflows/build.yml
+      - .github/workflows/ciai-evidence.yml
+  push:
+    branches:
+      - feature/**
+      - adp/**
+      - integration/**
+      - work/**
+    paths:
+      - .github/workflows/build.yml
+      - .github/workflows/ciai-evidence.yml
 
 permissions:
   contents: read
   actions: read
 
 concurrency:
-  group: ciai-evidence-${{ github.repository }}-${{ github.sha }}
+  group: ciai-evidence-${{ github.repository }}-${{ github.event.workflow_run.head_sha || inputs.expected_source_sha || github.sha }}
   cancel-in-progress: false
 
 jobs:
+  validate-workflow:
+    if: github.event_name == 'pull_request' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Check out proposed workflow
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - name: Parse and assert the observer workflow contract
+        shell: bash
+        run: |
+          set -euo pipefail
+          ruby <<'RUBY'
+          require "yaml"
+          document = YAML.load_file(".github/workflows/ciai-evidence.yml")
+          triggers = document["on"] || document[true]
+          abort "workflow_run completion trigger is missing" unless triggers && triggers["workflow_run"]
+          abort "source workflow name is not exact" unless triggers.dig("workflow_run", "workflows") == ["raWWar build and contract checks"]
+          abort "workflow_run branch scope is incomplete" unless triggers.dig("workflow_run", "branches").sort == ["development", "master"]
+          abort "manual exact-run test trigger is missing" unless triggers["workflow_dispatch"]
+          %w[source_run_id expected_source_branch expected_source_sha].each do |key|
+            input = triggers.dig("workflow_dispatch", "inputs", key)
+            abort "manual input #{key} must be required string" unless input && input["required"] == true && input["type"] == "string"
+          end
+          abort "pull_request validation trigger is missing" unless triggers["pull_request"]
+          abort "observe job is missing" unless document.dig("jobs", "observe")
+          abort "observer event boundary is not exact" unless document.dig("jobs", "observe", "if") == "github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'"
+          abort "validation job is not restricted to pull_request" unless document.dig("jobs", "validate-workflow", "if") == "github.event_name == 'pull_request' || github.event_name == 'push'"
+          observer_steps = document.dig("jobs", "observe", "steps")
+          checkout = observer_steps.find { |step| step["name"] == "Check out pinned CiAi observer source" }
+          abort "observer is not pinned to the canonical initial CiAi producer" unless checkout&.dig("with", "ref") == "59814da0c4c01fd9ece4f75edc783ba7758ab8dd"
+          source_identity = observer_steps.find { |step| step["name"] == "Validate source identity" }
+          source_script = source_identity && source_identity["run"]
+          abort "manual observer branch is not exact" unless source_script&.include?("adp/rawwar-diagnostic-evidence-bridge")
+          abort "manual observer does not verify the failing contract step" unless source_script&.include?("Fail closed when required provider checks did not pass")
+          fixture_artifact = observer_steps.find { |step| step["name"] == "Verify explicit controlled failure fixture in exact TRX" }
+          fixture_script = fixture_artifact && fixture_artifact["run"]
+          abort "manual observer does not verify the explicit failure fixture in the exact TRX" unless fixture_script&.include?("RAWWAR_CONTRACT_FAILURE_FIXTURE was explicitly enabled.")
+          abort "manual source workflow_dispatch failure is not tied to exact TRX validation" unless fixture_artifact&.dig("if") == "steps.source.outputs.event == 'workflow_dispatch' && steps.source-run.outputs.conclusion == 'failure'"
+          validator = observer_steps.find { |step| step["name"] == "Validate pass or actionable-failure evidence" }
+          validator_script = validator && validator["run"]
+          abort "initial evidence envelope is not required" unless validator_script&.include?('ciai.workflow-evidence')
+          abort "typed actionable-failure verdict is not accepted" unless validator_script&.include?('"ActionableFailure"')
+
+          build = YAML.load_file(".github/workflows/build.yml")
+          build_triggers = build["on"] || build[true]
+          dispatch_inputs = build_triggers&.dig("workflow_dispatch", "inputs")
+          %w[candidate_ref candidate_sha request_id operation_id idempotency_key].each do |key|
+            input = dispatch_inputs && dispatch_inputs[key]
+            abort "build workflow is missing optional CiAi dispatch input #{key}" unless input && input["required"] == false && input["type"] == "string"
+          end
+          fixture = dispatch_inputs && dispatch_inputs["contract_failure_fixture"]
+          abort "controlled failure fixture must remain opt-in and false by default" unless fixture && fixture["type"] == "boolean" && fixture["default"] == false
+
+          build_steps = build.dig("jobs", "build-and-contracts", "steps")
+          %w[Resolve\ CiAi\ candidate\ ref Verify\ CiAi\ candidate\ checkout Create\ CiAi\ dispatch\ run\ marker Upload\ CiAi\ dispatch\ run\ marker].each do |step_name|
+            abort "build workflow is missing required step #{step_name}" unless build_steps&.any? { |step| step["name"] == step_name }
+          end
+          marker_creator = build_steps.find { |step| step["name"] == "Create CiAi dispatch run marker" }
+          abort "dispatch marker does not use the unnumbered contract identity" unless marker_creator&.dig("run")&.include?('execution.ciai-dispatch-marker')
+          marker_upload = build_steps.find { |step| step["name"] == "Upload CiAi dispatch run marker" }
+          expected_marker_name = "ciai-dispatch-marker-" + "$" + "{{ github.run_attempt }}"
+          abort "dispatch marker artifact name does not match the exact-run observer profile" unless marker_upload&.dig("with", "name") == expected_marker_name
+          provenance = build_steps.find { |step| step["name"] == "Create exact workflow provenance record" }
+          abort "workflow provenance does not use the unnumbered initial schema" unless provenance&.dig("run")&.include?('ciai.workflow-provenance') && !provenance["run"].include?('ciai.workflow-provenance.v1')
+          expected_approved_workflow_sha = "$" + "{{ vars.CIAI_APPROVED_WORKFLOW_SHA }}"
+          observe_step = observer_steps.find { |step| step["name"] == "Observe exact raWWar source evidence" }
+          abort "approved workflow SHA is not sourced from the protected repository variable" unless observe_step&.dig("env", "CIAI_APPROVED_WORKFLOW_SHA") == expected_approved_workflow_sha
+          puts "PASS: YAML, source-event boundaries, pinned initial producer, exact candidate checkout, run marker, and unnumbered evidence contracts are explicit."
+          RUBY
+
   observe:
+    if: github.event_name == 'workflow_run' || github.event_name == 'workflow_dispatch'
     name: Observe exact raWWar source CI run
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -22,23 +128,50 @@ jobs:
         id: source
         shell: bash
         env:
+          GH_TOKEN: ${{ github.token }}
           TARGET_REPOSITORY: ${{ github.repository }}
-          TARGET_BRANCH: ${{ github.ref_name }}
-          TARGET_SHA: ${{ github.sha }}
-          PUSHED_BRANCH: ${{ github.ref }}
+          SOURCE_RUN_ID: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.id || inputs.source_run_id }}
+          EXPECTED_SOURCE_BRANCH: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_branch || inputs.expected_source_branch }}
+          EXPECTED_SOURCE_SHA: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || inputs.expected_source_sha }}
+          INVOCATION_EVENT: ${{ github.event_name }}
         run: |
           set -euo pipefail
           [[ "$TARGET_REPOSITORY" == "TrentBest/raWWar" ]]
-          [[ "$TARGET_BRANCH" == "development" || "$TARGET_BRANCH" == "master" ]]
-          [[ "$PUSHED_BRANCH" == "refs/heads/$TARGET_BRANCH" ]]
-          [[ "$TARGET_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$SOURCE_RUN_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$EXPECTED_SOURCE_SHA" =~ ^[0-9a-f]{40}$ ]]
+          run_json="$(gh api "repos/$TARGET_REPOSITORY/actions/runs/$SOURCE_RUN_ID")"
+          source_repository="$(jq -r '.repository.full_name // ""' <<< "$run_json")"
+          head_repository="$(jq -r '.head_repository.full_name // ""' <<< "$run_json")"
+          source_branch="$(jq -r '.head_branch // ""' <<< "$run_json")"
+          source_sha="$(jq -r '.head_sha // ""' <<< "$run_json")"
+          source_event="$(jq -r '.event // ""' <<< "$run_json")"
+          source_path="$(jq -r '.path // ""' <<< "$run_json")"
+          source_status="$(jq -r '.status // ""' <<< "$run_json")"
+          source_conclusion="$(jq -r '.conclusion // ""' <<< "$run_json")"
+          [[ "$source_repository" == "$TARGET_REPOSITORY" && "$head_repository" == "$TARGET_REPOSITORY" ]]
+          [[ "$source_branch" == "$EXPECTED_SOURCE_BRANCH" && "$source_sha" == "$EXPECTED_SOURCE_SHA" ]]
+          [[ "${source_path%%@*}" == ".github/workflows/build.yml" ]]
+          [[ "$source_status" == "completed" ]]
+          if [[ "$INVOCATION_EVENT" == "workflow_run" ]]; then
+            [[ "$source_branch" == "development" || "$source_branch" == "master" ]]
+            [[ "$source_event" == "push" || "$source_event" == "workflow_dispatch" ]]
+            [[ "$source_conclusion" == "success" || "$source_conclusion" == "failure" ]]
+          else
+            [[ "$source_branch" == "adp/rawwar-diagnostic-evidence-bridge" ]]
+            [[ "$source_event" == "workflow_dispatch" && "$source_conclusion" == "failure" ]]
+            jobs_json="$(gh api "repos/$TARGET_REPOSITORY/actions/runs/$SOURCE_RUN_ID/jobs?per_page=100")"
+            jq -e 'any(.jobs[]; any(.steps[]; .name == "Fail closed when required provider checks did not pass" and .conclusion == "failure"))' <<< "$jobs_json" >/dev/null
+          fi
+          run_attempt="$(jq -r '.run_attempt // 0' <<< "$run_json")"
+          [[ "$run_attempt" =~ ^[1-9][0-9]*$ ]]
           {
             echo "repository=$TARGET_REPOSITORY"
-            echo "branch=$TARGET_BRANCH"
-            echo "sha=$TARGET_SHA"
+            echo "branch=$source_branch"
+            echo "sha=$source_sha"
+            echo "run_id=$SOURCE_RUN_ID"
+            echo "event=$source_event"
           } >> "$GITHUB_OUTPUT"
-
-      - name: Resolve the exact authoritative raWWar build run and attempt
+      - name: Verify the completed source run and resolve its exact attempt
         id: source-run
         shell: bash
         env:
@@ -46,51 +179,31 @@ jobs:
           TARGET_REPOSITORY: ${{ steps.source.outputs.repository }}
           TARGET_BRANCH: ${{ steps.source.outputs.branch }}
           TARGET_SHA: ${{ steps.source.outputs.sha }}
+          SOURCE_RUN_ID: ${{ steps.source.outputs.run_id }}
+          SOURCE_EVENT: ${{ steps.source.outputs.event }}
         run: |
           set -euo pipefail
-          api="https://api.github.com/repos/$TARGET_REPOSITORY/actions/workflows/build.yml/runs"
-          for attempt in $(seq 1 90); do
-            response="$(curl --fail --silent --show-error \
-              -H "Accept: application/vnd.github+json" \
-              -H "Authorization: Bearer $GH_TOKEN" \
-              -H "X-GitHub-Api-Version: 2022-11-28" \
-              "$api?branch=$TARGET_BRANCH&event=push&head_sha=$TARGET_SHA&per_page=100")"
-            matches="$(jq --arg repo "$TARGET_REPOSITORY" --arg branch "$TARGET_BRANCH" --arg sha "$TARGET_SHA" '
-              [.workflow_runs[]
-                | select(.head_sha == $sha)
-                | select(.event == "push" and .head_branch == $branch)
-                | select((.path | split("@")[0]) == ".github/workflows/build.yml")
-                | select(.head_repository.full_name == $repo)]
-            ' <<< "$response")"
-            count="$(jq 'length' <<< "$matches")"
-            if [ "$count" -gt 1 ]; then
-              echo "::error::More than one authoritative build.yml push run matches this exact source SHA."
-              jq -r '.[] | "run_id=\(.id) attempt=\(.run_attempt) status=\(.status)"' <<< "$matches"
-              exit 1
-            fi
-            if [ "$count" -eq 1 ]; then
-              status="$(jq -r '.[0].status' <<< "$matches")"
-              if [ "$status" = "completed" ]; then
-                run_id="$(jq -r '.[0].id' <<< "$matches")"
-                run_attempt="$(jq -r '.[0].run_attempt' <<< "$matches")"
-                conclusion="$(jq -r '.[0].conclusion // "null"' <<< "$matches")"
-                [[ "$run_id" =~ ^[1-9][0-9]*$ ]]
-                [[ "$run_attempt" =~ ^[1-9][0-9]*$ ]]
-                {
-                  echo "run_id=$run_id"
-                  echo "run_attempt=$run_attempt"
-                  echo "conclusion=$conclusion"
-                } >> "$GITHUB_OUTPUT"
-                echo "Resolved exact raWWar source run $run_id attempt $run_attempt ($conclusion)."
-                exit 0
-              fi
-            fi
-            echo "Waiting for the exact build.yml run (poll $attempt/90; matches=$count)."
-            sleep 20
-          done
-          echo "::error::Timed out waiting for the exact build.yml push run for $TARGET_SHA."
-          exit 1
-
+          run_json="$(gh api "repos/$TARGET_REPOSITORY/actions/runs/$SOURCE_RUN_ID")"
+          jq -e --arg repo "$TARGET_REPOSITORY" --arg branch "$TARGET_BRANCH" --arg sha "$TARGET_SHA" --arg event "$SOURCE_EVENT" '
+            .repository.full_name == $repo and
+            .head_repository.full_name == $repo and
+            .head_branch == $branch and
+            .head_sha == $sha and
+            .event == $event and
+            (.path | split("@")[0]) == ".github/workflows/build.yml" and
+            .status == "completed" and
+            (.conclusion == "success" or .conclusion == "failure") and
+            (.run_attempt | type == "number" and . > 0)
+          ' <<< "$run_json" >/dev/null
+          run_attempt="$(jq -r '.run_attempt' <<< "$run_json")"
+          conclusion="$(jq -r '.conclusion' <<< "$run_json")"
+          [[ "$run_attempt" =~ ^[1-9][0-9]*$ ]]
+          {
+            echo "run_id=$SOURCE_RUN_ID"
+            echo "run_attempt=$run_attempt"
+            echo "conclusion=$conclusion"
+          } >> "$GITHUB_OUTPUT"
+          echo "Bound completed source run $SOURCE_RUN_ID attempt $run_attempt ($conclusion) at $TARGET_SHA."
       - name: Download exact source provenance and contract artifacts
         shell: bash
         env:
@@ -128,11 +241,20 @@ jobs:
           test -s artifacts/test-results.zip
           echo "Downloaded exact source artifacts: ${provenance_ids[0]} and ${test_ids[0]}."
 
+      - name: Verify explicit controlled failure fixture in exact TRX
+        if: steps.source.outputs.event == 'workflow_dispatch' && steps.source-run.outputs.conclusion == 'failure'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/test-results
+          unzip -q artifacts/test-results.zip -d artifacts/test-results
+          grep -R -Fq 'RAWWAR_CONTRACT_FAILURE_FIXTURE was explicitly enabled.' artifacts/test-results
+
       - name: Check out pinned CiAi observer source
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           repository: TrentBest/TheSingularityWorkshop.CiAi
-          ref: 98bedfe5753efd82c74cad7e059798ec6bc12122
+          ref: 59814da0c4c01fd9ece4f75edc783ba7758ab8dd
           path: ciai
           submodules: recursive
           persist-credentials: false
@@ -149,19 +271,21 @@ jobs:
         working-directory: ciai
         run: dotnet build samples/TheSingularityWorkshop.CiAi.ObserveRun/TheSingularityWorkshop.CiAi.ObserveRun.csproj --configuration Release --no-restore
 
-      - name: Observe and validate exact raWWar source evidence
+      - name: Observe exact raWWar source evidence
+        id: observe
+        continue-on-error: true
         working-directory: ciai
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
           CIAI_GITHUB_TOKEN: ${{ github.token }}
-          CIAI_OBSERVER_PROFILE: rawwar-contracts-v1
+          CIAI_OBSERVER_PROFILE: rawwar-contracts
           CIAI_REQUIRED_WORKFLOW_PATHS: .github/workflows/build.yml#${{ steps.source-run.outputs.run_id }}#${{ steps.source-run.outputs.run_attempt }}
           CIAI_EXPECTED_WORKFLOW_REF: refs/heads/${{ steps.source.outputs.branch }}
-          CIAI_EXPECTED_WORKFLOW_EVENT: push
+          CIAI_EXPECTED_WORKFLOW_EVENT: ${{ steps.source.outputs.event }}
           CIAI_EXPECTED_WORKFLOW_SHA: ${{ steps.source.outputs.sha }}
           CIAI_APPROVED_WORKFLOW_REF: refs/heads/development
-          CIAI_APPROVED_WORKFLOW_SHA: 07709ebd435c31a2a8ede2f6e7f32a90e37a992e
+          CIAI_APPROVED_WORKFLOW_SHA: ${{ vars.CIAI_APPROVED_WORKFLOW_SHA }}
           CIAI_REQUIRE_WORKFLOW_PROVENANCE: "true"
           CIAI_WORKFLOW_PROVENANCE_ARCHIVE_PATH: ../artifacts/workflow-provenance.zip
           CIAI_TEST_RESULTS_ARCHIVE_PATH: ../artifacts/test-results.zip
@@ -171,36 +295,62 @@ jobs:
           SOURCE_RUN_ATTEMPT: ${{ steps.source-run.outputs.run_attempt }}
         run: |
           set -euo pipefail
+          [[ "$CIAI_APPROVED_WORKFLOW_SHA" =~ ^[0-9a-fA-F]{40}$ ]] || {
+            echo "::error::Repository variable CIAI_APPROVED_WORKFLOW_SHA must pin the approved development workflow commit."
+            exit 1
+          }
           mkdir -p artifacts
           dotnet run --project samples/TheSingularityWorkshop.CiAi.ObserveRun --configuration Release --no-build -- \
             "$TARGET_REPOSITORY" "$TARGET_SHA" artifacts/commit-observation.json
+
+      - name: Validate pass or actionable-failure evidence
+        working-directory: ciai
+        shell: bash
+        env:
+          TARGET_REPOSITORY: ${{ steps.source.outputs.repository }}
+          TARGET_SHA: ${{ steps.source.outputs.sha }}
+          SOURCE_RUN_ID: ${{ steps.source-run.outputs.run_id }}
+          SOURCE_RUN_ATTEMPT: ${{ steps.source-run.outputs.run_attempt }}
+        run: |
+          set -euo pipefail
           expected=".github/workflows/build.yml#$SOURCE_RUN_ID#$SOURCE_RUN_ATTEMPT"
           jq -e --arg repo "$TARGET_REPOSITORY" --arg sha "$TARGET_SHA" --arg expected "$expected" '
-            .schema == "ciai.commit-observation.v2" and
+            .schema == "ciai.commit-observation" and
             .repository == $repo and
             .headSha == $sha and
             .discoveryComplete == true and
             .exactRunBindingConfigured == true and
             .exactRunBindingValid == true and
             .workflowProvenanceValid == true and
-            .workflowEvidenceV2.schema == "ciai.workflow-evidence.v2" and
-            .workflowEvidenceV2Sha256 != null and
-            .workflowEvidenceV2Complete == true and
-            .workflowEvidenceV2Successful == true and
+            .workflowEvidence.schema == "ciai.workflow-evidence" and
+            .workflowEvidenceSha256 != null and
+            .workflowEvidenceComplete == true and
             .workflowDefinitionTrust.trusted == true and
             .testResultReportValid == true and
             .testResultReport.valid == true and
-            .testResultReport.verdict == "CompletePass" and
-            .complete == true and
             (.requiredWorkflowResults | length) == 1 and
             .requiredWorkflowResults[0].WorkflowPath == $expected and
-            .requiredWorkflowResults[0].State == "passed" and
             .requiredWorkflowResults[0].EvidenceComplete == true and
             .requiredWorkflowResults[0].Terminal == true and
-            .requiredWorkflowResults[0].Successful == true
+            (
+              (
+                .testResultReport.verdict == "CompletePass" and
+                .complete == true and
+                .workflowEvidenceSuccessful == true and
+                .requiredWorkflowResults[0].State == "passed" and
+                .requiredWorkflowResults[0].Successful == true
+              ) or
+              (
+                .testResultReport.verdict == "ActionableFailure" and
+                .complete == false and
+                .workflowEvidenceSuccessful == false and
+                .workflowEvidenceHasActionableDiagnostics == true and
+                .requiredWorkflowResults[0].State == "failed" and
+                .requiredWorkflowResults[0].Successful == false
+              )
+            )
           ' artifacts/commit-observation.json >/dev/null
           echo "CiAi verified exact raWWar source run $SOURCE_RUN_ID attempt $SOURCE_RUN_ATTEMPT for $TARGET_SHA."
-
       - name: Retain JSON and Markdown evidence
         if: ${{ always() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
