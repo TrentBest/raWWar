@@ -77,7 +77,7 @@ jobs:
           abort "validation job is not restricted to pull_request" unless document.dig("jobs", "validate-workflow", "if") == "github.event_name == 'pull_request' || github.event_name == 'push'"
           observer_steps = document.dig("jobs", "observe", "steps")
           checkout = observer_steps.find { |step| step["name"] == "Check out pinned CiAi observer source" }
-          abort "observer is not pinned to the canonical initial CiAi producer" unless checkout&.dig("with", "ref") == "59814da0c4c01fd9ece4f75edc783ba7758ab8dd"
+          abort "observer is not pinned to the canonical initial CiAi producer" unless checkout&.dig("with", "ref") == "cdba6aeb06a6c80f78caf2232c43e9f773dcc6b2"
           source_identity = observer_steps.find { |step| step["name"] == "Validate source identity" }
           source_script = source_identity && source_identity["run"]
           abort "manual observer branch is not exact" unless source_script&.include?("adp/rawwar-diagnostic-evidence-bridge")
@@ -88,7 +88,7 @@ jobs:
           abort "manual source workflow_dispatch failure is not tied to exact TRX validation" unless fixture_artifact&.dig("if") == "steps.source.outputs.event == 'workflow_dispatch' && steps.source-run.outputs.conclusion == 'failure'"
           validator = observer_steps.find { |step| step["name"] == "Validate pass or actionable-failure evidence" }
           validator_script = validator && validator["run"]
-          abort "initial evidence envelope is not required" unless validator_script&.include?('ciai.workflow-evidence')
+          abort "initial evidence envelope is not required" unless validator_script&.include?('ciai.workflow-evidence.v2')
           abort "typed actionable-failure verdict is not accepted" unless validator_script&.include?('"ActionableFailure"')
 
           build = YAML.load_file(".github/workflows/build.yml")
@@ -111,11 +111,11 @@ jobs:
           expected_marker_name = "ciai-dispatch-marker-" + "$" + "{{ github.run_attempt }}"
           abort "dispatch marker artifact name does not match the exact-run observer profile" unless marker_upload&.dig("with", "name") == expected_marker_name
           provenance = build_steps.find { |step| step["name"] == "Create exact workflow provenance record" }
-          abort "workflow provenance does not use the unnumbered initial schema" unless provenance&.dig("run")&.include?('ciai.workflow-provenance') && !provenance["run"].include?('ciai.workflow-provenance.v1')
+          abort "workflow provenance does not use the current v1 schema" unless provenance&.dig("run")&.include?('ciai.workflow-provenance.v1')
           expected_approved_workflow_sha = "$" + "{{ vars.CIAI_APPROVED_WORKFLOW_SHA }}"
           observe_step = observer_steps.find { |step| step["name"] == "Observe exact raWWar source evidence" }
           abort "approved workflow SHA is not sourced from the protected repository variable" unless observe_step&.dig("env", "CIAI_APPROVED_WORKFLOW_SHA") == expected_approved_workflow_sha
-          puts "PASS: YAML, source-event boundaries, pinned initial producer, exact candidate checkout, run marker, and unnumbered evidence contracts are explicit."
+          puts "PASS: YAML, source-event boundaries, pinned CiAi candidate, exact candidate checkout, run marker, v1 provenance, and v2 evidence contracts are explicit."
           RUBY
 
   observe:
@@ -279,7 +279,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           CIAI_GITHUB_TOKEN: ${{ github.token }}
-          CIAI_OBSERVER_PROFILE: rawwar-contracts
+          CIAI_OBSERVER_PROFILE: rawwar-contracts-v1
           CIAI_REQUIRED_WORKFLOW_PATHS: .github/workflows/build.yml#${{ steps.source-run.outputs.run_id }}#${{ steps.source-run.outputs.run_attempt }}
           CIAI_EXPECTED_WORKFLOW_REF: refs/heads/${{ steps.source.outputs.branch }}
           CIAI_EXPECTED_WORKFLOW_EVENT: ${{ steps.source.outputs.event }}
@@ -315,16 +315,16 @@ jobs:
           set -euo pipefail
           expected=".github/workflows/build.yml#$SOURCE_RUN_ID#$SOURCE_RUN_ATTEMPT"
           jq -e --arg repo "$TARGET_REPOSITORY" --arg sha "$TARGET_SHA" --arg expected "$expected" '
-            .schema == "ciai.commit-observation" and
+            .schema == "ciai.commit-observation.v2" and
             .repository == $repo and
             .headSha == $sha and
-            .discoveryComplete == true and
+            .requiredEvidenceDiscoveryComplete == true and
             .exactRunBindingConfigured == true and
             .exactRunBindingValid == true and
             .workflowProvenanceValid == true and
-            .workflowEvidence.schema == "ciai.workflow-evidence" and
-            .workflowEvidenceSha256 != null and
-            .workflowEvidenceComplete == true and
+            .workflowEvidenceV2.schema == "ciai.workflow-evidence.v2" and
+            .workflowEvidenceV2Sha256 != null and
+            .workflowEvidenceV2Complete == true and
             .workflowDefinitionTrust.trusted == true and
             .testResultReportValid == true and
             .testResultReport.valid == true and
@@ -335,16 +335,17 @@ jobs:
             (
               (
                 .testResultReport.verdict == "CompletePass" and
+                .requiredWorkflowPolicyPassing == true and
                 .complete == true and
-                .workflowEvidenceSuccessful == true and
+                .workflowEvidenceV2Successful == true and
                 .requiredWorkflowResults[0].State == "passed" and
                 .requiredWorkflowResults[0].Successful == true
               ) or
               (
                 .testResultReport.verdict == "ActionableFailure" and
                 .complete == false and
-                .workflowEvidenceSuccessful == false and
-                .workflowEvidenceHasActionableDiagnostics == true and
+                .workflowEvidenceV2Successful == false and
+                .workflowEvidenceV2HasActionableDiagnostics == true and
                 .requiredWorkflowResults[0].State == "failed" and
                 .requiredWorkflowResults[0].Successful == false
               )
