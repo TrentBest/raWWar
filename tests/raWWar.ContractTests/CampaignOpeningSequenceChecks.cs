@@ -1,0 +1,33 @@
+using TheSingularityWorkshop.raWWar.Campaigns;
+
+namespace TheSingularityWorkshop.raWWar.ContractTests;
+
+internal static class CampaignOpeningSequenceChecks
+{
+    public static void Run(Action<bool, string> check)
+    {
+        using var stream = File.OpenRead(Path.Combine(AppContext.BaseDirectory, "data", "campaigns", "imperial-summons.json"));
+        var sequence = CampaignOpeningSequence.Load(stream);
+
+        check(sequence.CampaignId == "campaign.imperial-summons" &&
+              sequence.Status == "authored-opening-seed",
+            "Runtime campaign opening loads the authored Imperial Summons seed without promoting it to a complete campaign");
+        check(sequence.Entities.Count == 11 &&
+              sequence.Entities["world.imperial-capital"].DisplayName is null &&
+              sequence.Entities["location.public-square"].DisplayName is null,
+            "Runtime campaign entities preserve unresolved names instead of manufacturing canon");
+        check(sequence.Events.Count == 7 &&
+              sequence.Events.Select(x => x.Sequence).SequenceEqual(Enumerable.Range(1, 7)),
+            "Runtime campaign opening exposes the contiguous authored event sequence");
+        check(sequence.Events[1].Actors.SequenceEqual(new[] { "person.player-commander" }) &&
+              sequence.Events[1].Location == "location.observation-building",
+            "Commander observation remains bound to its authored place and actor references");
+        var refusal = sequence.Events.Single(x => x.Id == "event.commander-refusal-execution");
+        check(refusal.Type == "conditional-lethal-outcome" &&
+              refusal.Condition == "commander-refuses-to-comply",
+            "Lethal refusal outcome remains conditional rather than becoming an unconditional scripted event");
+        check(sequence.UnresolvedCanon.Contains("summons-motive-and-political-crisis") &&
+              sequence.UnresolvedCanon.Contains("imperial-capital-world-name-and-spatial-address"),
+            "Runtime campaign view carries unresolved political motive and spatial identity forward");
+    }
+}
