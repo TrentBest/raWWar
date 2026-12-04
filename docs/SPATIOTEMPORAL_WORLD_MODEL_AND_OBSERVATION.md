@@ -161,6 +161,14 @@ political actors, the player's discovery/forbidden-assumption lists, and unresol
 inventory. The projection is immutable and read-only; creating it does not query or mutate
 simulation state.
 
+The runtime event model also preserves each authored event's narrative `description` and
+nullable `logicalTime` instead of silently dropping those fields while loading the seed.
+All seven current event times remain null. This makes the authored opening text available to
+a later experience/presentation layer while retaining the distinction between narrative
+sequence order and simulation time. The loader accepts a logical-time value only as null or
+a non-empty string; it does not parse, order, or interpret a time format that the seed has
+not yet defined.
+
 The seed currently leaves the observation event's `logicalTime` null. Consequently this
 projection does not accept a fabricated timestamp or claim to be a time-addressable
 visibility query. A later time-aware query must first have an authored logical-time contract
