@@ -96,7 +96,7 @@ public sealed class CampaignCommanderDecisionWindow
     public CampaignCommanderDecisionWindow NotifyDecisionWindowElapsed()
     {
         RequirePhase(CampaignCommanderDecisionWindowPhase.AwaitingDecision);
-        return Copy(Campaign, CampaignCommanderDecisionWindowPhase.AwaitingGuardWarning);
+        return Copy(Decision, CampaignCommanderDecisionWindowPhase.AwaitingGuardWarning);
     }
 
     /// <summary>Records that the host has presented the authored guard warning.</summary>
