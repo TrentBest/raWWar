@@ -163,9 +163,20 @@ public sealed class CampaignOpeningSequence
             observationEvent.Location != observationBoundary.ObservationLocationEntityId ||
             !observationEvent.Actors.Contains(observationBoundary.ObserverEntityId))
             throw new InvalidDataException("Campaign observation boundary must bind to its declared observer event and location.");
-        if (observationBoundary.SupportingRelationshipIds.Any(id =>
-                !relationships.Any(relationship => relationship.Id == id)))
-            throw new InvalidDataException("Campaign observation boundary contains an undeclared supporting relationship.");
+        var observationEntityIds = observationBoundary.ObservedEntityIds
+            .Append(observationBoundary.ObservationLocationEntityId)
+            .ToHashSet(StringComparer.Ordinal);
+        var supportingRelationships = relationships
+            .Where(relationship => observationBoundary.SupportingRelationshipIds.Contains(relationship.Id))
+            .ToArray();
+        if (supportingRelationships.Length != observationBoundary.SupportingRelationshipIds.Count ||
+            supportingRelationships.Any(relationship =>
+                !observationEntityIds.Contains(relationship.From) ||
+                !observationEntityIds.Contains(relationship.To)))
+            throw new InvalidDataException("Campaign observation boundary contains an undeclared or unrelated supporting relationship.");
+        if (observationBoundary.ObservedActivity.Any(activity =>
+                !worldActivity.KnownActivity.Contains(activity, StringComparer.Ordinal)))
+            throw new InvalidDataException("Campaign observation boundary contains activity not declared by the world-activity seed.");
 
         return new CampaignOpeningSequence(campaignId, status, entities, events, relationships, unresolved,
             playerKnowledge, worldActivity, observationBoundary);
