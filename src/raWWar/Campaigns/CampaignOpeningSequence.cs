@@ -81,7 +81,9 @@ public sealed class CampaignOpeningSequence
                 item.GetProperty("actors").EnumerateArray().Select(x => x.GetString()
                     ?? throw new InvalidDataException("Campaign actor identity cannot be null.")).ToArray(),
                 item.TryGetProperty("condition", out var condition) ? condition.GetString() : null,
-                RequiredString(item, "status")))
+                RequiredString(item, "status"),
+                RequiredString(item, "description"),
+                ReadNullableString(item, "logicalTime")))
             .OrderBy(item => item.Sequence)
             .ToArray();
 
@@ -194,6 +196,16 @@ public sealed class CampaignOpeningSequence
         return values;
     }
 
+    private static string? ReadNullableString(JsonElement element, string property)
+    {
+        var value = element.GetProperty(property);
+        if (value.ValueKind == JsonValueKind.Null)
+            return null;
+        if (value.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(value.GetString()))
+            throw new InvalidDataException($"Campaign property '{property}' must be null or a non-empty string.");
+        return value.GetString();
+    }
+
     private static string RequiredString(JsonElement element, string property)
     {
         var value = element.GetProperty(property).GetString();
@@ -213,6 +225,8 @@ public sealed class CampaignOpeningEvent
     public int Sequence { get; }
     public string Type { get; }
     public string Location { get; }
+    public string Description { get; }
+    public string? LogicalTime { get; }
     public IReadOnlyList<string> Actors => _actors;
     public string? Condition { get; }
     public string Status { get; }
@@ -224,13 +238,18 @@ public sealed class CampaignOpeningEvent
         string location,
         IEnumerable<string> actors,
         string? condition,
-        string status)
+        string status,
+        string description = "Authored campaign event.",
+        string? logicalTime = null)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(id);
         ArgumentException.ThrowIfNullOrWhiteSpace(type);
         ArgumentException.ThrowIfNullOrWhiteSpace(location);
         ArgumentNullException.ThrowIfNull(actors);
         ArgumentException.ThrowIfNullOrWhiteSpace(status);
+        ArgumentException.ThrowIfNullOrWhiteSpace(description);
+        if (logicalTime is not null && string.IsNullOrWhiteSpace(logicalTime))
+            throw new ArgumentException("Campaign logical time must be null or non-empty.", nameof(logicalTime));
         var copy = actors.ToArray();
         if (copy.Any(string.IsNullOrWhiteSpace) ||
             copy.Distinct(StringComparer.Ordinal).Count() != copy.Length)
@@ -240,6 +259,8 @@ public sealed class CampaignOpeningEvent
         Sequence = sequence;
         Type = type;
         Location = location;
+        Description = description;
+        LogicalTime = logicalTime;
         _actors = Array.AsReadOnly(copy);
         Condition = condition;
         Status = status;
