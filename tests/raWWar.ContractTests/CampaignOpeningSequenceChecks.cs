@@ -450,5 +450,52 @@ internal static class CampaignOpeningSequenceChecks
         }
         check(nullDecisionInputRejected,
             "Commander decision contract rejects a missing campaign source");
+
+        var initialPresentation = CampaignCommanderEncounterPresentation.Create(decisionWindow);
+        check(initialPresentation.CampaignId == decisionWindow.CampaignId &&
+              initialPresentation.DecisionDescription == decisionWindow.DecisionDescription &&
+              initialPresentation.CanAcceptPlayerDecision &&
+              !initialPresentation.AwaitingHostGuardWarning &&
+              !initialPresentation.AwaitingHostCountdownCompletion &&
+              !initialPresentation.ConditionalOutcomeEligible,
+            "Initial Commander encounter presentation exposes authored text and accepts a player decision only while the window is open");
+
+        var refusalPresentation = CampaignCommanderEncounterPresentation.Create(refusalDecision);
+        check(!refusalPresentation.CanAcceptPlayerDecision &&
+              refusalPresentation.AwaitingHostGuardWarning &&
+              !refusalPresentation.AwaitingHostCountdownCompletion &&
+              !refusalPresentation.ConditionalOutcomeEligible &&
+              refusalPresentation.ConditionalOutcomeCondition == "commander-refuses-to-comply",
+            "Refusal presentation requests the host warning milestone without authorizing the conditional outcome");
+
+        var countdownPresentation = CampaignCommanderEncounterPresentation.Create(warnedRefusal);
+        check(!countdownPresentation.CanAcceptPlayerDecision &&
+              !countdownPresentation.AwaitingHostGuardWarning &&
+              countdownPresentation.AwaitingHostCountdownCompletion &&
+              !countdownPresentation.ConditionalOutcomeEligible,
+            "Warning presentation advances only the host-facing countdown requirement");
+
+        var eligiblePresentation = CampaignCommanderEncounterPresentation.Create(eligibleRefusal);
+        check(eligiblePresentation.ConditionalOutcomeEligible &&
+              !eligiblePresentation.CanAcceptPlayerDecision &&
+              !eligiblePresentation.AwaitingHostCountdownCompletion &&
+              eligiblePresentation.ConditionalOutcomeEventId == decisionWindow.ConditionalOutcomeEventId,
+            "Encounter presentation exposes conditional eligibility only after the host-reported milestones");
+
+        check(initialPresentation.Phase == CampaignCommanderDecisionWindowPhase.AwaitingDecision &&
+              initialPresentation.CanAcceptPlayerDecision &&
+              !initialPresentation.ConditionalOutcomeEligible,
+            "Previously created encounter presentation remains an immutable snapshot after later decisions");
+        var nullPresentationRejected = false;
+        try
+        {
+            CampaignCommanderEncounterPresentation.Create(null!);
+        }
+        catch (ArgumentNullException)
+        {
+            nullPresentationRejected = true;
+        }
+        check(nullPresentationRejected,
+            "Commander encounter presentation rejects a missing decision-window source");
     }
 }
