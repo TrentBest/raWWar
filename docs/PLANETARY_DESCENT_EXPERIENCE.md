@@ -1,19 +1,19 @@
-# raWWar: fighter planetary descent experience
+# raWWar: shuttle planetary arrival experience
 
-**Status:** flagship experience target; implementation is staged  
+**Status:** browser Pages Experience deployed; Physics/Renderer/Visualize integration remains staged  
 **Branch:** `development`
 
 ## The moment
 
-The player begins in orbit, already seated in a fighter cockpit. The planet occupies a growing portion of the canopy as the craft descends. The player crosses the atmospheric boundary, flies above cloud and terrain, sees a city resolve beneath them, aligns with a massive spaceport, and lands. The sequence is continuous: one craft, one world, one camera attached to the pilot station, and one authoritative simulation.
+The visitor enters directly into the shuttle cockpit in orbit. The current Pages build is the first public raWWar Experience: a continuous, scripted arrival exercise with the autopilot initially engaged and manual control available at any time. The planet occupies a growing portion of the canopy as the craft descends. The player crosses the atmospheric boundary, flies above cloud and terrain, sees a city resolve beneath them, aligns with a massive spaceport, and lands. The sequence is continuous: one craft, one world, one camera attached to the pilot station, and one authoritative simulation.
 
 This is the first presentation target for proving that the Workshop can create a world that feels inhabitable rather than a collection of disconnected demos.
 
 ## Vehicle identity
 
-The current raWWar vehicle catalogue contains a `Starfighter` candidate role for atmospheric/orbital/space flight. Its design state is Candidate, not finalized canon or a complete flight-capable implementation. It is the natural first vehicle family to develop for this scene. The exact craft configuration, propulsion model, cockpit dimensions, landing gear, and spaceport compatibility must be authored and validated as the vehicle work advances.
+The browser Experience currently presents a generic shuttle with four independently controlled thrusters. That presentation does not finalize the vehicle's canonical identity or certify a flight-capable vehicle model. The separate `Starfighter` catalogue entry remains a Candidate; do not silently equate it with this shuttle. The exact craft configuration, propulsion model, cockpit dimensions, landing gear, and spaceport compatibility must be authored and validated as the vehicle work advances.
 
-The X-wing reference is a mood and cockpit-language reference only. The raWWar craft must have its own silhouette, cockpit architecture, controls, systems, and identity.
+The shuttle must have its own silhouette, cockpit architecture, controls, systems, and identity; external craft references are mood references only.
 
 ## Experience ownership
 
