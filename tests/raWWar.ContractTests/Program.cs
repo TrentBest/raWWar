@@ -1499,6 +1499,7 @@ Check(!damagedConnection.Accepted &&
       damagedConnection.BlockReason == TheSingularityWorkshop.raWWar.Interaction.PilotStationBlockReason.ControlsDamaged,
     "Damaged station controls block interface connection explicitly");
 
+WorldEntityContractsChecks.Run(Check);
 FormationSlotPlannerChecks.Run(Check);
 FormationCoordinatorChecks.Run(Check);
 CandidateFileEventJournalChecks.Run(Check);
