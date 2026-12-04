@@ -11,12 +11,14 @@ public sealed class CampaignOpeningSequence
 {
     private readonly IReadOnlyDictionary<string, CampaignOpeningEntity> _entities;
     private readonly IReadOnlyList<CampaignOpeningEvent> _events;
+    private readonly IReadOnlyList<CampaignOpeningRelationship> _relationships;
     private readonly IReadOnlyList<string> _unresolvedCanon;
 
     public string CampaignId { get; }
     public string Status { get; }
     public IReadOnlyDictionary<string, CampaignOpeningEntity> Entities => _entities;
     public IReadOnlyList<CampaignOpeningEvent> Events => _events;
+    public IReadOnlyList<CampaignOpeningRelationship> Relationships => _relationships;
     public IReadOnlyList<string> UnresolvedCanon => _unresolvedCanon;
 
     private CampaignOpeningSequence(
@@ -24,12 +26,14 @@ public sealed class CampaignOpeningSequence
         string status,
         Dictionary<string, CampaignOpeningEntity> entities,
         CampaignOpeningEvent[] events,
+        CampaignOpeningRelationship[] relationships,
         string[] unresolvedCanon)
     {
         CampaignId = campaignId;
         Status = status;
         _entities = new System.Collections.ObjectModel.ReadOnlyDictionary<string, CampaignOpeningEntity>(entities);
         _events = Array.AsReadOnly(events);
+        _relationships = Array.AsReadOnly(relationships);
         _unresolvedCanon = Array.AsReadOnly(unresolvedCanon);
     }
 
@@ -81,6 +85,22 @@ public sealed class CampaignOpeningSequence
                 throw new InvalidDataException($"Conditional event '{item.Id}' requires an explicit condition.");
         }
 
+        var relationships = root.GetProperty("locationRelationships").EnumerateArray()
+            .Select(item => new CampaignOpeningRelationship(
+                RequiredString(item, "id"),
+                RequiredString(item, "from"),
+                RequiredString(item, "kind"),
+                RequiredString(item, "to"),
+                RequiredString(item, "status")))
+            .ToArray();
+        if (relationships.Select(item => item.Id).Distinct(StringComparer.Ordinal).Count() != relationships.Length)
+            throw new InvalidDataException("Campaign relationship identities must be unique.");
+        foreach (var relationship in relationships)
+        {
+            if (!entities.ContainsKey(relationship.From) || !entities.ContainsKey(relationship.To))
+                throw new InvalidDataException($"Campaign relationship '{relationship.Id}' contains an undeclared entity reference.");
+        }
+
         var unresolved = root.GetProperty("unresolvedCanon").EnumerateArray()
             .Select(item => item.GetString() ?? throw new InvalidDataException("Unresolved canon entries cannot be null."))
             .ToArray();
@@ -88,7 +108,7 @@ public sealed class CampaignOpeningSequence
             unresolved.Distinct(StringComparer.Ordinal).Count() != unresolved.Length)
             throw new InvalidDataException("Unresolved canon entries must be non-empty and unique.");
 
-        return new CampaignOpeningSequence(campaignId, status, entities, events, unresolved);
+        return new CampaignOpeningSequence(campaignId, status, entities, events, relationships, unresolved);
     }
 
     private static string RequiredString(JsonElement element, string property)
@@ -142,3 +162,5 @@ public sealed class CampaignOpeningEvent
         Status = status;
     }
 }
+
+public sealed record CampaignOpeningRelationship(string Id, string From, string Kind, string To, string Status);
