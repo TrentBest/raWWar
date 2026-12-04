@@ -305,3 +305,35 @@ The sequence number is narrative order only. It must not be converted into elaps
 This authoring projection is deliberately distinct from `CampaignObservationProjection`. The narrative projection retains the full set of authored event actors and locations for scene-building tools; it is not safe to hand directly to a player-facing UI as a statement of player knowledge. The observation projection remains narrowly scoped to the Commander, the authored observation location/event, the square and palace targets, their supporting relationships, and the authored ambient-activity category. Player-knowledge rules remain a separate contract. A presentation client must choose the appropriate projection for its trust/view boundary rather than treating all authored canon as player-visible.
 
 Conditional beats remain conditional data. The refusal/execution beat is not a command to execute the outcome; a future interaction/runtime contract must evaluate the decision and apply any resulting event explicitly.
+
+
+## Commander decision window: player input and host milestones
+
+`CampaignCommanderDecisionWindow` turns the authored Commander decision beat into an immutable,
+host-driven interaction contract. It preserves the decision and conditional-outcome event
+identities, authored descriptions, status, and refusal condition. It does not turn the
+approximate five-second compliance window or three-second warning countdown into numeric
+durations, ticks, or logical timestamps. Those values remain authored descriptive text until
+the campaign defines a timing contract and the host supplies a clock policy.
+
+The player decision is separate from both authored narrative and world-event application:
+
+1. The window begins `AwaitingDecision`.
+2. The player may submit exactly one explicit `Comply` or `Refuse` decision while the window is open.
+3. The host may report that the approximate decision window elapsed. If no decision was submitted,
+   the decision remains `Undecided`.
+4. The host separately reports that the guards issued their warning.
+5. The host separately reports completion of the authored countdown.
+6. A recorded refusal then makes the authored conditional outcome **eligible**. No decision
+   remains unresolved and does not satisfy the refusal condition.
+
+These methods are immutable state transitions. They do not measure time, animate or raise weapons,
+issue dialog, mutate the campaign, or apply the lethal outcome. The host remains responsible for
+presenting the warning/countdown and for explicitly authorizing and applying any eligible
+world event through its own event-application boundary. Loading the narrative projection or
+creating this decision contract never executes the outcome.
+
+The model intentionally does not decide what happens if a player attempts to comply after the
+decision window has closed, nor does it invent a grace period or a precise deadline. The
+transition is rejected once the host reports the window elapsed. If later canon defines a
+different interaction rule, it must be authored explicitly rather than inferred here.
