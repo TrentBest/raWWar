@@ -1501,6 +1501,7 @@ Check(!damagedConnection.Accepted &&
 
 WorldEntityContractsChecks.Run(Check);
 CampaignZeroContractsChecks.Run(Check);
+CampaignOpeningSequenceChecks.Run(Check);
 FormationSlotPlannerChecks.Run(Check);
 FormationCoordinatorChecks.Run(Check);
 CandidateFileEventJournalChecks.Run(Check);
