@@ -294,5 +294,59 @@ internal static class CampaignOpeningSequenceChecks
         }
         check(nullProjectionInputRejected,
             "Player observation projection rejects a missing campaign source");
+
+        var narrative = CampaignOpeningNarrative.Create(sequence);
+        check(narrative.CampaignId == sequence.CampaignId &&
+              narrative.Beats.Select(beat => beat.Sequence).SequenceEqual(Enumerable.Range(1, 7)) &&
+              narrative.Beats.Select(beat => beat.EventId).SequenceEqual(sequence.Events.Select(item => item.Id)),
+            "Authoring narrative projection preserves every authored beat in narrative order");
+        check(narrative.Beats[1].Description == sequence.Events[1].Description &&
+              narrative.Beats[1].LocationEntityId == "location.observation-building" &&
+              narrative.Beats[1].ActorEntityIds.SequenceEqual(new[] { "person.player-commander" }) &&
+              narrative.Beats[1].LogicalTime is null,
+            "Authoring narrative beats preserve narration and entity references without deriving time from sequence");
+        var narrativeRefusal = narrative.Beats.Single(beat => beat.EventId == "event.commander-refusal-execution");
+        check(narrativeRefusal.Type == "conditional-lethal-outcome" &&
+              narrativeRefusal.Condition == "commander-refuses-to-comply" &&
+              narrativeRefusal.ActorEntityIds.SequenceEqual(new[]
+              {
+                  "person.imperial-guard-01",
+                  "person.imperial-guard-02",
+                  "person.player-commander"
+              }),
+            "Authoring narrative preserves the conditional outcome and its authored actor references");
+        var narrativeBeatsAreReadOnly = false;
+        try
+        {
+            ((IList<CampaignOpeningBeat>)narrative.Beats)[0] = narrative.Beats[1];
+        }
+        catch (NotSupportedException)
+        {
+            narrativeBeatsAreReadOnly = true;
+        }
+        check(narrativeBeatsAreReadOnly,
+            "Authoring narrative beat collection cannot be mutated by consumers");
+        var narrativeActorsAreReadOnly = false;
+        try
+        {
+            ((IList<string>)narrative.Beats[1].ActorEntityIds)[0] = "person.invented";
+        }
+        catch (NotSupportedException)
+        {
+            narrativeActorsAreReadOnly = true;
+        }
+        check(narrativeActorsAreReadOnly,
+            "Authoring narrative actor references cannot be mutated by consumers");
+        var nullNarrativeInputRejected = false;
+        try
+        {
+            CampaignOpeningNarrative.Create(null!);
+        }
+        catch (ArgumentNullException)
+        {
+            nullNarrativeInputRejected = true;
+        }
+        check(nullNarrativeInputRejected,
+            "Authoring narrative projection rejects a missing campaign source");
     }
 }
