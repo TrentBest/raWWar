@@ -189,8 +189,8 @@ internal static class CampaignOpeningSequenceChecks
             "Runtime campaign loader rejects observation targets that are not authored entities");
 
         var unrelatedObservationRelationshipJson = authoredJson.Replace(
-            "\"rel.palace-across-square\"",
-            "\"rel.unrelated-observation-link\"",
+            "\"from\": \"location.imperial-palace\"",
+            "\"from\": \"world.imperial-capital\"",
             StringComparison.Ordinal);
         var unrelatedObservationRelationshipRejected = false;
         try
