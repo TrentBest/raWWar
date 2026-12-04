@@ -64,6 +64,30 @@ internal static class CampaignOpeningSequenceChecks
               sequence.PlayerKnowledge.Discoverable.Contains("faction-dogma") &&
               sequence.PlayerKnowledge.MustNotAssume.Contains("omniscient-political-truth"),
             "Runtime campaign view preserves the distinction between initially known, discoverable, and forbidden assumed knowledge");
+        check(sequence.ObservationBoundary.ObserverEntityId == "person.player-commander" &&
+              sequence.ObservationBoundary.ObservationLocationEntityId == "location.observation-building" &&
+              sequence.ObservationBoundary.ObservationEventId == "event.commander-observes-square" &&
+              sequence.ObservationBoundary.ObservedEntityIds.SequenceEqual(new[]
+              {
+                  "location.public-square",
+                  "location.imperial-palace"
+              }) &&
+              sequence.ObservationBoundary.ObservedActivity.Contains("civilian-and-institutional-life") &&
+              sequence.ObservationBoundary.Unresolved.Contains("sightline-distance-and-field-of-view"),
+            "Runtime observation boundary exposes only the authored square, palace, and ambient activity while retaining unresolved perception limits");
+
+        var observationIsReadOnly = false;
+        try
+        {
+            ((IList<string>)sequence.ObservationBoundary.ObservedEntityIds)[0] = "location.unwritten-place";
+        }
+        catch (NotSupportedException)
+        {
+            observationIsReadOnly = true;
+        }
+        check(observationIsReadOnly,
+            "Runtime observation boundary collections cannot be mutated by consumers");
+
         check(sequence.WorldActivity.ExteriorMustRemainAlive &&
               sequence.WorldActivity.KnownActivity.Contains("civilian-and-institutional-life") &&
               sequence.WorldActivity.PopulationCount is null &&
@@ -146,6 +170,23 @@ internal static class CampaignOpeningSequenceChecks
         }
         check(duplicateKnowledgeRejected,
             "Runtime campaign loader rejects duplicate player-knowledge entries");
+
+        var unknownObservationTargetJson = authoredJson.Replace(
+            "\"location.imperial-palace\"",
+            "\"location.unwritten-palace\"",
+            StringComparison.Ordinal);
+        var unknownObservationTargetRejected = false;
+        try
+        {
+            using var invalidStream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(unknownObservationTargetJson));
+            CampaignOpeningSequence.Load(invalidStream);
+        }
+        catch (InvalidDataException)
+        {
+            unknownObservationTargetRejected = true;
+        }
+        check(unknownObservationTargetRejected,
+            "Runtime campaign loader rejects observation targets that are not authored entities");
 
         var unknownCivilianJson = authoredJson.Replace(
             "\"namedCivilianActors\": []",
