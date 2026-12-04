@@ -358,3 +358,37 @@ The authored decision and outcome text is passed through unchanged. The presenta
 must not split the descriptions into invented dialog, precise durations, animation cues, or
 guard actions. Eligibility remains a signal to the host's separately governed event boundary,
 not permission to execute the conditional event.
+
+### Conditional outcome authorization and application handoff
+
+`CampaignConditionalOutcomeHandoff.Create(window)` accepts only a Commander decision
+window whose authored conditional outcome is already eligible. The new handoff begins in
+`AwaitingAuthorization`; eligibility does not grant permission.
+
+The host may then explicitly report authorization through
+`RecordAuthorization(authorizationId, authorizingAuthorityReference, authorizationPolicyReference)`.
+All three references are required and retained as immutable audit metadata. They are opaque
+caller-supplied references, not credentials or proof. This library does not authenticate the
+host, resolve an authority, evaluate a policy, or decide who may authorize an outcome. Those
+checks belong to the host's separately governed security and policy boundary.
+
+Only an authorized handoff accepts `RecordApplication(applicationId, appliedEventId)`.
+The reported event identity must exactly match the conditional event carried by the handoff.
+The resulting `Applied` phase means only that the host supplied an application receipt; it
+does not prove that the world mutation occurred or perform that mutation. The host remains
+responsible for executing the event against authoritative campaign state and retaining its
+own durable evidence.
+
+The lifecycle is therefore explicit and ordered:
+
+1. **Eligible** — the Commander decision contract satisfied the authored refusal condition
+   and host-reported warning/countdown milestones.
+2. **Authorized** — the host supplied explicit authorization and policy references.
+3. **Applied** — the host supplied an application receipt for the exact eligible event.
+
+Each transition returns a new immutable value. Earlier values remain unchanged. Missing
+references, authorization out of order, application before authorization, a mismatched event,
+and repeated transitions are rejected. No timestamps, identities, signatures, permission
+semantics, retries, rollback behavior, or persistence format are inferred here; those require
+a host-level contract. In particular, the handoff is an audit-shape boundary, not a substitute
+for an authenticated authorization service or an authoritative event store.
