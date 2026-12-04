@@ -13,6 +13,8 @@ public sealed class CampaignOpeningSequence
     private readonly IReadOnlyList<CampaignOpeningEvent> _events;
     private readonly IReadOnlyList<CampaignOpeningRelationship> _relationships;
     private readonly IReadOnlyList<string> _unresolvedCanon;
+    private readonly CampaignPlayerKnowledge _playerKnowledge;
+    private readonly CampaignWorldActivity _worldActivity;
 
     public string CampaignId { get; }
     public string Status { get; }
@@ -20,6 +22,8 @@ public sealed class CampaignOpeningSequence
     public IReadOnlyList<CampaignOpeningEvent> Events => _events;
     public IReadOnlyList<CampaignOpeningRelationship> Relationships => _relationships;
     public IReadOnlyList<string> UnresolvedCanon => _unresolvedCanon;
+    public CampaignPlayerKnowledge PlayerKnowledge => _playerKnowledge;
+    public CampaignWorldActivity WorldActivity => _worldActivity;
 
     private CampaignOpeningSequence(
         string campaignId,
@@ -27,7 +31,9 @@ public sealed class CampaignOpeningSequence
         Dictionary<string, CampaignOpeningEntity> entities,
         CampaignOpeningEvent[] events,
         CampaignOpeningRelationship[] relationships,
-        string[] unresolvedCanon)
+        string[] unresolvedCanon,
+        CampaignPlayerKnowledge playerKnowledge,
+        CampaignWorldActivity worldActivity)
     {
         CampaignId = campaignId;
         Status = status;
@@ -35,6 +41,8 @@ public sealed class CampaignOpeningSequence
         _events = Array.AsReadOnly(events);
         _relationships = Array.AsReadOnly(relationships);
         _unresolvedCanon = Array.AsReadOnly(unresolvedCanon);
+        _playerKnowledge = playerKnowledge;
+        _worldActivity = worldActivity;
     }
 
     /// <summary>Loads and validates the authored opening seed from its UTF-8 JSON stream.</summary>
@@ -108,7 +116,43 @@ public sealed class CampaignOpeningSequence
             unresolved.Distinct(StringComparer.Ordinal).Count() != unresolved.Length)
             throw new InvalidDataException("Unresolved canon entries must be non-empty and unique.");
 
-        return new CampaignOpeningSequence(campaignId, status, entities, events, relationships, unresolved);
+        var knowledgeElement = root.GetProperty("playerKnowledge");
+        var playerKnowledge = new CampaignPlayerKnowledge(
+            ReadStringArray(knowledgeElement, "initiallyKnown"),
+            ReadStringArray(knowledgeElement, "discoverable"),
+            ReadStringArray(knowledgeElement, "mustNotAssume"));
+
+        var activityElement = root.GetProperty("worldActivity");
+        var populationElement = activityElement.GetProperty("populationCount");
+        int? populationCount = populationElement.ValueKind == JsonValueKind.Null
+            ? null
+            : populationElement.GetInt32();
+        if (populationCount < 0)
+            throw new InvalidDataException("Campaign world population count cannot be negative.");
+        var namedCivilianActors = ReadStringArray(activityElement, "namedCivilianActors");
+        if (namedCivilianActors.Any(actor => !entities.ContainsKey(actor)))
+            throw new InvalidDataException("Campaign world activity contains an undeclared named civilian actor.");
+        var worldActivity = new CampaignWorldActivity(
+            activityElement.GetProperty("exteriorMustRemainAlive").GetBoolean(),
+            ReadStringArray(activityElement, "knownActivity"),
+            populationCount,
+            namedCivilianActors,
+            RequiredString(activityElement, "rule"));
+
+        return new CampaignOpeningSequence(campaignId, status, entities, events, relationships, unresolved,
+            playerKnowledge, worldActivity);
+    }
+
+    private static string[] ReadStringArray(JsonElement element, string property)
+    {
+        var values = element.GetProperty(property).EnumerateArray()
+            .Select(item => item.GetString()
+                ?? throw new InvalidDataException($"Campaign array '{property}' cannot contain null entries."))
+            .ToArray();
+        if (values.Any(string.IsNullOrWhiteSpace) ||
+            values.Distinct(StringComparer.Ordinal).Count() != values.Length)
+            throw new InvalidDataException($"Campaign array '{property}' must contain non-empty unique values.");
+        return values;
     }
 
     private static string RequiredString(JsonElement element, string property)
@@ -164,3 +208,63 @@ public sealed class CampaignOpeningEvent
 }
 
 public sealed record CampaignOpeningRelationship(string Id, string From, string Kind, string To, string Status);
+
+/// <summary>Separates facts initially known to the player from discoverable and forbidden assumptions.</summary>
+public sealed class CampaignPlayerKnowledge
+{
+    public IReadOnlyList<string> InitiallyKnown { get; }
+    public IReadOnlyList<string> Discoverable { get; }
+    public IReadOnlyList<string> MustNotAssume { get; }
+
+    public CampaignPlayerKnowledge(IEnumerable<string> initiallyKnown, IEnumerable<string> discoverable,
+        IEnumerable<string> mustNotAssume)
+    {
+        InitiallyKnown = Copy(initiallyKnown, nameof(initiallyKnown));
+        Discoverable = Copy(discoverable, nameof(discoverable));
+        MustNotAssume = Copy(mustNotAssume, nameof(mustNotAssume));
+    }
+
+    private static IReadOnlyList<string> Copy(IEnumerable<string> values, string parameterName)
+    {
+        ArgumentNullException.ThrowIfNull(values, parameterName);
+        var copy = values.ToArray();
+        if (copy.Any(string.IsNullOrWhiteSpace) ||
+            copy.Distinct(StringComparer.Ordinal).Count() != copy.Length)
+            throw new ArgumentException("Knowledge entries must be non-empty and unique.", parameterName);
+        return Array.AsReadOnly(copy);
+    }
+}
+
+/// <summary>Preserves authored ambient-life constraints without inventing population or named civilians.</summary>
+public sealed class CampaignWorldActivity
+{
+    public bool ExteriorMustRemainAlive { get; }
+    public IReadOnlyList<string> KnownActivity { get; }
+    public int? PopulationCount { get; }
+    public IReadOnlyList<string> NamedCivilianActors { get; }
+    public string Rule { get; }
+
+    public CampaignWorldActivity(bool exteriorMustRemainAlive, IEnumerable<string> knownActivity,
+        int? populationCount, IEnumerable<string> namedCivilianActors, string rule)
+    {
+        ArgumentNullException.ThrowIfNull(knownActivity);
+        ArgumentNullException.ThrowIfNull(namedCivilianActors);
+        ArgumentException.ThrowIfNullOrWhiteSpace(rule);
+        if (populationCount < 0)
+            throw new ArgumentOutOfRangeException(nameof(populationCount));
+        ExteriorMustRemainAlive = exteriorMustRemainAlive;
+        KnownActivity = Copy(knownActivity, nameof(knownActivity));
+        PopulationCount = populationCount;
+        NamedCivilianActors = Copy(namedCivilianActors, nameof(namedCivilianActors));
+        Rule = rule;
+    }
+
+    private static IReadOnlyList<string> Copy(IEnumerable<string> values, string parameterName)
+    {
+        var copy = values.ToArray();
+        if (copy.Any(string.IsNullOrWhiteSpace) ||
+            copy.Distinct(StringComparer.Ordinal).Count() != copy.Length)
+            throw new ArgumentException("World activity entries must be non-empty and unique.", parameterName);
+        return Array.AsReadOnly(copy);
+    }
+}
