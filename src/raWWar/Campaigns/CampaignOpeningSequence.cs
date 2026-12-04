@@ -15,6 +15,7 @@ public sealed class CampaignOpeningSequence
     private readonly IReadOnlyList<string> _unresolvedCanon;
     private readonly CampaignPlayerKnowledge _playerKnowledge;
     private readonly CampaignWorldActivity _worldActivity;
+    private readonly CampaignObservationBoundary _observationBoundary;
 
     public string CampaignId { get; }
     public string Status { get; }
@@ -24,6 +25,7 @@ public sealed class CampaignOpeningSequence
     public IReadOnlyList<string> UnresolvedCanon => _unresolvedCanon;
     public CampaignPlayerKnowledge PlayerKnowledge => _playerKnowledge;
     public CampaignWorldActivity WorldActivity => _worldActivity;
+    public CampaignObservationBoundary ObservationBoundary => _observationBoundary;
 
     private CampaignOpeningSequence(
         string campaignId,
@@ -33,7 +35,8 @@ public sealed class CampaignOpeningSequence
         CampaignOpeningRelationship[] relationships,
         string[] unresolvedCanon,
         CampaignPlayerKnowledge playerKnowledge,
-        CampaignWorldActivity worldActivity)
+        CampaignWorldActivity worldActivity,
+        CampaignObservationBoundary observationBoundary)
     {
         CampaignId = campaignId;
         Status = status;
@@ -43,6 +46,7 @@ public sealed class CampaignOpeningSequence
         _unresolvedCanon = Array.AsReadOnly(unresolvedCanon);
         _playerKnowledge = playerKnowledge;
         _worldActivity = worldActivity;
+        _observationBoundary = observationBoundary;
     }
 
     /// <summary>Loads and validates the authored opening seed from its UTF-8 JSON stream.</summary>
@@ -139,8 +143,32 @@ public sealed class CampaignOpeningSequence
             namedCivilianActors,
             RequiredString(activityElement, "rule"));
 
+        var observationElement = root.GetProperty("observationBoundary");
+        var observationBoundary = new CampaignObservationBoundary(
+            RequiredString(observationElement, "observerEntityId"),
+            RequiredString(observationElement, "observationLocationEntityId"),
+            RequiredString(observationElement, "observationEventId"),
+            ReadStringArray(observationElement, "observedEntityIds"),
+            ReadStringArray(observationElement, "observedActivity"),
+            ReadStringArray(observationElement, "supportingRelationshipIds"),
+            ReadStringArray(observationElement, "unresolved"),
+            RequiredString(observationElement, "rule"));
+        if (!entities.ContainsKey(observationBoundary.ObserverEntityId) ||
+            !entities.ContainsKey(observationBoundary.ObservationLocationEntityId) ||
+            observationBoundary.ObservedEntityIds.Any(id => !entities.ContainsKey(id)))
+            throw new InvalidDataException("Campaign observation boundary contains an undeclared entity reference.");
+        var observationEvent = events.SingleOrDefault(item => item.Id == observationBoundary.ObservationEventId);
+        if (observationEvent is null ||
+            observationEvent.Type != "player-observation" ||
+            observationEvent.Location != observationBoundary.ObservationLocationEntityId ||
+            !observationEvent.Actors.Contains(observationBoundary.ObserverEntityId))
+            throw new InvalidDataException("Campaign observation boundary must bind to its declared observer event and location.");
+        if (observationBoundary.SupportingRelationshipIds.Any(id =>
+                !relationships.Any(relationship => relationship.Id == id)))
+            throw new InvalidDataException("Campaign observation boundary contains an undeclared supporting relationship.");
+
         return new CampaignOpeningSequence(campaignId, status, entities, events, relationships, unresolved,
-            playerKnowledge, worldActivity);
+            playerKnowledge, worldActivity, observationBoundary);
     }
 
     private static string[] ReadStringArray(JsonElement element, string property)
@@ -208,6 +236,50 @@ public sealed class CampaignOpeningEvent
 }
 
 public sealed record CampaignOpeningRelationship(string Id, string From, string Kind, string To, string Status);
+
+/// <summary>
+/// Defines the authored observer, observation event, visible entity references, and unresolved
+/// perception limits for the campaign opening. It is not a geometric visibility solver.
+/// </summary>
+public sealed class CampaignObservationBoundary
+{
+    public string ObserverEntityId { get; }
+    public string ObservationLocationEntityId { get; }
+    public string ObservationEventId { get; }
+    public IReadOnlyList<string> ObservedEntityIds { get; }
+    public IReadOnlyList<string> ObservedActivity { get; }
+    public IReadOnlyList<string> SupportingRelationshipIds { get; }
+    public IReadOnlyList<string> Unresolved { get; }
+    public string Rule { get; }
+
+    public CampaignObservationBoundary(string observerEntityId, string observationLocationEntityId,
+        string observationEventId, IEnumerable<string> observedEntityIds, IEnumerable<string> observedActivity,
+        IEnumerable<string> supportingRelationshipIds, IEnumerable<string> unresolved, string rule)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(observerEntityId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(observationLocationEntityId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(observationEventId);
+        ArgumentException.ThrowIfNullOrWhiteSpace(rule);
+        ObserverEntityId = observerEntityId;
+        ObservationLocationEntityId = observationLocationEntityId;
+        ObservationEventId = observationEventId;
+        ObservedEntityIds = Copy(observedEntityIds, nameof(observedEntityIds));
+        ObservedActivity = Copy(observedActivity, nameof(observedActivity));
+        SupportingRelationshipIds = Copy(supportingRelationshipIds, nameof(supportingRelationshipIds));
+        Unresolved = Copy(unresolved, nameof(unresolved));
+        Rule = rule;
+    }
+
+    private static IReadOnlyList<string> Copy(IEnumerable<string> values, string parameterName)
+    {
+        ArgumentNullException.ThrowIfNull(values, parameterName);
+        var copy = values.ToArray();
+        if (copy.Any(string.IsNullOrWhiteSpace) ||
+            copy.Distinct(StringComparer.Ordinal).Count() != copy.Length)
+            throw new ArgumentException("Observation boundary entries must be non-empty and unique.", parameterName);
+        return Array.AsReadOnly(copy);
+    }
+}
 
 /// <summary>Separates facts initially known to the player from discoverable and forbidden assumptions.</summary>
 public sealed class CampaignPlayerKnowledge
