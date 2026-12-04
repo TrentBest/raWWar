@@ -54,5 +54,40 @@ internal static class CampaignOpeningSequenceChecks
         }
         check(relationshipsAreReadOnly,
             "Runtime campaign relationship collection cannot be mutated by consumers");
+
+        var authoredJson = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "data", "campaigns", "imperial-summons.json"));
+        var duplicateRelationshipJson = authoredJson.Replace(
+            "\"id\": \"rel.palace-across-square\"",
+            "\"id\": \"rel.observation-overlooks-square\"",
+            StringComparison.Ordinal);
+        var duplicateRelationshipRejected = false;
+        try
+        {
+            using var invalidStream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(duplicateRelationshipJson));
+            CampaignOpeningSequence.Load(invalidStream);
+        }
+        catch (InvalidDataException)
+        {
+            duplicateRelationshipRejected = true;
+        }
+        check(duplicateRelationshipRejected,
+            "Runtime campaign loader rejects duplicate authored relationship identities");
+
+        var unknownEndpointJson = authoredJson.Replace(
+            "\"to\": \"location.public-square\"",
+            "\"to\": \"location.unwritten-place\"",
+            StringComparison.Ordinal);
+        var unknownEndpointRejected = false;
+        try
+        {
+            using var invalidStream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(unknownEndpointJson));
+            CampaignOpeningSequence.Load(invalidStream);
+        }
+        catch (InvalidDataException)
+        {
+            unknownEndpointRejected = true;
+        }
+        check(unknownEndpointRejected,
+            "Runtime campaign loader rejects relationships that point to undeclared entities");
     }
 }
