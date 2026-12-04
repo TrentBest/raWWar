@@ -337,3 +337,24 @@ The model intentionally does not decide what happens if a player attempts to com
 decision window has closed, nor does it invent a grace period or a precise deadline. The
 transition is rejected once the host reports the window elapsed. If later canon defines a
 different interaction rule, it must be authored explicitly rather than inferred here.
+
+### Commander encounter presentation snapshot
+
+`CampaignCommanderEncounterPresentation.Create(window)` exposes a host-facing immutable
+snapshot of the current Commander decision contract. It carries the authored decision and
+conditional-outcome descriptions, event references, decision, phase, and four explicit
+presentation signals: whether player input is still accepted, whether the host owes the guard
+warning milestone, whether the host owes countdown completion, and whether the conditional
+outcome is eligible.
+
+The snapshot is deliberately descriptive. It does not provide methods to submit a decision,
+report host milestones, schedule a countdown, authorize an outcome, or apply a world event.
+The host advances the separate `CampaignCommanderDecisionWindow` through its explicit methods
+and creates a fresh presentation snapshot when it needs to render the resulting state. A stale
+snapshot remains a truthful representation of the earlier immutable state; it does not update
+itself or silently observe host mutations.
+
+The authored decision and outcome text is passed through unchanged. The presentation layer
+must not split the descriptions into invented dialog, precise durations, animation cues, or
+guard actions. Eligibility remains a signal to the host's separately governed event boundary,
+not permission to execute the conditional event.
