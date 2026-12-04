@@ -244,6 +244,29 @@
     "namedCivilianActors": [],
     "rule": "Visible life may be represented at multiple simulation fidelities; do not fabricate named canon characters or population counts."
   },
+  "observationBoundary": {
+    "observerEntityId": "person.player-commander",
+    "observationLocationEntityId": "location.observation-building",
+    "observationEventId": "event.commander-observes-square",
+    "observedEntityIds": [
+      "location.public-square",
+      "location.imperial-palace"
+    ],
+    "observedActivity": [
+      "civilian-and-institutional-life"
+    ],
+    "supportingRelationshipIds": [
+      "rel.observation-overlooks-square",
+      "rel.palace-across-square"
+    ],
+    "unresolved": [
+      "exact-observer-pose-and-window-position",
+      "sightline-distance-and-field-of-view",
+      "occlusion-and-weather-visibility-effects",
+      "which-individual-civilians-or-institutions-are-identifiable"
+    ],
+    "rule": "Expose only the authored observation and activity categories; do not infer coordinates, ranges, identifiable individuals, or hidden political facts."
+  },
   "unresolvedCanon": [
     "imperial-capital-world-name-and-spatial-address",
     "imperial-empire-official-name-constitution-and-administrative-structure",
