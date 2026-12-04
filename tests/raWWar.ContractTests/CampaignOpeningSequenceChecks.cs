@@ -221,5 +221,56 @@ internal static class CampaignOpeningSequenceChecks
         }
         check(unknownCivilianRejected,
             "Runtime campaign loader rejects named civilian actors that are not authored entities");
+
+        var projection = CampaignObservationProjection.Create(sequence);
+        check(projection.CampaignId == sequence.CampaignId &&
+              projection.ObserverEntityId == "person.player-commander" &&
+              projection.ObservationLocationEntityId == "location.observation-building" &&
+              projection.ObservationEventId == "event.commander-observes-square",
+            "Player observation projection is anchored to the authored Commander, viewpoint, and event");
+        check(projection.ObservedEntities.Select(entity => entity.Id).SequenceEqual(new[]
+              {
+                  "location.public-square",
+                  "location.imperial-palace"
+              }) &&
+              projection.ObservedEntities.All(entity => entity.Id != "world.imperial-capital" &&
+                                                        entity.Id != "person.imperial-empress" &&
+                                                        entity.Id != "person.imperial-guard-01"),
+            "Player observation projection exposes only the two authored observed targets, not hidden authoritative entities");
+        check(projection.SupportingRelationships.Select(item => item.Id).SequenceEqual(new[]
+              {
+                  "rel.observation-overlooks-square",
+                  "rel.palace-across-square"
+              }) &&
+              projection.ObservedActivity.SequenceEqual(new[] { "civilian-and-institutional-life" }),
+            "Player observation projection contains only the authored supporting relationships and activity category");
+        check(!projection.ObservedEntities.Any(entity => entity.DisplayName is not null) &&
+              projection.ObservedEntities.All(entity => entity.CanonStatus.Contains("unresolved", StringComparison.Ordinal)),
+            "Player observation projection preserves unresolved entity canon rather than supplying display identities");
+
+        var projectionEntitiesAreReadOnly = false;
+        try
+        {
+            ((IList<CampaignOpeningEntity>)projection.ObservedEntities)[0] =
+                new CampaignOpeningEntity("location.invented", "place", "Invented", "invented");
+        }
+        catch (NotSupportedException)
+        {
+            projectionEntitiesAreReadOnly = true;
+        }
+        check(projectionEntitiesAreReadOnly,
+            "Player observation projection collections cannot be mutated by consumers");
+
+        var nullProjectionInputRejected = false;
+        try
+        {
+            CampaignObservationProjection.Create(null!);
+        }
+        catch (ArgumentNullException)
+        {
+            nullProjectionInputRejected = true;
+        }
+        check(nullProjectionInputRejected,
+            "Player observation projection rejects a missing campaign source");
     }
 }
