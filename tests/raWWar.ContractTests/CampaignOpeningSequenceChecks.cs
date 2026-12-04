@@ -29,5 +29,30 @@ internal static class CampaignOpeningSequenceChecks
         check(sequence.UnresolvedCanon.Contains("summons-motive-and-political-crisis") &&
               sequence.UnresolvedCanon.Contains("imperial-capital-world-name-and-spatial-address"),
             "Runtime campaign view carries unresolved political motive and spatial identity forward");
+
+        check(sequence.Relationships.Count == 3 &&
+              sequence.Relationships.Any(x =>
+                  x.Id == "rel.observation-overlooks-square" &&
+                  x.From == "location.observation-building" &&
+                  x.Kind == "overlooks" &&
+                  x.To == "location.public-square") &&
+              sequence.Relationships.Any(x =>
+                  x.Id == "rel.palace-across-square" &&
+                  x.From == "location.imperial-palace" &&
+                  x.To == "location.public-square"),
+            "Runtime campaign view preserves authored spatial and narrative relationships without inventing geometry");
+
+        var relationshipsAreReadOnly = false;
+        try
+        {
+            ((IList<CampaignOpeningRelationship>)sequence.Relationships)[0] =
+                new CampaignOpeningRelationship("replacement", "a", "b", "c", "test");
+        }
+        catch (NotSupportedException)
+        {
+            relationshipsAreReadOnly = true;
+        }
+        check(relationshipsAreReadOnly,
+            "Runtime campaign relationship collection cannot be mutated by consumers");
     }
 }
