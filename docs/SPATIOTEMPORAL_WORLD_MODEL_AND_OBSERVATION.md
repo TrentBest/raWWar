@@ -122,6 +122,36 @@ This allows one authoritative planetary body to support multiple simultaneous or
 
 The planet does not need a separate world identity for every camera angle. Nor should the renderer move the planet to make the picture look right. The authoritative state drives the projection.
 
+### Campaign observation boundary: Imperial Summons
+
+The Commander opening now has an authored observation boundary in
+`data/campaigns/imperial-summons.json`. It binds:
+
+- the observer (`person.player-commander`);
+- the observation position (`location.observation-building`);
+- the authored observation event (`event.commander-observes-square`);
+- the square and palace as observed entity references;
+- the civilian/institutional activity category supported by the world-activity seed;
+- the authored spatial relationships that support this view.
+
+This is a **content boundary**, not a line-of-sight or sensor simulation. The exact pose,
+window geometry, range, field of view, occlusion, weather visibility, and individually
+identifiable civilians remain unresolved. The runtime validates that the observer,
+location, event, targets, and supporting relationships exist and that the observation
+event actually names the observer at that location. Its collections are immutable.
+
+Keep three layers distinct:
+
+1. **Authoritative world:** what exists, including facts not yet discovered by the player.
+2. **Observation:** the authored entities and activity available from this opening viewpoint.
+3. **Player knowledge:** what the Commander recognizes, can investigate, or must not assume.
+
+Do not copy every authoritative fact into the observation or player-knowledge layer. In
+particular, seeing the palace does not reveal the Empress's motive, the current war's
+origin, the complete faction roster, or omniscient political truth. A future geometric
+visibility solver may refine the observation, but it must not silently expand this authored
+knowledge boundary or manufacture missing spatial parameters.
+
 ## 6. Textures are representations, not the universe
 
 Textures and other render assets are derived representations of world data. They may be generated, cached, streamed, mipmapped, tiled, or refined on demand, but their cache lifecycle must not control the identity or physics of the object they depict.
