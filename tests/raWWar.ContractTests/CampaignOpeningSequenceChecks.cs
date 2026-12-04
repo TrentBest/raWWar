@@ -369,12 +369,12 @@ internal static class CampaignOpeningSequenceChecks
               decisionWindow.Phase == CampaignCommanderDecisionWindowPhase.AwaitingDecision,
             "Compliance is recorded as an immutable player decision without activating the refusal outcome");
 
-        var refusal = decisionWindow.SubmitDecision(CampaignCommanderDecision.Refuse);
-        check(refusal.Decision == CampaignCommanderDecision.Refuse &&
-              refusal.Phase == CampaignCommanderDecisionWindowPhase.AwaitingGuardWarning &&
-              !refusal.ConditionalOutcomeEligible,
+        var refusalDecision = decisionWindow.SubmitDecision(CampaignCommanderDecision.Refuse);
+        check(refusalDecision.Decision == CampaignCommanderDecision.Refuse &&
+              refusalDecision.Phase == CampaignCommanderDecisionWindowPhase.AwaitingGuardWarning &&
+              !refusalDecision.ConditionalOutcomeEligible,
             "Refusal requires the separate guard-warning milestone before countdown or outcome eligibility");
-        var warnedRefusal = refusal.RecordGuardWarningIssued();
+        var warnedRefusal = refusalDecision.RecordGuardWarningIssued();
         check(warnedRefusal.Phase == CampaignCommanderDecisionWindowPhase.CountdownPending &&
               !warnedRefusal.ConditionalOutcomeEligible,
             "Guard warning advances the refusal path to a pending countdown without applying an event");
@@ -431,7 +431,7 @@ internal static class CampaignOpeningSequenceChecks
         var repeatedDecisionRejected = false;
         try
         {
-            refusal.SubmitDecision(CampaignCommanderDecision.Comply);
+            refusalDecision.SubmitDecision(CampaignCommanderDecision.Comply);
         }
         catch (InvalidOperationException)
         {
