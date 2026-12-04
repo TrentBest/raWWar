@@ -55,6 +55,46 @@ internal static class CampaignOpeningSequenceChecks
         check(relationshipsAreReadOnly,
             "Runtime campaign relationship collection cannot be mutated by consumers");
 
+        check(sequence.PlayerKnowledge.InitiallyKnown.SequenceEqual(new[]
+              {
+                  "player-is-the-commander",
+                  "player-recognizes-the-faction-headquarters",
+                  "two-imperial-soldiers-deliver-the-empress-summons"
+              }) &&
+              sequence.PlayerKnowledge.Discoverable.Contains("faction-dogma") &&
+              sequence.PlayerKnowledge.MustNotAssume.Contains("omniscient-political-truth"),
+            "Runtime campaign view preserves the distinction between initially known, discoverable, and forbidden assumed knowledge");
+        check(sequence.WorldActivity.ExteriorMustRemainAlive &&
+              sequence.WorldActivity.KnownActivity.Contains("civilian-and-institutional-life") &&
+              sequence.WorldActivity.PopulationCount is null &&
+              sequence.WorldActivity.NamedCivilianActors.Count == 0 &&
+              !string.IsNullOrWhiteSpace(sequence.WorldActivity.Rule),
+            "Runtime campaign view preserves living-world requirements without fabricating population counts or named civilians");
+
+        var knowledgeIsReadOnly = false;
+        try
+        {
+            ((IList<string>)sequence.PlayerKnowledge.InitiallyKnown)[0] = "rewritten";
+        }
+        catch (NotSupportedException)
+        {
+            knowledgeIsReadOnly = true;
+        }
+        check(knowledgeIsReadOnly,
+            "Runtime player-knowledge collections cannot be mutated by consumers");
+
+        var activityIsReadOnly = false;
+        try
+        {
+            ((IList<string>)sequence.WorldActivity.KnownActivity)[0] = "rewritten";
+        }
+        catch (NotSupportedException)
+        {
+            activityIsReadOnly = true;
+        }
+        check(activityIsReadOnly,
+            "Runtime world-activity collections cannot be mutated by consumers");
+
         var authoredJson = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "data", "campaigns", "imperial-summons.json"));
         var duplicateRelationshipJson = authoredJson.Replace(
             "\"id\": \"rel.palace-across-square\"",
@@ -89,5 +129,39 @@ internal static class CampaignOpeningSequenceChecks
         }
         check(unknownEndpointRejected,
             "Runtime campaign loader rejects relationships that point to undeclared entities");
+
+        var duplicateKnowledgeJson = authoredJson.Replace(
+            "\"player-is-the-commander\"",
+            "\"player-recognizes-the-faction-headquarters\"",
+            StringComparison.Ordinal);
+        var duplicateKnowledgeRejected = false;
+        try
+        {
+            using var invalidStream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(duplicateKnowledgeJson));
+            CampaignOpeningSequence.Load(invalidStream);
+        }
+        catch (InvalidDataException)
+        {
+            duplicateKnowledgeRejected = true;
+        }
+        check(duplicateKnowledgeRejected,
+            "Runtime campaign loader rejects duplicate player-knowledge entries");
+
+        var unknownCivilianJson = authoredJson.Replace(
+            "\"namedCivilianActors\": []",
+            "\"namedCivilianActors\": [\"person.unwritten-civilian\"]",
+            StringComparison.Ordinal);
+        var unknownCivilianRejected = false;
+        try
+        {
+            using var invalidStream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(unknownCivilianJson));
+            CampaignOpeningSequence.Load(invalidStream);
+        }
+        catch (InvalidDataException)
+        {
+            unknownCivilianRejected = true;
+        }
+        check(unknownCivilianRejected,
+            "Runtime campaign loader rejects named civilian actors that are not authored entities");
     }
 }
