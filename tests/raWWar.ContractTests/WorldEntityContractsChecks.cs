@@ -89,5 +89,46 @@ internal static class WorldEntityContractsChecks
         }
         catch (ArgumentException) { rejectedDuplicateProjectionReference = true; }
         check(rejectedDuplicateProjectionReference, "Observer projections reject duplicate references");
+        var eventAddress = new byte[] { 0x52, 0x57, 0x53, 0x41, 0x02 };
+        var background = SimulationEvent.Create(42, "universe-model", eventAddress,
+            "place.background", 1, "tick:000010", new byte[] { 0x01 });
+        var residentActivity = SimulationEvent.Create(42, "universe-model", eventAddress,
+            "resident.activity", 1, "tick:000011", new byte[] { 0x02 });
+        var eventHistory = new InMemoryEventHistory();
+        eventHistory.Commit(background);
+        eventHistory.Commit(residentActivity);
+        var eventPlace = new InhabitedPlaceSnapshot(first, "Garrison Market",
+            new[] { resident }, Array.Empty<string>(), new[] { background.Id.Value });
+        var activity = InhabitedPlaceActivity.Create(eventPlace, resident,
+            background, residentActivity, eventHistory, eventAddress);
+        check(activity.BackgroundOccurrenceId == background.Id &&
+              activity.ResidentActivityId == residentActivity.Id,
+            "Resident activity binds to the exact committed background occurrence declared by its place");
+
+        var rejectedUndeclaredOccurrence = false;
+        var otherBackground = SimulationEvent.Create(42, "universe-model", eventAddress,
+            "place.background", 2, "tick:000012", new byte[] { 0x03 });
+        eventHistory.Commit(otherBackground);
+        try
+        {
+            _ = InhabitedPlaceActivity.Create(eventPlace, resident,
+                otherBackground, residentActivity, eventHistory, eventAddress);
+        }
+        catch (ArgumentException) { rejectedUndeclaredOccurrence = true; }
+        check(rejectedUndeclaredOccurrence,
+            "Resident activity cannot bind to a background occurrence absent from the authoritative place snapshot");
+
+        var uncommittedActivity = SimulationEvent.Create(42, "universe-model", eventAddress,
+            "resident.activity", 2, "tick:000013", new byte[] { 0x04 });
+        var rejectedUncommittedEvent = false;
+        try
+        {
+            _ = InhabitedPlaceActivity.Create(eventPlace, resident,
+                background, uncommittedActivity, eventHistory, eventAddress);
+        }
+        catch (InvalidOperationException) { rejectedUncommittedEvent = true; }
+        check(rejectedUncommittedEvent,
+            "Resident activity cannot bind to an event that has not been committed to history");
+
     }
 }
