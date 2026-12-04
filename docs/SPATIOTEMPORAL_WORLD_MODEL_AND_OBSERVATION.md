@@ -152,6 +152,21 @@ origin, the complete faction roster, or omniscient political truth. A future geo
 visibility solver may refine the observation, but it must not silently expand this authored
 knowledge boundary or manufacture missing spatial parameters.
 
+The runtime now provides `CampaignObservationProjection.Create(sequence)` as the
+player-facing read model for this authored boundary. It returns only the campaign ID,
+observer reference, observation location and event references, the two authored observed
+entity records, the explicitly supporting relationships, and the declared activity
+categories. It deliberately excludes the full entity registry, unrelated events, hidden
+political actors, the player's discovery/forbidden-assumption lists, and unresolved-canon
+inventory. The projection is immutable and read-only; creating it does not query or mutate
+simulation state.
+
+The seed currently leaves the observation event's `logicalTime` null. Consequently this
+projection does not accept a fabricated timestamp or claim to be a time-addressable
+visibility query. A later time-aware query must first have an authored logical-time contract
+and a separately defined observer/visibility model. Until then, this is a deterministic
+content projection—not a sensor, geometry, or line-of-sight calculation.
+
 ## 6. Textures are representations, not the universe
 
 Textures and other render assets are derived representations of world data. They may be generated, cached, streamed, mipmapped, tiled, or refined on demand, but their cache lifecycle must not control the identity or physics of the object they depict.
