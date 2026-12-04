@@ -126,8 +126,8 @@ internal static class CampaignOpeningSequenceChecks
 
         var authoredJson = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "data", "campaigns", "imperial-summons.json"));
         var invalidLogicalTimeJson = authoredJson.Replace(
-            "\\"logicalTime\\": null",
-            "\\"logicalTime\\": 42",
+            "\"logicalTime\": null",
+            "\"logicalTime\": 42",
             StringComparison.Ordinal);
         var invalidLogicalTimeRejected = false;
         try
