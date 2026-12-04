@@ -497,5 +497,119 @@ internal static class CampaignOpeningSequenceChecks
         }
         check(nullPresentationRejected,
             "Commander encounter presentation rejects a missing decision-window source");
+
+        var ineligibleHandoffRejected = false;
+        try
+        {
+            CampaignConditionalOutcomeHandoff.Create(refusalDecision);
+        }
+        catch (InvalidOperationException)
+        {
+            ineligibleHandoffRejected = true;
+        }
+        check(ineligibleHandoffRejected,
+            "Conditional outcome handoff cannot begin before authored eligibility is reached");
+
+        var awaitingAuthorization = CampaignConditionalOutcomeHandoff.Create(eligibleRefusal);
+        check(awaitingAuthorization.CampaignId == sequence.CampaignId &&
+              awaitingAuthorization.EventId == "event.commander-refusal-execution" &&
+              awaitingAuthorization.Phase == CampaignConditionalOutcomeHandoffPhase.AwaitingAuthorization &&
+              !awaitingAuthorization.IsAuthorized &&
+              !awaitingAuthorization.IsApplied &&
+              awaitingAuthorization.AuthorizationId is null,
+            "Eligible outcome creates a pending handoff without silently granting host authorization");
+
+        var authorizationWithoutAuthorityRejected = false;
+        try
+        {
+            awaitingAuthorization.RecordAuthorization("authorization-01", " ", "policy.commander-outcome");
+        }
+        catch (ArgumentException)
+        {
+            authorizationWithoutAuthorityRejected = true;
+        }
+        check(authorizationWithoutAuthorityRejected,
+            "Host authorization record requires explicit non-empty audit references");
+
+        var authorizedHandoff = awaitingAuthorization.RecordAuthorization(
+            "authorization-01", "host-authority.session-42", "policy.commander-outcome");
+        check(authorizedHandoff.Phase == CampaignConditionalOutcomeHandoffPhase.Authorized &&
+              authorizedHandoff.IsAuthorized &&
+              !authorizedHandoff.IsApplied &&
+              authorizedHandoff.AuthorizationId == "authorization-01" &&
+              authorizedHandoff.AuthorizingAuthorityReference == "host-authority.session-42" &&
+              authorizedHandoff.AuthorizationPolicyReference == "policy.commander-outcome" &&
+              awaitingAuthorization.Phase == CampaignConditionalOutcomeHandoffPhase.AwaitingAuthorization,
+            "Explicit host authorization is recorded separately and immutably without claiming authentication");
+
+        var wrongEventApplicationRejected = false;
+        try
+        {
+            authorizedHandoff.RecordApplication("application-01", "event.other");
+        }
+        catch (InvalidOperationException)
+        {
+            wrongEventApplicationRejected = true;
+        }
+        check(wrongEventApplicationRejected,
+            "Host application receipt must identify the exact authorized conditional event");
+
+        var appliedHandoff = authorizedHandoff.RecordApplication(
+            "application-01", "event.commander-refusal-execution");
+        check(appliedHandoff.Phase == CampaignConditionalOutcomeHandoffPhase.Applied &&
+              appliedHandoff.IsAuthorized &&
+              appliedHandoff.IsApplied &&
+              appliedHandoff.ApplicationId == "application-01" &&
+              appliedHandoff.AuthorizationId == authorizedHandoff.AuthorizationId &&
+              authorizedHandoff.Phase == CampaignConditionalOutcomeHandoffPhase.Authorized,
+            "Host-reported application receipt is distinct from authorization and preserves its audit references");
+
+        var applicationBeforeAuthorizationRejected = false;
+        try
+        {
+            awaitingAuthorization.RecordApplication("application-02", "event.commander-refusal-execution");
+        }
+        catch (InvalidOperationException)
+        {
+            applicationBeforeAuthorizationRejected = true;
+        }
+        check(applicationBeforeAuthorizationRejected,
+            "Conditional outcome handoff rejects an application report before explicit authorization");
+
+        var repeatedAuthorizationRejected = false;
+        try
+        {
+            authorizedHandoff.RecordAuthorization("authorization-02", "host-authority.session-42", "policy.commander-outcome");
+        }
+        catch (InvalidOperationException)
+        {
+            repeatedAuthorizationRejected = true;
+        }
+        check(repeatedAuthorizationRejected,
+            "Conditional outcome handoff rejects a second authorization after the authorized transition");
+
+        var repeatedApplicationRejected = false;
+        try
+        {
+            appliedHandoff.RecordApplication("application-02", "event.commander-refusal-execution");
+        }
+        catch (InvalidOperationException)
+        {
+            repeatedApplicationRejected = true;
+        }
+        check(repeatedApplicationRejected,
+            "Conditional outcome handoff rejects a second application receipt");
+
+        var nullHandoffInputRejected = false;
+        try
+        {
+            CampaignConditionalOutcomeHandoff.Create(null!);
+        }
+        catch (ArgumentNullException)
+        {
+            nullHandoffInputRejected = true;
+        }
+        check(nullHandoffInputRejected,
+            "Conditional outcome handoff rejects a missing decision-window source");
     }
 }
