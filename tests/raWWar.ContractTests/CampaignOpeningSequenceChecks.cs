@@ -125,6 +125,23 @@ internal static class CampaignOpeningSequenceChecks
             "Runtime world-activity collections cannot be mutated by consumers");
 
         var authoredJson = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "data", "campaigns", "imperial-summons.json"));
+        var invalidLogicalTimeJson = authoredJson.Replace(
+            "\\"logicalTime\\": null",
+            "\\"logicalTime\\": 42",
+            StringComparison.Ordinal);
+        var invalidLogicalTimeRejected = false;
+        try
+        {
+            using var invalidStream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(invalidLogicalTimeJson));
+            CampaignOpeningSequence.Load(invalidStream);
+        }
+        catch (InvalidDataException)
+        {
+            invalidLogicalTimeRejected = true;
+        }
+        check(invalidLogicalTimeRejected,
+            "Runtime campaign loader rejects untyped logical-time values rather than guessing their meaning");
+
         var duplicateRelationshipJson = authoredJson.Replace(
             "\"id\": \"rel.palace-across-square\"",
             "\"id\": \"rel.observation-overlooks-square\"",
