@@ -348,5 +348,107 @@ internal static class CampaignOpeningSequenceChecks
         }
         check(nullNarrativeInputRejected,
             "Authoring narrative projection rejects a missing campaign source");
+
+        var decisionWindow = CampaignCommanderDecisionWindow.Create(sequence);
+        check(decisionWindow.CampaignId == sequence.CampaignId &&
+              decisionWindow.DecisionEventId == "event.commander-compliance-window" &&
+              decisionWindow.ConditionalOutcomeEventId == "event.commander-refusal-execution" &&
+              decisionWindow.Decision == CampaignCommanderDecision.Undecided &&
+              decisionWindow.Phase == CampaignCommanderDecisionWindowPhase.AwaitingDecision &&
+              !decisionWindow.ConditionalOutcomeEligible,
+            "Commander decision window starts undecided and retains the separate conditional outcome reference");
+        check(decisionWindow.DecisionDescription.Contains("approximately five seconds", StringComparison.Ordinal) &&
+              decisionWindow.DecisionDescription.Contains("three-second countdown", StringComparison.Ordinal) &&
+              decisionWindow.DecisionStatus == "timing-established-as-approximate",
+            "Decision contract preserves authored approximate timing as description and does not derive a clock");
+
+        var compliance = decisionWindow.SubmitDecision(CampaignCommanderDecision.Comply);
+        check(compliance.Decision == CampaignCommanderDecision.Comply &&
+              compliance.Phase == CampaignCommanderDecisionWindowPhase.ComplianceAccepted &&
+              !compliance.ConditionalOutcomeEligible &&
+              decisionWindow.Phase == CampaignCommanderDecisionWindowPhase.AwaitingDecision,
+            "Compliance is recorded as an immutable player decision without activating the refusal outcome");
+
+        var refusal = decisionWindow.SubmitDecision(CampaignCommanderDecision.Refuse);
+        check(refusal.Decision == CampaignCommanderDecision.Refuse &&
+              refusal.Phase == CampaignCommanderDecisionWindowPhase.AwaitingGuardWarning &&
+              !refusal.ConditionalOutcomeEligible,
+            "Refusal requires the separate guard-warning milestone before countdown or outcome eligibility");
+        var warnedRefusal = refusal.RecordGuardWarningIssued();
+        check(warnedRefusal.Phase == CampaignCommanderDecisionWindowPhase.CountdownPending &&
+              !warnedRefusal.ConditionalOutcomeEligible,
+            "Guard warning advances the refusal path to a pending countdown without applying an event");
+        var eligibleRefusal = warnedRefusal.RecordCountdownCompleted();
+        check(eligibleRefusal.Phase == CampaignCommanderDecisionWindowPhase.ConditionalOutcomeEligible &&
+              eligibleRefusal.ConditionalOutcomeEligible &&
+              eligibleRefusal.ConditionalOutcomeCondition == "commander-refuses-to-comply",
+            "Only a recorded refusal followed by host-reported warning and countdown makes the authored outcome eligible");
+
+        var elapsedWithoutDecision = decisionWindow.NotifyDecisionWindowElapsed();
+        check(elapsedWithoutDecision.Decision == CampaignCommanderDecision.Undecided &&
+              elapsedWithoutDecision.Phase == CampaignCommanderDecisionWindowPhase.AwaitingGuardWarning,
+            "An elapsed decision window without player input remains explicitly undecided");
+        var warnedWithoutDecision = elapsedWithoutDecision.RecordGuardWarningIssued();
+        var unresolvedNoDecision = warnedWithoutDecision.RecordCountdownCompleted();
+        check(unresolvedNoDecision.Decision == CampaignCommanderDecision.Undecided &&
+              unresolvedNoDecision.Phase == CampaignCommanderDecisionWindowPhase.Unresolved &&
+              !unresolvedNoDecision.ConditionalOutcomeEligible,
+            "No decision after the warning and countdown remains unresolved and cannot trigger the refusal outcome");
+
+        var countdownBeforeWarningRejected = false;
+        try
+        {
+            decisionWindow.RecordCountdownCompleted();
+        }
+        catch (InvalidOperationException)
+        {
+            countdownBeforeWarningRejected = true;
+        }
+        check(countdownBeforeWarningRejected,
+            "Commander decision contract rejects countdown completion before a guard warning");
+        var undecidedSubmissionRejected = false;
+        try
+        {
+            decisionWindow.SubmitDecision(CampaignCommanderDecision.Undecided);
+        }
+        catch (ArgumentOutOfRangeException)
+        {
+            undecidedSubmissionRejected = true;
+        }
+        check(undecidedSubmissionRejected,
+            "Commander decision contract rejects submitting Undecided as a player choice");
+        var decisionAfterWindowRejected = false;
+        try
+        {
+            elapsedWithoutDecision.SubmitDecision(CampaignCommanderDecision.Comply);
+        }
+        catch (InvalidOperationException)
+        {
+            decisionAfterWindowRejected = true;
+        }
+        check(decisionAfterWindowRejected,
+            "Commander decision contract rejects player input after the host has closed the decision window");
+        var repeatedDecisionRejected = false;
+        try
+        {
+            refusal.SubmitDecision(CampaignCommanderDecision.Comply);
+        }
+        catch (InvalidOperationException)
+        {
+            repeatedDecisionRejected = true;
+        }
+        check(repeatedDecisionRejected,
+            "Commander decision contract accepts at most one decision");
+        var nullDecisionInputRejected = false;
+        try
+        {
+            CampaignCommanderDecisionWindow.Create(null!);
+        }
+        catch (ArgumentNullException)
+        {
+            nullDecisionInputRejected = true;
+        }
+        check(nullDecisionInputRejected,
+            "Commander decision contract rejects a missing campaign source");
     }
 }
