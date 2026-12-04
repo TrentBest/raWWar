@@ -1500,6 +1500,7 @@ Check(!damagedConnection.Accepted &&
     "Damaged station controls block interface connection explicitly");
 
 WorldEntityContractsChecks.Run(Check);
+CampaignZeroContractsChecks.Run(Check);
 FormationSlotPlannerChecks.Run(Check);
 FormationCoordinatorChecks.Run(Check);
 CandidateFileEventJournalChecks.Run(Check);
