@@ -392,3 +392,6 @@ and repeated transitions are rejected. No timestamps, identities, signatures, pe
 semantics, retries, rollback behavior, or persistence format are inferred here; those require
 a host-level contract. In particular, the handoff is an audit-shape boundary, not a substitute
 for an authenticated authorization service or an authoritative event store.
+
+
+For the concrete host integration prerequisites—including why the authored campaign event ID cannot yet be converted into a simulation occurrence ID—see [Campaign Conditional Outcome — Host Integration Gate](integration/CAMPAIGN_CONDITIONAL_OUTCOME_HOST_INTEGRATION.md).
