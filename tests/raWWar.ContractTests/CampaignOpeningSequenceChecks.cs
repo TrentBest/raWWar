@@ -20,8 +20,13 @@ internal static class CampaignOpeningSequenceChecks
               sequence.Events.Select(x => x.Sequence).SequenceEqual(Enumerable.Range(1, 7)),
             "Runtime campaign opening exposes the contiguous authored event sequence");
         check(sequence.Events[1].Actors.SequenceEqual(new[] { "person.player-commander" }) &&
-              sequence.Events[1].Location == "location.observation-building",
-            "Commander observation remains bound to its authored place and actor references");
+              sequence.Events[1].Location == "location.observation-building" &&
+              sequence.Events[1].Description == "The Commander observes the active square and Imperial Palace from a high-rise window." &&
+              sequence.Events[1].LogicalTime is null,
+            "Commander observation preserves authored narration and unresolved logical time without inventing a timestamp");
+        check(sequence.Events.All(item => !string.IsNullOrWhiteSpace(item.Description)) &&
+              sequence.Events.All(item => item.LogicalTime is null),
+            "Runtime campaign events retain every authored description and the seed's explicitly unresolved logical-time values");
         var refusal = sequence.Events.Single(x => x.Id == "event.commander-refusal-execution");
         check(refusal.Type == "conditional-lethal-outcome" &&
               refusal.Condition == "commander-refuses-to-comply",
