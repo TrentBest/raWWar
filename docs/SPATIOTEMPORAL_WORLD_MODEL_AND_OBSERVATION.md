@@ -295,3 +295,13 @@ Design tests should cover:
 - the same system query is independent of camera movement, request order, and display refresh rate;
 - small FSMs compose hierarchically and preserve their own transition contracts;
 - micro-bundle capability contracts can be tested without requiring the full application or presentation stack.
+
+## Campaign opening narrative and presentation boundary
+
+`CampaignOpeningNarrative` is an authoring-side presentation projection of the validated Imperial Summons sequence. It preserves each authored beat's narrative sequence number, event identity and type, description, location reference, actor references, conditional outcome, authored status, and nullable logical-time value. The projection is immutable and does not calculate timing, geometry, visibility, or simulation state.
+
+The sequence number is narrative order only. It must not be converted into elapsed seconds, simulation ticks, or a clock value. A null logical time remains unresolved until the campaign authors a time contract.
+
+This authoring projection is deliberately distinct from `CampaignObservationProjection`. The narrative projection retains the full set of authored event actors and locations for scene-building tools; it is not safe to hand directly to a player-facing UI as a statement of player knowledge. The observation projection remains narrowly scoped to the Commander, the authored observation location/event, the square and palace targets, their supporting relationships, and the authored ambient-activity category. Player-knowledge rules remain a separate contract. A presentation client must choose the appropriate projection for its trust/view boundary rather than treating all authored canon as player-visible.
+
+Conditional beats remain conditional data. The refusal/execution beat is not a command to execute the outcome; a future interaction/runtime contract must evaluate the decision and apply any resulting event explicitly.
