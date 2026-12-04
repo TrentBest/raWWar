@@ -102,11 +102,43 @@ public sealed class CampaignOpeningSequence
 
 public sealed record CampaignOpeningEntity(string Id, string Kind, string? DisplayName, string CanonStatus);
 
-public sealed record CampaignOpeningEvent(
-    string Id,
-    int Sequence,
-    string Type,
-    string Location,
-    IReadOnlyList<string> Actors,
-    string? Condition,
-    string Status);
+public sealed class CampaignOpeningEvent
+{
+    private readonly IReadOnlyList<string> _actors;
+
+    public string Id { get; }
+    public int Sequence { get; }
+    public string Type { get; }
+    public string Location { get; }
+    public IReadOnlyList<string> Actors => _actors;
+    public string? Condition { get; }
+    public string Status { get; }
+
+    public CampaignOpeningEvent(
+        string id,
+        int sequence,
+        string type,
+        string location,
+        IEnumerable<string> actors,
+        string? condition,
+        string status)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(id);
+        ArgumentException.ThrowIfNullOrWhiteSpace(type);
+        ArgumentException.ThrowIfNullOrWhiteSpace(location);
+        ArgumentNullException.ThrowIfNull(actors);
+        ArgumentException.ThrowIfNullOrWhiteSpace(status);
+        var copy = actors.ToArray();
+        if (copy.Any(string.IsNullOrWhiteSpace) ||
+            copy.Distinct(StringComparer.Ordinal).Count() != copy.Length)
+            throw new ArgumentException("Campaign event actors must be non-empty and unique.", nameof(actors));
+
+        Id = id;
+        Sequence = sequence;
+        Type = type;
+        Location = location;
+        _actors = Array.AsReadOnly(copy);
+        Condition = condition;
+        Status = status;
+    }
+}
