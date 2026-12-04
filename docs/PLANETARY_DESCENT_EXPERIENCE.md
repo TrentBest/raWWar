@@ -5,7 +5,7 @@
 
 ## The moment
 
-The visitor enters directly into the shuttle cockpit in orbit. The current Pages build is the first public raWWar Experience: a continuous, scripted arrival exercise with the autopilot initially engaged and manual control available at any time. The planet occupies a growing portion of the canopy as the craft descends. The player crosses the atmospheric boundary, flies above cloud and terrain, sees a city resolve beneath them, aligns with a massive spaceport, and lands. The sequence is continuous: one craft, one world, one camera attached to the pilot station, and one authoritative simulation.
+The visitor enters directly into the shuttle cockpit in orbit. The current Pages build is the first public raWWar Experience: a continuous, scripted arrival exercise with the autopilot initially engaged and manual control available at any time. The planet occupies a growing portion of the canopy as the craft descends. The player crosses the atmospheric boundary, flies above cloud and terrain, sees a city resolve beneath them, aligns with a massive spaceport, and lands. The browser sequence is continuous: one craft, one world, and one camera attached to the pilot station. Its current flight model is a scripted training exercise; an authoritative Physics-backed simulation remains a separate integration target.
 
 This is the first presentation target for proving that the Workshop can create a world that feels inhabitable rather than a collection of disconnected demos.
 
