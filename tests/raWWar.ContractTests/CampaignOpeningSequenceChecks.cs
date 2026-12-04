@@ -172,8 +172,8 @@ internal static class CampaignOpeningSequenceChecks
             "Runtime campaign loader rejects duplicate player-knowledge entries");
 
         var unknownObservationTargetJson = authoredJson.Replace(
-            "\"location.imperial-palace\"",
-            "\"location.unwritten-palace\"",
+            "\"observedEntityIds\": [\n      \"location.public-square\",\n      \"location.imperial-palace\"",
+            "\"observedEntityIds\": [\n      \"location.public-square\",\n      \"location.unwritten-palace\"",
             StringComparison.Ordinal);
         var unknownObservationTargetRejected = false;
         try
@@ -187,6 +187,23 @@ internal static class CampaignOpeningSequenceChecks
         }
         check(unknownObservationTargetRejected,
             "Runtime campaign loader rejects observation targets that are not authored entities");
+
+        var unrelatedObservationRelationshipJson = authoredJson.Replace(
+            "\"rel.palace-across-square\"",
+            "\"rel.unrelated-observation-link\"",
+            StringComparison.Ordinal);
+        var unrelatedObservationRelationshipRejected = false;
+        try
+        {
+            using var invalidStream = new MemoryStream(System.Text.Encoding.UTF8.GetBytes(unrelatedObservationRelationshipJson));
+            CampaignOpeningSequence.Load(invalidStream);
+        }
+        catch (InvalidDataException)
+        {
+            unrelatedObservationRelationshipRejected = true;
+        }
+        check(unrelatedObservationRelationshipRejected,
+            "Runtime campaign loader rejects observation support links that are not declared relationships");
 
         var unknownCivilianJson = authoredJson.Replace(
             "\"namedCivilianActors\": []",
