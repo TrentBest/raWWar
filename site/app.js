@@ -1,6 +1,7 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const views=["arrival","pilot","galaxy","factions","summons","soldier","world","archive","engineering","extremes"];
-function go(name){document.body.classList.toggle("immersive",name==="pilot");views.forEach(v=>$("#view-"+v).classList.toggle("active",v===name));$$(".navitem").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#crumb").textContent=name.toUpperCase().replaceAll("-"," ");$("#rail").classList.remove("open");window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
+let cockpitEntered=false;
+function go(name){document.body.classList.toggle("immersive",name==="pilot"&&cockpitEntered);document.body.classList.toggle("preflight",name==="pilot"&&!cockpitEntered);views.forEach(v=>$("#view-"+v).classList.toggle("active",v===name));$$(".navitem").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#crumb").textContent=name.toUpperCase().replaceAll("-"," ");$("#rail").classList.remove("open");window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
 $$("[data-view]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
 $$("[data-go]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.go)));
 $("#menuToggle").addEventListener("click",()=>$("#rail").classList.toggle("open"));
@@ -69,6 +70,27 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const say=(message,call)=>{el("towerMessage").textContent=message;el("towerCall").textContent=call;};
  const announce=(message,call)=>{say(message,call);if(voiceEnabled&&"speechSynthesis"in window){window.speechSynthesis.cancel();const utterance=new SpeechSynthesisUtterance(message);utterance.rate=.94;utterance.pitch=.92;utterance.volume=.9;window.speechSynthesis.speak(utterance);}};
+  let audioContext=null,audioMaster=null,engineGain=null,airflowGain=null,structuralGain=null,sfxEnabled=true;
+  const sfxButton=el("sfxToggle"),craftNumber="07";
+  const initAudio=()=>{
+   if(audioContext){if(audioContext.state==="suspended")audioContext.resume();return;}
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+   audioContext=new AC();audioMaster=audioContext.createGain();audioMaster.gain.value=.42;audioMaster.connect(audioContext.destination);
+   const engine=audioContext.createOscillator(),filter=audioContext.createBiquadFilter();engine.type="sawtooth";engine.frequency.value=46;filter.type="lowpass";filter.frequency.value=190;engineGain=audioContext.createGain();engineGain.gain.value=.035;engine.connect(filter);filter.connect(engineGain);engineGain.connect(audioMaster);engine.start();
+   const harmonic=audioContext.createOscillator(),harmonicGain=audioContext.createGain();harmonic.type="sine";harmonic.frequency.value=92;harmonicGain.gain.value=.012;harmonic.connect(harmonicGain);harmonicGain.connect(audioMaster);harmonic.start();
+   const buffer=audioContext.createBuffer(1,audioContext.sampleRate*2,audioContext.sampleRate),data=buffer.getChannelData(0);for(let i=0;i<data.length;i++)data[i]=Math.random()*2-1;
+   const noise=audioContext.createBufferSource(),airFilter=audioContext.createBiquadFilter();noise.buffer=buffer;noise.loop=true;airFilter.type="bandpass";airFilter.frequency.value=420;airFilter.Q.value=.55;airflowGain=audioContext.createGain();airflowGain.gain.value=.018;noise.connect(airFilter);airFilter.connect(airflowGain);airflowGain.connect(audioMaster);noise.start();
+   const rumble=audioContext.createOscillator(),rumbleFilter=audioContext.createBiquadFilter();rumble.type="triangle";rumble.frequency.value=28;rumbleFilter.type="lowpass";rumbleFilter.frequency.value=75;structuralGain=audioContext.createGain();structuralGain.gain.value=.012;rumble.connect(rumbleFilter);rumbleFilter.connect(structuralGain);structuralGain.connect(audioMaster);rumble.start();
+  };
+  const playSfx=(hz=180,duration=.16,level=.045)=>{if(!sfxEnabled||!audioContext)return;const now=audioContext.currentTime,o=audioContext.createOscillator(),g=audioContext.createGain();o.type="triangle";o.frequency.setValueAtTime(hz,now);o.frequency.exponentialRampToValueAtTime(Math.max(35,hz*.48),now+duration);g.gain.setValueAtTime(level,now);g.gain.exponentialRampToValueAtTime(.0001,now+duration);o.connect(g);g.connect(audioMaster);o.start(now);o.stop(now+duration);};
+  const updateAudio=()=>{if(!audioContext||!engineGain)return;const intensity=clamp((speed-55)/190,0,1),entry=clamp((progress-10)/32,0,1);engineGain.gain.setTargetAtTime((.025+intensity*.035)*(autopilot?1:.92),audioContext.currentTime,.35);airflowGain.gain.setTargetAtTime(.012+intensity*.022+entry*.018,audioContext.currentTime,.45);structuralGain.gain.setTargetAtTime(.006+entry*.025+(failed ? .025 : 0),audioContext.currentTime,.25);};
+  const setSfx=enabled=>{sfxEnabled=enabled;if(audioContext&&audioMaster)audioMaster.gain.setTargetAtTime(enabled ? .42 : 0,audioContext.currentTime,.08);if(sfxButton){sfxButton.textContent=enabled?"INTERIOR SFX ON":"INTERIOR SFX OFF";sfxButton.setAttribute("aria-pressed",String(enabled));}};
+  const readCrashHistory=()=>{try{return localStorage.getItem("raWWar.hasCrashed")==="true";}catch{return false;}};
+  let hasCrashed=readCrashHistory();
+  const recordCrash=()=>{hasCrashed=true;try{localStorage.setItem("raWWar.hasCrashed","true");}catch{}playSfx(48,.8,.16);};
+  const showCrashWarning=()=>{const message="Space craft "+craftNumber+", is it wise to disengage autopilot? Especially after that last incident?";el("atcIncidentMessage").textContent=message;el("atcCrashWarning").hidden=false;announce(message,"ATC // INCIDENT HISTORY FLAGGED");};
+  el("acknowledgeAtc")?.addEventListener("click",()=>{el("atcCrashWarning").hidden=true;});
+
  const limit=()=>progress<35?220:progress<70?150:85;
  const smoothstep=t=>{const x=clamp(t,0,1);return x*x*(3-2*x);};
  const blend=(p,a,b)=>smoothstep((p-a)/(b-a));
@@ -192,6 +214,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   const heat=clamp((speed-95)/125,0,1)*clamp(progress/35,0,1);el("reentryHeatField").setAttribute("opacity",String(heat*.85));document.body.classList.toggle("entry-vibration",heat>.18);document.body.classList.toggle("severe-entry",heat>.68);
   announceFlightPhase();
   updateWorld();
+  updateAudio();
   window.raWWarPlanetRenderer?.update({
    progress,
    yaw:yaw*Math.PI/180,
@@ -223,7 +246,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   if(voiceButton){voiceButton.textContent=voiceEnabled?"VOICE CALLOUTS ON":"VOICE CALLOUTS OFF";voiceButton.setAttribute("aria-pressed",String(voiceEnabled));}
  };
  const finish=success=>{
-  landed=success;failed=!success;
+  landed=success;failed=!success;if(!success)recordCrash();
   el("landingResult").hidden=false;
   el("landingTitle").textContent=success?"Touchdown confirmed.":"Approach aborted.";
   el("landingCopy").textContent=success?"The shuttle settles onto the platform. The tower confirms a safe landing. You made it home. From here, continue into the installation tour to see the people, facilities, and support systems that make a place like this work.":"The landing envelope was exceeded. The tower pulled you off the approach before the shuttle could make a safe touchdown. Try again; the recovery vector is available.";
@@ -316,12 +339,14 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   else {padsDeployed=true;say("Landing pads deployed. Verify the locks and maintain a stable approach.","LANDING SYSTEM // DEPLOYED");}
   render();
  });
- el("autopilotButton")?.addEventListener("click",()=>{autopilot=!autopilot;if(autopilot)announce("Autopilot engaged. Flight computer resuming the assigned planetary arrival profile.","AUTOPILOT // ENGAGED");else announce("Autopilot disengaged. You have the controls. Manual flight authority transferred to the pilot. Stay aware of speed, alignment, and atmospheric loads.","AUTOPILOT // PILOT CONTROL");render();});
+ el("autopilotButton")?.addEventListener("click",()=>{autopilot=!autopilot;if(autopilot){playSfx(240,.2,.04);announce("Autopilot engaged. Flight computer resuming the assigned planetary arrival profile.","AUTOPILOT // ENGAGED");}else{playSfx(135,.22,.05);announce("Autopilot disengaged. You have the controls. Manual flight authority transferred to the pilot. Stay aware of speed, alignment, and atmospheric loads.","AUTOPILOT // PILOT CONTROL");if(hasCrashed)showCrashWarning();}render();});
  el("bankButton").addEventListener("click",()=>{banking=2.1;heading.value=String(clamp(Number(heading.value),-25,25));say("Bank maneuver acknowledged. Lateral thrusters are bleeding off forward velocity. Recover to centerline when speed is inside the envelope.","MANEUVER // BANK / SPEED BLEED");render();});
  el("redirectButton").addEventListener("click",()=>{el("vectorPanel").hidden=!el("vectorPanel").hidden;});
  el("closeVector").addEventListener("click",()=>el("vectorPanel").hidden=true);
  el("recoverButton").addEventListener("click",()=>{offset=0;speed=Math.min(speed,135);progress=Math.max(0,progress-8);altitude=400000-progress*4000;heading.value=0;banking=0;failed=false;landed=false;recoveryUsed=true;el("landingResult").hidden=true;say("Emergency maneuver Alpha Seven. Shuttle redirected to the pre-calculated recovery point. Re-enter the flight corridor and resume approach.","EMERGENCY // ALPHA SEVEN");render();if(!raf){last=0;raf=requestAnimationFrame(tick);}});
  el("restartFlight").addEventListener("click",start);
  el("restartFlightFooter")?.addEventListener("click",start);
- start();
+ sfxButton?.addEventListener("click",()=>setSfx(!sfxEnabled));
+  const enterCockpit=()=>{if(cockpitEntered)return;cockpitEntered=true;document.body.classList.remove("preflight");document.body.classList.add("immersive");el("entryStage").hidden=true;el("cockpitShell").hidden=false;initAudio();playSfx(320,.32,.07);start();};
+  el("enterCockpit")?.addEventListener("click",enterCockpit);
 })();

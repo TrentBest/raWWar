@@ -711,3 +711,30 @@ body.immersive .flight-screen.viewport-window{
 @media(prefers-reduced-motion:reduce){
  body.immersive .pilot-cue-active{animation:none}
 }
+
+body.preflight{height:100dvh;min-height:0;overflow:hidden}body.preflight .topbar,body.preflight .rail,body.preflight .mast,body.preflight .pilot-heading{display:none!important}
+body.preflight .layout,body.preflight main,body.preflight .pilot-view{display:block;width:100%;height:100dvh;min-height:0;max-width:none;margin:0;padding:0;overflow:hidden}
+.entry-stage{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(260px,.8fr) minmax(320px,1.2fr);grid-template-rows:1fr auto;align-items:center;gap:3vw;width:100%;height:100dvh;min-height:520px;padding:clamp(28px,6vw,96px);overflow:hidden;background:radial-gradient(ellipse at 73% 45%,#172d36 0,#09141d 42%,#03070c 78%)}
+.entry-stage[hidden]{display:none!important}.entry-copy{position:relative;z-index:5;max-width:520px}.entry-copy h2{font-size:clamp(2.5rem,5.5vw,6rem);line-height:.94;letter-spacing:-.065em;margin:18px 0;color:#edf5ef}.entry-copy p{max-width:430px;color:#aabdb7;font-size:clamp(.95rem,1.3vw,1.12rem)}
+.entry-status,.entry-footer{font:.62rem var(--mono);letter-spacing:.12em;color:#91b0a5}.entry-status{display:flex;align-items:center;gap:10px;margin-top:28px}
+.hangar-aperture{position:relative;align-self:stretch;min-height:350px;overflow:hidden;border:1px solid #53716d66;background:linear-gradient(180deg,#030912 0%,#10232d 54%,#111b20 100%);box-shadow:0 0 90px #4e8b8b16,inset 0 0 90px #000}
+.hangar-stars{position:absolute;inset:0;background-image:radial-gradient(#d4eee8 1px,transparent 1.5px),radial-gradient(#9dc7c5 .8px,transparent 1.3px);background-size:83px 71px,137px 113px;background-position:12px 8px,47px 31px;opacity:.6}
+.hangar-planet{position:absolute;width:78%;aspect-ratio:1;left:14%;top:32%;border-radius:50%;background:radial-gradient(circle at 37% 29%,#719b92 0,#31575d 32%,#142d3b 67%,#050c16 78%);box-shadow:0 -12px 36px #81d6dc44,0 0 90px #4ebac533;overflow:hidden}
+.hangar-planet:before{content:"";position:absolute;inset:20% -10%;background:repeating-linear-gradient(165deg,transparent 0 22px,#b9ded02b 23px 30px,transparent 31px 58px);transform:rotate(-14deg);filter:blur(5px)}
+.hangar-station-rib{position:absolute;z-index:2;top:-12%;height:125%;width:18%;background:linear-gradient(90deg,#071018,#344a4b 18%,#0a141b 42%,#526563 52%,#101d23 72%,#03080e);border:1px solid #9bb7a555;box-shadow:0 0 28px #000}
+.rib-left{left:-5%;transform:skewY(-12deg)}.rib-right{right:-5%;transform:skewY(12deg)}
+.craft-entry{position:absolute;z-index:3;left:19%;right:18%;bottom:3%;height:44%;background:linear-gradient(180deg,#1a3037,#071117 68%);clip-path:polygon(8% 100%,17% 20%,35% 0,65% 0,83% 20%,92% 100%);border-top:2px solid #9cb8a7;filter:drop-shadow(0 -8px 24px #000)}
+.craft-canopy{position:absolute;left:25%;right:25%;top:8%;height:48%;border:2px solid #9dc8bb88;border-radius:48% 48% 12% 12%;background:linear-gradient(145deg,#8ed2d022,#06121bcf 70%);box-shadow:inset 0 0 25px #8ad7d522}
+.craft-canopy span{position:absolute;top:12%;left:0;right:0;text-align:center;font:.5rem var(--mono);letter-spacing:.2em;color:#c0d8cd}.craft-canopy i{position:absolute;left:50%;top:35%;height:55%;border-left:1px solid #a4c6b455}
+.craft-console{position:absolute;left:29%;right:29%;bottom:17%;height:12%;background:repeating-linear-gradient(90deg,#203a3d 0 12px,#6b927e 13px 14px,#0a151b 15px 20px);border:1px solid #7d9d8d}
+.craft-seat{position:absolute;left:45%;bottom:5%;width:10%;height:18%;background:#172a31;border:1px solid #769187;border-radius:8px 8px 2px 2px}
+.airlock-frame{position:absolute;z-index:4;inset:5% 13% 0;border:clamp(8px,1.5vw,22px) solid #293e43;border-bottom:0;border-radius:48% 48% 0 0;box-shadow:inset 0 0 0 2px #a8c1b044,0 0 0 2px #03070b}
+.airlock-door{position:absolute;z-index:4;top:5%;bottom:0;width:13%;background:linear-gradient(90deg,#0a131a,#40565a 45%,#0b151b);border:1px solid #8da9a066;box-shadow:0 0 30px #000}.door-left{left:0;transform:translateX(-24%)}.door-right{right:0;transform:translateX(24%)}
+.enter-craft{position:absolute;z-index:7;left:50%;bottom:13%;transform:translateX(-50%);display:flex;align-items:center;gap:18px;padding:15px 22px;border:1px solid #b7e4c5;background:#07130fe8;color:#eaf7ed;cursor:pointer;font:700 .72rem var(--mono);letter-spacing:.14em;box-shadow:0 8px 35px #0009}
+.enter-craft b{font-size:1.25rem;color:var(--mint)}.enter-craft small{position:absolute;top:calc(100% + 9px);left:0;right:0;text-align:center;color:#9bb5aa;font:.53rem var(--mono);letter-spacing:.12em;white-space:nowrap}.enter-craft:hover{background:#17352b;border-color:#d5f4db;box-shadow:0 0 35px #a7e0b733}
+.entry-footer{grid-column:1/-1;display:flex;justify-content:space-between;gap:18px;border-top:1px solid #49615e66;padding-top:14px}
+.atc-incident{position:fixed;z-index:100;inset:0;display:grid;place-items:center;padding:22px;background:#02070bd9;backdrop-filter:blur(10px)}.atc-incident[hidden]{display:none!important}
+.atc-incident-panel{width:min(620px,100%);padding:clamp(22px,4vw,42px);border:1px solid #d69b70;background:linear-gradient(145deg,#1a2427,#0a1117);box-shadow:0 0 80px #e8793c22}
+.atc-incident-panel h2{font:700 .9rem var(--mono);letter-spacing:.16em;color:#f0c18f;margin:18px 0}.atc-incident-panel p{font-size:clamp(1.2rem,2.5vw,1.8rem);line-height:1.35;color:#edf2ed;margin:0 0 26px}
+[hidden]{display:none!important}
+@media(max-width:760px){.entry-stage{grid-template-columns:1fr;grid-template-rows:auto minmax(220px,1fr) auto;gap:12px;padding:28px 18px}.entry-copy h2{font-size:2.6rem;margin:8px 0}.entry-copy p{font-size:.85rem;margin:8px 0}.entry-status{font-size:.48rem;margin-top:12px}.hangar-aperture{min-height:220px}.enter-craft{bottom:15%;padding:11px 14px;font-size:.58rem}.entry-footer{font-size:.45rem}.entry-footer span:last-child{text-align:right}}
