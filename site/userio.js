@@ -13,8 +13,12 @@
   return envelope;
  };
  const keys=new Map([["w","forward"],["s","backward"],["a","left"],["d","right"],[" ","jump"]]);
+ const activeDirections=new Set();
  let pointer=null,mode="point-click";
- let lastMove=0;
+ const stopMovement=()=>{
+  for(const direction of activeDirections)publish("player.move",{direction,phase:"stop"},"keyboard");
+  activeDirections.clear();
+ };
  document.addEventListener("click",event=>{
   const target=event.target.closest("[data-userio-interactable]");
   if(target){
@@ -35,23 +39,26 @@
   if(mode!=="fps"||event.repeat||ignored(event.target))return;
   const direction=keys.get(event.key.toLowerCase());
   if(!direction)return;
-  if(mode!=="fps")return;
   event.preventDefault();
+  if(activeDirections.has(direction))return;
+  activeDirections.add(direction);
   publish("player.move",{direction,phase:"start",sprint:event.shiftKey},"keyboard");
  });
  document.addEventListener("keyup",event=>{
   const direction=keys.get(event.key.toLowerCase());
-  if(!direction||mode!=="fps")return;
+  if(!direction||!activeDirections.has(direction))return;
   event.preventDefault();
+  activeDirections.delete(direction);
   publish("player.move",{direction,phase:"stop"},"keyboard");
  });
  document.addEventListener("pointerdown",event=>{
+  if(mode!=="fps")return;
   const surface=event.target.closest("[data-userio-look]");
   if(!surface||event.button!==0||ignored(event.target))return;
   pointer={id:event.pointerId,x:event.clientX,y:event.clientY,surface};
  });
  document.addEventListener("pointermove",event=>{
-  if(!pointer||pointer.id!==event.pointerId)return;
+  if(!pointer||pointer.id!==event.pointerId||mode!=="fps")return;
   const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
   pointer.x=event.clientX;pointer.y=event.clientY;
   if(dx||dy)publish("player.look",{deltaX:dx,deltaY:dy,surfaceId:pointer.surface.dataset.userioLook},"mouse");
@@ -59,10 +66,16 @@
  const release=event=>{if(pointer&&pointer.id===event.pointerId)pointer=null;};
  document.addEventListener("pointerup",release);
  document.addEventListener("pointercancel",release);
+ window.addEventListener("blur",()=>{stopMovement();pointer=null;});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){stopMovement();pointer=null;}});
  window.raWWarUserIO=Object.freeze({
   eventName:intentEvent,
   get mode(){return mode;},
-  setMode(next){if(!["point-click","fps","myvr"].includes(next))throw new RangeError("Unsupported input mode.");mode=next;return mode;},
+  setMode(next){
+   if(!["point-click","fps","myvr"].includes(next))throw new RangeError("Unsupported input mode.");
+   if(next!==mode){stopMovement();pointer=null;mode=next;}
+   return mode;
+  },
   publish,
   // MyVR and other tracked-form adapters submit the same semantic intents.
   submit(name,payload={},source="external-form"){
