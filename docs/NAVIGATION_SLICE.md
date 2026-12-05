@@ -28,3 +28,15 @@ The planner proposes a route only. It does not advance an actor, guarantee that 
 5. Feed observer position and interaction horizon into Renderer when the host/backend integration exists; do not imply that the current Renderer package already draws this scene.
 
 The browser Pages adapter remains an input source. It does not execute this .NET planner because static Pages does not load the .NET assembly. A future AnyApp or other .NET host can translate the same FSM_UserIO semantic intent into the domain request.
+
+## Actor locomotion contract
+
+`ActorLocomotionState` now represents immutable progress through a planned route:
+
+- `TryBegin` requires the actor to be on the route origin and validates every route cell against the current grid snapshot.
+- `TryAdvance` commits at most one cell per call and rechecks both the actor's current cell and the next cell against the latest supplied snapshot.
+- If either cell is no longer walkable, the state becomes `Blocked` without changing the actor's last committed cell.
+- `Interrupt` produces an `Interrupted` terminal state without changing the current cell.
+- Reaching the final cell produces `Arrived`; terminal states cannot advance.
+
+The caller controls when advancement occurs. This contract has no speed, delta-time, interpolation, orientation, collision response, actor identity, floor/height, or world-coordinate mapping. It is the deterministic domain seam a future host can drive, not a playable character controller. Interactable selection and authorization remain a separate higher-priority interaction boundary.
