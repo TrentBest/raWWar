@@ -349,4 +349,5 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  sfxButton?.addEventListener("click",()=>setSfx(!sfxEnabled));
   const enterCockpit=()=>{if(cockpitEntered)return;cockpitEntered=true;document.body.classList.remove("preflight");document.body.classList.add("immersive");el("entryStage").hidden=true;el("cockpitShell").hidden=false;initAudio();playSfx(320,.32,.07);start();};
   el("enterCockpit")?.addEventListener("click",enterCockpit);
+  document.querySelectorAll(".airlock-door").forEach(door=>door.addEventListener("click",enterCockpit));
 })();

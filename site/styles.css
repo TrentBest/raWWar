@@ -738,3 +738,7 @@ body.preflight .layout,body.preflight main,body.preflight .pilot-view{display:bl
 .atc-incident-panel h2{font:700 .9rem var(--mono);letter-spacing:.16em;color:#f0c18f;margin:18px 0}.atc-incident-panel p{font-size:clamp(1.2rem,2.5vw,1.8rem);line-height:1.35;color:#edf2ed;margin:0 0 26px}
 [hidden]{display:none!important}
 @media(max-width:760px){.entry-stage{grid-template-columns:1fr;grid-template-rows:auto minmax(220px,1fr) auto;gap:12px;padding:28px 18px}.entry-copy h2{font-size:2.6rem;margin:8px 0}.entry-copy p{font-size:.85rem;margin:8px 0}.entry-status{font-size:.48rem;margin-top:12px}.hangar-aperture{min-height:220px}.enter-craft{bottom:15%;padding:11px 14px;font-size:.58rem}.entry-footer{font-size:.45rem}.entry-footer span:last-child{text-align:right}}
+
+body.immersive .cockpit-shell{animation:cockpitReveal .85s cubic-bezier(.2,.75,.25,1) both}
+@keyframes cockpitReveal{from{opacity:0;filter:blur(7px);transform:scale(1.025)}to{opacity:1;filter:none;transform:scale(1)}}
+.airlock-door{appearance:none;padding:0;cursor:pointer}.airlock-door:hover{filter:brightness(1.65);box-shadow:0 0 34px #a7e0b744}.airlock-door:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
