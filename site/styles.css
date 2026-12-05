@@ -781,3 +781,36 @@ body.preflight .entry-stage.hangar-stage{display:block;padding:0;background:#030
 .hangar-world:after{content:"+";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:24px monospace;color:#b6f5dfaa;text-shadow:0 0 12px #77f1cf;pointer-events:none}
 @media(max-width:760px){.hangar-intro{top:12%;max-width:270px;padding:12px}.hangar-intro p{font-size:12px}.hangar-controls{font-size:8px;bottom:66px}.hangar-hud-bottom{font-size:8px}.hangar-craft{width:720px}.craft-player{width:540px}}
 @media(prefers-reduced-motion:reduce){.hangar-forcefield,.hangar-particles{animation:none}}
+
+/* Shuttle interior: a traversable cabin volume with a separate flight-deck destination. */
+.ship-interior{position:relative;width:100%;height:100dvh;min-height:520px;overflow:hidden;background:#050d13}
+.ship-interior[hidden]{display:none!important}.ship-world{position:absolute;inset:0;perspective:950px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#243b43,#071117 72%)}
+.ship-scene{--ship-x:0px;--ship-z:0px;--ship-yaw:0deg;--ship-pitch:0deg;position:absolute;inset:-8%;transform:translate3d(calc(var(--ship-x)*-1),0,calc(var(--ship-z)*-1)) rotateX(var(--ship-pitch)) rotateY(var(--ship-yaw));transform-style:preserve-3d}
+.ship-window{position:absolute;left:27%;top:7%;width:46%;height:27%;border:18px solid #263d43;border-radius:48% 48% 12% 12%;background:linear-gradient(#091722,#24434b);transform:translateZ(-720px);overflow:hidden;box-shadow:0 0 45px #69c9c955,inset 0 0 24px #000}
+.ship-window-planet{position:absolute;left:8%;top:42%;width:84%;height:140%;border-radius:50%;background:radial-gradient(circle at 40% 20%,#b4c6a0,#547b79 35%,#1c3545 70%);box-shadow:0 -12px 35px #8be2d5}
+.ship-window-frame{position:absolute;inset:0;border:2px solid #9ab8ad;border-radius:inherit}
+.ship-hull-ceiling{position:absolute;left:-30%;right:-30%;top:-42%;height:58%;background:repeating-linear-gradient(90deg,#101f28 0 7%,#536a6a 7.2% 7.5%,#14262e 7.7% 15%);transform:rotateX(82deg) translateZ(-260px);transform-origin:bottom}
+.ship-hull-left,.ship-hull-right{position:absolute;top:0;bottom:0;width:30%;background:repeating-linear-gradient(0deg,#162a33 0 12%,#425b5e 12.2% 12.5%,#0a1720 12.7% 25%);border:2px solid #607b77}
+.ship-hull-left{left:-29%;transform:rotateY(72deg) translateZ(-300px)}.ship-hull-right{right:-29%;transform:rotateY(-72deg) translateZ(-300px)}
+.ship-deck{position:absolute;left:-55%;right:-55%;top:50%;height:90%;background:repeating-linear-gradient(0deg,transparent 0 95px,#73918a33 96px 98px),repeating-linear-gradient(90deg,#111f27 0 95px,#78958b44 96px 98px);transform:rotateX(78deg) translateZ(-180px);transform-origin:top}
+.ship-rib{position:absolute;top:34%;height:25%;width:5%;background:linear-gradient(90deg,#071117,#82958c,#1b3036);border:1px solid #b1c7b6;transform:translateZ(-430px)}
+.rib-one{left:22%}.rib-two{right:22%}
+.ship-console-bank{position:absolute;left:31%;right:31%;top:38%;height:13%;background:repeating-linear-gradient(90deg,#101d23 0 28px,#8eb5a4 29px 31px,#172b31 32px 44px);border:2px solid #728e83;box-shadow:0 0 35px #75d9c422;transform:translateZ(-560px)}
+.ship-pilot-chair{position:absolute;left:50%;top:49%;width:210px;height:310px;transform:translate3d(-50%,0,-650px);display:flex;flex-direction:column;align-items:center}
+.chair-back{width:130px;height:190px;border:3px solid #8ba69a;border-radius:45% 45% 12px 12px;background:linear-gradient(90deg,#101e26,#52666a 48%,#15272f);box-shadow:inset 0 0 25px #000}
+.chair-base{width:86px;height:72px;background:linear-gradient(90deg,#0a151b,#74877d,#101d23);border:2px solid #91a99a}
+.pilot-seat-action{margin-top:12px;padding:12px 16px;border:1px solid #a4e3c3;background:#071711;color:#effbf2;font:700 10px monospace;letter-spacing:.1em;white-space:nowrap;cursor:pointer}
+.pilot-seat-action:disabled{opacity:0;pointer-events:none}
+.ship-hatch{position:absolute;left:37%;top:8%;width:26%;height:48%;border:14px solid #3c555a;border-bottom:0;border-radius:48% 48% 0 0;transform:translateZ(180px);background:linear-gradient(90deg,#172b33,#0b171f);box-shadow:0 0 35px #000}
+.ship-hatch span{display:block;text-align:center;padding-top:16px;color:#b2c8bd;font:9px monospace;letter-spacing:.15em}
+.ship-cabin-lights{position:absolute;inset:4% 0 50%;background:repeating-linear-gradient(90deg,transparent 0 13%,#d8ffe21b 13.2% 13.7%,transparent 14% 26%);transform:translateZ(-280px);filter:blur(1px)}
+.ship-hud{position:absolute;inset:0;z-index:10;color:#dff2e8;font:10px ui-monospace,monospace;letter-spacing:.1em;text-shadow:0 2px 8px #000;pointer-events:none}
+.ship-hud-top,.ship-hud-bottom{position:absolute;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);display:flex;justify-content:space-between;gap:20px}
+.ship-hud-top{top:22px}.ship-hud-bottom{bottom:20px;border-top:1px solid #8cb9a755;padding-top:12px;color:#9dbdb1}
+.ship-copy{position:absolute;left:clamp(20px,5vw,72px);top:20%;max-width:360px;padding:18px;background:linear-gradient(90deg,#061018c9,transparent)}
+.ship-copy h2{font:700 clamp(2rem,4vw,3.5rem)/.95 system-ui;letter-spacing:-.06em;margin:12px 0}.ship-copy p{font:14px/1.6 system-ui;letter-spacing:0;color:#b4c9c1}
+.ship-controls{position:absolute;left:50%;bottom:58px;transform:translateX(-50%);white-space:nowrap}.ship-controls b{color:#fff}
+.ship-interior.closing .ship-hatch{animation:hatchSeal 1.8s ease-in forwards}.ship-interior.closing .ship-copy{opacity:0;transition:opacity .35s}.ship-interior.closing .ship-hud-bottom{color:#f4d49c}
+@keyframes hatchSeal{0%{transform:translateZ(180px) scaleX(1)}100%{transform:translateZ(180px) scaleX(0);opacity:.25}}
+@media(max-width:760px){.ship-copy{top:13%;max-width:270px;padding:12px}.ship-copy p{font-size:12px}.ship-hud-bottom{font-size:8px}.ship-controls{font-size:8px}}
+@media(prefers-reduced-motion:reduce){.ship-interior.closing .ship-hatch{animation:none}}
