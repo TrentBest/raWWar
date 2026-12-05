@@ -30,7 +30,6 @@ jobs:
       - name: Evaluate every repository branch and update the living badge
         shell: bash
         env:
-          GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
@@ -42,15 +41,20 @@ jobs:
           branches=()
           branch_count="unknown"
 
-          if gh api --paginate "repos/$GH_REPO/branches?per_page=100" --jq '.[].name' > "$branch_file"; then
+          # checkout fetch-depth: 0 fetches every refs/heads/* entry into
+          # refs/remotes/origin/*. Count that checkout inventory instead of
+          # making a second authenticated API request.
+          if git for-each-ref --format='%(refname:strip=3)' refs/remotes/origin > "$branch_file"; then
             mapfile -t branches < <(sort -u "$branch_file")
             branch_count="${#branches[@]}"
-            if [[ "$branch_count" -eq 2 &&
-                  "${branches[0]}" == "development" &&
-                  "${branches[1]}" == "master" ]]; then
-              status="COMPLIANT"
-            else
-              status="NON-COMPLIANT"
+            if (( branch_count > 0 )); then
+              if [[ "$branch_count" -eq 2 &&
+                    "${branches[0]}" == "development" &&
+                    "${branches[1]}" == "master" ]]; then
+                status="COMPLIANT"
+              else
+                status="NON-COMPLIANT"
+              fi
             fi
           fi
 
