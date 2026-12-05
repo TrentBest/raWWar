@@ -53,20 +53,22 @@ The raWWar Pages pilot now synthesizes a first interior sound bed after the visi
 
 Current layers:
 
-- low engine fundamental and harmonic;
-- filtered cabin airflow;
-- low structural rumble;
-- short synthesized control/servo cues for boarding and autopilot interaction;
-- a low impact cue when the training scenario records a crash.
+- low engine fundamental and harmonic, routed through an engine bus;
+- filtered cabin airflow, routed through a cabin-environment bus;
+- low structural rumble, routed through an airframe bus;
+- short synthesized control/servo cues for boarding and autopilot interaction, routed through an avionics-effects bus;
+- a low impact cue when the training scenario records a crash;
+- a two-tone radio keying cue routed through a separate radio bus before ATC/tower announcements.
 
-The continuous layers respond to the current training scenario speed and descent progress. They are deliberately restrained so the cockpit sounds occupied and mechanically active without drowning out ATC or flight-computer speech. Interior SFX has its own on/off control, separate from voice callouts.
+The continuous layers respond to the current training scenario speed and descent progress. They are deliberately restrained so the cockpit sounds occupied and mechanically active without drowning out ATC or flight-computer speech. Interior SFX has its own on/off control, separate from voice callouts. Disabling interior SFX fades the engine, cabin, airframe, and avionics-effects buses; the radio keying cue remains independent. Browser speech synthesis still uses the browser/operating-system voice output path and is not routed through Web Audio, so the radio bus currently carries only the synthesized keying cue—not the spoken transmission.
 
-This is a presentation prototype, not a physical acoustic simulation. The current layers are synthesized placeholders; they do not yet represent a specific engine design, measured vibration, pressure field, component placement, positional propagation, occlusion, or cabin impulse response.
+The buses are a mixing boundary, not evidence of a physical vehicle model. The current layers are synthesized placeholders; they do not yet represent a specific engine design, measured vibration, pressure field, component placement, positional propagation, occlusion, or cabin impulse response. Their input values remain presentation-level training variables.
 
 ### Next audio work
 
 1. Add authored source recordings and layered vehicle-specific machinery.
-2. Separate engine, propulsion, life support, airframe, avionics, control actuators, and environmental exposure into independent buses.
-3. Add spatial placement, occlusion, cabin reverb, and exterior-to-interior filtering.
-4. Drive sound from authoritative vehicle/Physics observations rather than presentation heuristics.
-5. Define ATC/radio ducking, accessibility controls, device output behavior, and mix priorities.
+2. Split propulsion, life support, cabin environment, airframe, avionics, and control actuators where their independent sound behavior is defined.
+3. Route spoken ATC/radio audio through a controllable communications path when the voice pipeline supports audio routing; preserve priority/ducking and captions.
+4. Add spatial placement, occlusion, cabin reverb, and exterior-to-interior filtering.
+5. Drive sound from authoritative vehicle/Physics observations rather than presentation heuristics.
+6. Define accessibility controls, device output behavior, and mix priorities.
