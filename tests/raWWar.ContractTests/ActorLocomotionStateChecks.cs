@@ -40,14 +40,14 @@ internal static class ActorLocomotionStateChecks
                   ReferenceEquals(interrupted, unchanged),
                 "Interruption preserves the last committed cell and prevents further advancement");
 
-            var changedWorld = Grid(".#...");
+            var changedWorld = Grid("..#..");
             check(first.TryAdvance(changedWorld, out var blocked) &&
                   blocked.Status == ActorLocomotionStatus.Blocked &&
                   blocked.CurrentCell == first.CurrentCell &&
                   blocked.RemainingSteps.SequenceEqual(first.RemainingSteps),
                 "A newly blocked next cell stops movement without moving the actor");
 
-            var actorNoLongerWalkable = Grid("#....");
+            var actorNoLongerWalkable = Grid(".#...");
             check(first.TryAdvance(actorNoLongerWalkable, out var invalidated) &&
                   invalidated.Status == ActorLocomotionStatus.Blocked &&
                   invalidated.CurrentCell == first.CurrentCell,
