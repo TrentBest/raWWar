@@ -60,6 +60,10 @@ window.raWWarUserIO.submitVR("world.interact", {
 
 The pose is source data, not permission. The receiving host must validate tracking freshness, actor capability, target reach, object state, and application policy. MyVR and desktop must converge on the same semantic action and object identity.
 
+## Navigation implementation slice
+
+The first deterministic navigation primitive now exists in the raWWar domain library: [Deterministic Navigation Slice](NAVIGATION_SLICE.md). It plans a shortest four-neighbour route over an immutable, caller-supplied walkability grid. It is not yet wired to a live actor or browser scene; the host must map world coordinates to cells, advance the actor, and revalidate steps.
+
 ## Host integration
 
 Subscribe once at the experience boundary:
