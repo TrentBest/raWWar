@@ -36,12 +36,12 @@ The semantic object intentionally mirrors the current FSM_UserIO Alpha contract.
 | Intent | Source | Meaning |
 |---|---|---|
 | `player.move` | keyboard | Start/stop a directional movement request |
-| `player.look` | mouse | Relative look observation |
+| `player.look` | mouse in FPS mode | Relative look observation |
 | `player.move-to` | mouse | Request navigation to normalized surface coordinates |
 | `world.interact` | mouse | Request an interactable's declared verb |
 | host-defined intent | MyVR / external | Same semantic channel, source retained separately |
 
-WASD is emitted as movement start/stop, not as a teleport. Click-to-move emits a destination request; the world/navigation host must plan a valid path and move the actor through it. A clicked interactable emits `world.interact` instead of a movement destination. The adapter does not decide whether a door is unlocked, powered, reachable, or traversable.
+WASD is emitted as movement start/stop, not as a teleport. Held directions are explicitly stopped when the browser loses focus, the page becomes hidden, or the input mode changes; this prevents a lost key-up from leaving movement latched. Mouse look is accepted only in FPS mode. Click-to-move emits a destination request; the world/navigation host must plan a valid path and move the actor through it. A clicked interactable emits `world.interact` instead of a movement destination. The adapter does not decide whether a door is unlocked, powered, reachable, or traversable.
 
 ## MyVR adapter contract
 
@@ -77,13 +77,14 @@ A future .NET host maps `semanticIntent.name` and its optional protocol identity
 ## Invariants
 
 1. Mouse, keyboard, controller, MyVR, and accessibility bindings preserve semantic meaning.
-2. Click-to-move requests navigation; it does not teleport the actor.
-3. Interactable selection takes precedence over move-to.
-4. A door transition is a world action with reach, access, mechanism, and state checks.
-5. Input capability does not imply authority.
-6. Visual guidance never performs an action for the player.
-7. The same world object ID is used by desktop and VR.
-8. Failed, blocked, interrupted, and completed actions remain distinguishable and recordable.
+2. Held movement is stopped on focus loss, page hiding, and mode transitions.
+3. Click-to-move requests navigation; it does not teleport the actor.
+4. Interactable selection takes precedence over move-to.
+5. A door transition is a world action with reach, access, mechanism, and state checks.
+6. Input capability does not imply authority.
+7. Visual guidance never performs an action for the player.
+8. The same world object ID is used by desktop and VR.
+9. Failed, blocked, interrupted, and completed actions remain distinguishable and recordable.
 
 ## Current implementation boundary
 
