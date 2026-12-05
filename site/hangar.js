@@ -3,8 +3,8 @@
  * bounded presentation locomotion and never changes authoritative world state.
  */
 (()=>{"use strict";
- const world=document.getElementById("hangarWorld"),scene=document.getElementById("hangarScene");
- if(!world||!scene||!window.raWWarUserIO)return;
+ const world=document.getElementById("hangarWorld"),scene=document.getElementById("hangarScene"),stage=document.getElementById("entryStage");
+ if(!world||!scene||!stage||!window.raWWarUserIO)return;
  const state={x:0,z:0,yaw:0,pitch:0,keys:new Set(),last:0,raf:0};
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
  const direction={forward:[0,-1],backward:[0,1],left:[-1,0],right:[1,0]};
@@ -20,7 +20,10 @@
  };
  window.addEventListener("rawwar:userio-intent",publish);
  window.raWWarUserIO.setMode("fps");
+ const active=()=>!document.hidden&&!stage.hidden;
  const render=now=>{
+  state.raf=0;
+  if(!active()){state.keys.clear();return;}
   const dt=Math.min(.05,(now-state.last)/1000||0);state.last=now;
   let dx=0,dz=0;
   for(const key of state.keys){const v=direction[key];dx+=v[0];dz+=v[1];}
@@ -37,9 +40,14 @@
   if(board)board.disabled=Math.hypot(state.x,state.z+18)>4.2;
   const pos=document.getElementById("hangarPosition");
   if(pos)pos.textContent="POSITION "+Math.round(state.x*10).toString().padStart(3,"0")+" / "+Math.round(state.z*10).toString().padStart(3,"0");
-  state.raf=requestAnimationFrame(render);
+  if(active())state.raf=requestAnimationFrame(render);
  };
- state.raf=requestAnimationFrame(render);
+ const sync=()=>{
+  if(active()&&!state.raf){state.last=0;state.raf=requestAnimationFrame(render);}
+  else if(!active()){if(state.raf)cancelAnimationFrame(state.raf);state.raf=0;state.last=0;state.keys.clear();}
+ };
+ new MutationObserver(sync).observe(stage,{attributes:true,attributeFilter:["hidden"]});
+ document.addEventListener("visibilitychange",sync);
  window.addEventListener("blur",()=>state.keys.clear());
- document.addEventListener("visibilitychange",()=>{if(document.hidden)state.keys.clear();});
+ sync();
 })();
