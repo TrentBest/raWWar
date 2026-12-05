@@ -1504,6 +1504,7 @@ CampaignZeroContractsChecks.Run(Check);
 CampaignOpeningSequenceChecks.Run(Check);
 FormationSlotPlannerChecks.Run(Check);
 GridNavigationPlannerChecks.Run(Check);
+ActorLocomotionStateChecks.Run(Check);
 FormationCoordinatorChecks.Run(Check);
 CandidateFileEventJournalChecks.Run(Check);
 ContractTrxWriterChecks.Run(Check);
