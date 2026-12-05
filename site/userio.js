@@ -12,7 +12,7 @@
   window.dispatchEvent(new CustomEvent(intentEvent,{detail:envelope}));
   return envelope;
  };
- const keys=new Map([["w","forward"],["s","backward"],["a","left"],["d","right"],[" ","jump"],["e","interact"]]);
+ const keys=new Map([["w","forward"],["s","backward"],["a","left"],["d","right"],[" ","jump"]]);
  let pointer=null,mode="point-click";
  let lastMove=0;
  document.addEventListener("click",event=>{
@@ -35,11 +35,14 @@
   if(mode!=="fps"||event.repeat||ignored(event.target))return;
   const direction=keys.get(event.key.toLowerCase());
   if(!direction)return;
+  if(mode!=="fps")return;
+  event.preventDefault();
   publish("player.move",{direction,phase:"start",sprint:event.shiftKey},"keyboard");
  });
  document.addEventListener("keyup",event=>{
   const direction=keys.get(event.key.toLowerCase());
   if(!direction||mode!=="fps")return;
+  event.preventDefault();
   publish("player.move",{direction,phase:"stop"},"keyboard");
  });
  document.addEventListener("pointerdown",event=>{
