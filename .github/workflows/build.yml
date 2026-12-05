@@ -98,7 +98,11 @@ jobs:
         with:
           node-version: 22
       - name: Syntax-check browser Experience scripts
-        run: node --check site/userio.js && node --check site/hangar.js && node --check site/ship-interior.js && node --check site/app.js
+        run: |
+          echo 'Checking UserIO adapter'; node --check site/userio.js
+          echo 'Checking hangar scene'; node --check site/hangar.js
+          echo 'Checking shuttle interior'; node --check site/ship-interior.js
+          echo 'Checking Experience app'; node --check site/app.js
       - name: Generate Soldier Field README previews from the procedural mesh
         id: preview
         run: node samples/SoldierField/WebGpuRunner/render-soldier-previews.mjs
