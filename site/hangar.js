@@ -33,7 +33,7 @@
   scene.style.setProperty("--walk-z",(state.z*45).toFixed(1)+"px");
   scene.style.setProperty("--look-yaw",state.yaw.toFixed(2)+"deg");
   scene.style.setProperty("--look-pitch",state.pitch.toFixed(2)+"deg");
-  const pos=document.getElementById("hangarPosition");
+  const board=document.querySelector(".craft-board");\n  if(board)board.disabled=Math.hypot(state.x,state.z+18)>4.2;\n  const pos=document.getElementById("hangarPosition");
   if(pos)pos.textContent="POSITION "+Math.round(state.x*10).toString().padStart(3,"0")+" / "+Math.round(state.z*10).toString().padStart(3,"0");
   state.raf=requestAnimationFrame(render);
  };
