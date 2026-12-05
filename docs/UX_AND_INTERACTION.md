@@ -69,3 +69,10 @@ The browser training experience retains a local hasCrashed incident flag after a
 > Space craft 07, is it wise to disengage autopilot? Especially after that last incident?
 
 This is currently browser-local demonstration state (localStorage), not an authenticated pilot profile, durable game history, or cross-device record. The present training model recognizes a catastrophic lane departure or unsafe touchdown as a crash outcome; it does not yet run a full collision/vehicle-damage simulation. A normal manual flight and a safe autopilot disengagement remain unrestricted.
+
+
+## Semantic input adapters
+
+The browser experience now includes a source adapter for the FSM_UserIO semantic boundary. It distinguishes point-and-click, FPS keyboard movement/mouse look, and external tracked-form submissions while preserving one application-owned intent vocabulary. See [FSM_UserIO input boundary](USERIO_INPUT_ADAPTER.md) for the event contract, host responsibilities, and implementation limits.
+
+This does not claim that a complete FPS locomotion host or MyVR tracking runtime exists yet. The current `TheSingularityWorkshop.MyVR` repository is an initial scaffold without a published tracking/input contract. raWWar therefore exposes a stable submission seam rather than inventing MyVR device APIs. Desktop and MyVR must resolve to the same world object and semantic action once the host integration is implemented.
