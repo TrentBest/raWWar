@@ -25,9 +25,11 @@ internal static class ActorLocomotionStateChecks
                   first.Status == ActorLocomotionStatus.Moving,
                 "A locomotion tick advances at most one validated grid cell");
 
-            check(first.TryAdvance(open, out var second) &&
+            var advancedSecond = first.TryAdvance(open, out var second);
+            var advancedArrival = second.TryAdvance(open, out var arrived);
+            check(advancedSecond &&
                   second.CurrentCell == new NavigationCell(2, 0) &&
-                  second.TryAdvance(open, out var arrived) &&
+                  advancedArrival &&
                   arrived.CurrentCell == new NavigationCell(3, 0) &&
                   arrived.Status == ActorLocomotionStatus.Arrived &&
                   arrived.RemainingSteps.Count == 0,
