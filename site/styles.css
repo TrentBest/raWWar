@@ -742,3 +742,42 @@ body.preflight .layout,body.preflight main,body.preflight .pilot-view{display:bl
 body.immersive .cockpit-shell{animation:cockpitReveal .85s cubic-bezier(.2,.75,.25,1) both}
 @keyframes cockpitReveal{from{opacity:0;filter:blur(7px);transform:scale(1.025)}to{opacity:1;filter:none;transform:scale(1)}}
 .airlock-door{appearance:none;padding:0;cursor:pointer}.airlock-door:hover{filter:brightness(1.65);box-shadow:0 0 34px #a7e0b744}.airlock-door:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+/* Walkable station hangar: first-person camera, layered bay geometry and containment field. */
+body.preflight .entry-stage.hangar-stage{display:block;padding:0;background:#030910}
+.hangar-world{position:absolute;inset:0;overflow:hidden;perspective:1000px;background:#07121b;cursor:crosshair;touch-action:none}
+.hangar-scene{--walk-x:0m;--walk-z:0m;--look-yaw:0deg;--look-pitch:0deg;position:absolute;inset:-8%;transform:translate3d(calc(var(--walk-x)*-1),0,calc(var(--walk-z)*-1)) rotateX(var(--look-pitch)) rotateY(var(--look-yaw));transform-style:preserve-3d;transition:transform .06s linear}
+.hangar-sky{position:absolute;inset:0 0 45%;background:radial-gradient(ellipse at 50% 100%,#244958,#081722 65%,#030912);transform:translateZ(-35m)}
+.hangar-planet-horizon{position:absolute;width:80vw;height:80vw;left:10%;top:48%;border-radius:50%;background:radial-gradient(circle at 38% 32%,#9bb9a0 0 5%,#496e70 35%,#172e42 70%,#050c17 74%);box-shadow:0 0 90px #77d7d977;opacity:.6}
+.hangar-forcefield{position:absolute;inset:0 0 -12%;border:2px solid #8ee9e4aa;border-radius:50% 50% 0 0;background:repeating-linear-gradient(0deg,transparent 0 28px,#83e7ed12 29px 30px),repeating-linear-gradient(90deg,transparent 0 48px,#83e7ed10 49px 50px),linear-gradient(180deg,#74dce41b,transparent 55%);box-shadow:inset 0 0 55px #6de4ec22,0 0 34px #6de4ec22;transform:translateZ(-24m);animation:fieldPulse 8s ease-in-out infinite}
+@keyframes fieldPulse{0%,100%{filter:brightness(.8)}50%{filter:brightness(1.35)}}
+.hangar-backwall{position:absolute;left:-10%;right:-10%;top:22%;height:36%;background:repeating-linear-gradient(90deg,#142832 0 8%,#354d54 8.2% 8.5%,#0b1821 8.7% 17%);border-top:3px solid #6f9b9b;transform:translateZ(-22m)}
+.hangar-sidewall{position:absolute;top:0;bottom:0;width:35%;background:repeating-linear-gradient(0deg,#172c35 0 10%,#40595b 10.2% 10.5%,#0a1720 10.7% 20%);border:2px solid #47656a}
+.hangar-sidewall-left{left:-34%;transform:rotateY(72deg) translateZ(-12m)}.hangar-sidewall-right{right:-34%;transform:rotateY(-72deg) translateZ(-12m)}
+.hangar-floor{position:absolute;left:-60%;right:-60%;top:51%;height:90%;background-color:#101e25;background-image:linear-gradient(#72928d2b 1px,transparent 1px),linear-gradient(90deg,#72928d2b 1px,transparent 1px),radial-gradient(ellipse at 50% 0,#31545a,#071117 70%);background-size:100% 4m,4m 100%,100% 100%;transform:rotateX(78deg) translateZ(-7m);transform-origin:top}
+.hangar-runway{position:absolute;left:35%;width:30%;top:55%;height:65%;border-left:2px solid #7bd5c3aa;border-right:2px solid #7bd5c3aa;background:repeating-linear-gradient(0deg,transparent 0 8%,#a1d9ca55 8.2% 8.5%,transparent 8.7% 16%);transform:rotateX(78deg) translateZ(-6m);transform-origin:top}
+.hangar-gantry{position:absolute;top:12%;height:5%;width:115%;left:-8%;background:linear-gradient(#526c70,#172b32 35%,#060e14);border:1px solid #8aa9a5;box-shadow:0 8px 25px #000;transform:translateZ(-15m)}
+.gantry-a{transform:translateZ(-9m)}.gantry-b{top:30%;transform:translateZ(-19m)}
+.hangar-craft{position:absolute;left:50%;top:53%;width:22m;height:5m;transform-style:preserve-3d;clip-path:polygon(0 50%,18% 8%,72% 0,100% 50%,72% 100%,18% 92%);background:linear-gradient(180deg,#9bb2a9,#273c45 34%,#07121b 72%);box-shadow:0 20px 55px #000;display:flex;align-items:end;justify-content:center;color:#c9e5d7;font:10px monospace;letter-spacing:.2em}
+.hangar-craft span{position:absolute;bottom:-24px;white-space:nowrap;text-shadow:0 2px 5px #000}
+.craft-player{top:57%;left:50%;width:17m;height:6m;transform:translate3d(-50%,0,-18m);background:linear-gradient(180deg,#d0d8cb,#526d70 25%,#172b35 72%,#050d14);border-top:2px solid #c3e7d6;filter:drop-shadow(0 12px 20px #000)}
+.craft-canopy-3d{position:absolute;left:36%;top:8%;width:28%;height:45%;border:2px solid #b1e4d9;border-radius:50% 50% 15% 15%;background:linear-gradient(145deg,#b8f1e644,#06151de8);box-shadow:inset 0 0 25px #8be9db55}
+.craft-wing{position:absolute;top:34%;width:42%;height:36%;background:linear-gradient(180deg,#758e8b,#142830);border:1px solid #b3cfc1}
+.wing-left{left:-27%;clip-path:polygon(100% 0,100% 100%,0 75%,20% 28%)}.wing-right{right:-27%;clip-path:polygon(0 0,100% 28%,80% 75%,0 100%)}
+.craft-engine{position:absolute;bottom:4%;width:9%;height:20%;border-radius:50%;background:radial-gradient(ellipse,#9fffe8,#2c888d 40%,#06131b 72%);box-shadow:0 0 22px #62dfd1}
+.engine-left{left:20%}.engine-right{right:20%}
+.craft-distant{width:12m;height:3m;top:45%;left:22%;transform:translate3d(0,0,-28m) scale(.7);opacity:.72}
+.craft-02{left:76%;top:47%;transform:translate3d(0,0,-25m) scale(.55)}
+.craft-board{position:absolute;left:50%;bottom:-64px;transform:translateX(-50%);padding:10px 16px;background:#071710ed;color:#e8f7ee;border:1px solid #9fe1c2;font:700 11px monospace;letter-spacing:.12em;cursor:pointer;white-space:nowrap;box-shadow:0 0 22px #75e3ba44}
+.hangar-lights{position:absolute;inset:5% 0 45%;background:repeating-linear-gradient(90deg,transparent 0 15%,#c4f8e512 15.1% 15.4%,transparent 15.5% 30%);transform:translateZ(-10m)}
+.hangar-particles{position:absolute;inset:0;background-image:radial-gradient(#bfffea 1px,transparent 1.5px),radial-gradient(#9de6e2 1px,transparent 1.5px);background-size:97px 89px,151px 137px;opacity:.26;animation:hangarDrift 24s linear infinite;pointer-events:none}
+@keyframes hangarDrift{to{background-position:220px -180px,-120px 210px}}
+.hangar-hud{position:absolute;z-index:10;inset:0;pointer-events:none;color:#d9eee4;font:10px/1.5 ui-monospace,monospace;letter-spacing:.1em;text-shadow:0 2px 8px #000}
+.hangar-hud-top,.hangar-hud-bottom{position:absolute;left:clamp(18px,4vw,56px);right:clamp(18px,4vw,56px);display:flex;justify-content:space-between;gap:20px}
+.hangar-hud-top{top:24px}.hangar-hud-bottom{bottom:20px;border-top:1px solid #8cb9a755;padding-top:12px;color:#9dbdb1}
+.hangar-intro{position:absolute;left:clamp(20px,5vw,72px);top:18%;max-width:390px;pointer-events:none;background:linear-gradient(90deg,#061018c9,transparent);padding:20px}
+.hangar-intro h2{font:700 clamp(2.2rem,5vw,4.5rem)/.95 system-ui;letter-spacing:-.06em;margin:12px 0;color:#f0f7ef}.hangar-intro p{font:14px/1.6 system-ui;color:#b4c9c1;max-width:350px;letter-spacing:0}
+.hangar-controls{position:absolute;bottom:58px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#c7e5d8;pointer-events:none}.hangar-controls b{color:#fff}
+.hangar-world:after{content:"+";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:24px monospace;color:#b6f5dfaa;text-shadow:0 0 12px #77f1cf;pointer-events:none}
+@media(max-width:760px){.hangar-intro{top:12%;max-width:270px;padding:12px}.hangar-intro p{font-size:12px}.hangar-controls{font-size:8px;bottom:66px}.hangar-hud-bottom{font-size:8px}.hangar-craft{width:16m}.craft-player{width:12m}}
+@media(prefers-reduced-motion:reduce){.hangar-forcefield,.hangar-particles{animation:none}}
