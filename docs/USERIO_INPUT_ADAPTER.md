@@ -45,6 +45,8 @@ WASD is emitted as movement start/stop, not as a teleport. Click-to-move emits a
 
 ## MyVR adapter contract
 
+MyVR is the Workshop-owned VR-device manifestation. Its documented responsibility includes headset/controller/hand input, device pose/input state, immersive-session lifecycle, and VR-specific spatial presentation. The current MyVR development branch establishes these architecture boundaries but does not yet provide a runtime device adapter or a published raWWar-facing event API. The following is raWWar's proposed host seam, not an existing MyVR SDK call.
+
 A MyVR bridge can call:
 
 ```js
@@ -85,4 +87,4 @@ A future .NET host maps `semanticIntent.name` and its optional protocol identity
 
 ## Current implementation boundary
 
-The browser adapter and the existing shuttle hatch's semantic interaction hook are implemented. The current Pages pilot is still a bounded training simulation, not a complete walkable 3D world. A navigation mesh/path planner, continuous FPS actor locomotion, first-person body/hand rig, persistent world-object state, authoritative action history, and a MyVR runtime connection are not yet present. These are the next host/runtime layers; they must not be represented as complete merely because the input bridge exists.
+The browser adapter and the existing shuttle hatch's semantic interaction hook are implemented. The adapter exposes point-click, FPS movement-intent, mouse-look, and MyVR submission seams. The current Pages pilot is still a bounded training simulation, not a complete walkable 3D world. A navigation mesh/path planner, continuous FPS actor locomotion, first-person body/hand rig, persistent world-object state, authoritative action history, and a live MyVR runtime connection are not yet present. These are the next host/runtime layers; they must not be represented as complete merely because the input bridge exists.
