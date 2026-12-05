@@ -1,0 +1,88 @@
+# raWWar — FSM_UserIO input boundary
+
+**Status:** Browser source adapter implemented; world locomotion, navigation, and MyVR tracking host remain integration work.  
+**Authority:** `FSM_UserIO` owns the semantic carrier (`SemanticIntent(Name, ProtocolId?)`). raWWar owns its vocabulary, actor/world state, policy, and execution.
+
+## One intent model, multiple manifestations
+
+The same world action must be expressible through:
+
+- FPS keyboard/mouse: WASD movement, mouse look, contextual use;
+- point-and-click: click a walkable world position to request movement, or click an interactable to request its semantic action;
+- MyVR: tracked hands, gaze, body pose, controller, or other supported capability;
+- accessibility and future input devices.
+
+A source adapter translates observations into a semantic intent. The host resolves target identity, reach, navigation, access, interlocks, actor performance, and world consequences. An input event is never authority and never directly mutates world truth.
+
+## Browser adapter
+
+`site/userio.js` exposes `window.raWWarUserIO` and dispatches `rawwar:userio-intent`.
+
+The event detail has this shape:
+
+```js
+{
+  semanticIntent: { name: "player.move-to", protocolId: null },
+  source: "mouse",
+  payload: { x: 0.5, y: 0.5, surfaceId: "..." },
+  observedAt: 1234.5
+}
+```
+
+The semantic object intentionally mirrors the current FSM_UserIO Alpha contract. The static Pages runtime does not load the .NET NuGet assembly; a .NET/AnyApp host adapter must construct the real `TheSingularityWorkshop.FSM_UserIO.SemanticIntent` at its boundary. This is an explicit bridge, not a claim that browser JavaScript is executing the .NET package.
+
+### Current semantic vocabulary
+
+| Intent | Source | Meaning |
+|---|---|---|
+| `player.move` | keyboard | Start/stop a directional movement request |
+| `player.look` | mouse | Relative look observation |
+| `player.move-to` | mouse | Request navigation to normalized surface coordinates |
+| `world.interact` | mouse | Request an interactable's declared verb |
+| host-defined intent | MyVR / external | Same semantic channel, source retained separately |
+
+WASD is emitted as movement start/stop, not as a teleport. Click-to-move emits a destination request; the world/navigation host must plan a valid path and move the actor through it. A clicked interactable emits `world.interact` instead of a movement destination. The adapter does not decide whether a door is unlocked, powered, reachable, or traversable.
+
+## MyVR adapter contract
+
+A MyVR bridge can call:
+
+```js
+window.raWWarUserIO.submitVR("world.interact", {
+  targetId: "station.airlock.inner-door",
+  verb: "pull",
+  hand: "right",
+  pose: trackedPose
+});
+```
+
+The pose is source data, not permission. The receiving host must validate tracking freshness, actor capability, target reach, object state, and application policy. MyVR and desktop must converge on the same semantic action and object identity.
+
+## Host integration
+
+Subscribe once at the experience boundary:
+
+```js
+window.addEventListener("rawwar:userio-intent", event => {
+  const { semanticIntent, source, payload } = event.detail;
+  // Translate semanticIntent.name to the host's application vocabulary.
+  // Resolve navigation/interaction against authoritative world state.
+});
+```
+
+A future .NET host maps `semanticIntent.name` and its optional protocol identity to `new SemanticIntent(name, protocolId)`; it does not add device types to FSM_UserIO. The host owns execution, event history, and failure outcomes.
+
+## Invariants
+
+1. Mouse, keyboard, controller, MyVR, and accessibility bindings preserve semantic meaning.
+2. Click-to-move requests navigation; it does not teleport the actor.
+3. Interactable selection takes precedence over move-to.
+4. A door transition is a world action with reach, access, mechanism, and state checks.
+5. Input capability does not imply authority.
+6. Visual guidance never performs an action for the player.
+7. The same world object ID is used by desktop and VR.
+8. Failed, blocked, interrupted, and completed actions remain distinguishable and recordable.
+
+## Current implementation boundary
+
+The browser adapter and the existing shuttle hatch's semantic interaction hook are implemented. The current Pages pilot is still a bounded training simulation, not a complete walkable 3D world. A navigation mesh/path planner, continuous FPS actor locomotion, first-person body/hand rig, persistent world-object state, authoritative action history, and a MyVR runtime connection are not yet present. These are the next host/runtime layers; they must not be represented as complete merely because the input bridge exists.
