@@ -13,7 +13,7 @@
   return envelope;
  };
  const keys=new Map([["w","forward"],["s","backward"],["a","left"],["d","right"],[" ","jump"],["e","interact"]]);
- let pointer=null;
+ let pointer=null,mode="point-click";
  let lastMove=0;
  document.addEventListener("click",event=>{
   const target=event.target.closest("[data-userio-interactable]");
@@ -32,14 +32,14 @@
   },"mouse");
  },true);
  document.addEventListener("keydown",event=>{
-  if(event.repeat||ignored(event.target))return;
+  if(mode!=="fps"||event.repeat||ignored(event.target))return;
   const direction=keys.get(event.key.toLowerCase());
   if(!direction)return;
   publish("player.move",{direction,phase:"start",sprint:event.shiftKey},"keyboard");
  });
  document.addEventListener("keyup",event=>{
   const direction=keys.get(event.key.toLowerCase());
-  if(!direction)return;
+  if(!direction||mode!=="fps")return;
   publish("player.move",{direction,phase:"stop"},"keyboard");
  });
  document.addEventListener("pointerdown",event=>{
@@ -58,6 +58,8 @@
  document.addEventListener("pointercancel",release);
  window.raWWarUserIO=Object.freeze({
   eventName:intentEvent,
+  get mode(){return mode;},
+  setMode(next){if(!["point-click","fps","myvr"].includes(next))throw new RangeError("Unsupported input mode.");mode=next;return mode;},
   publish,
   // MyVR and other tracked-form adapters submit the same semantic intents.
   submit(name,payload={},source="external-form"){
