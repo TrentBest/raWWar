@@ -551,3 +551,13 @@ Latest observed development head before this checkpoint update: `6ad150bf453c3db
 - Immediately changed `.github/workflows/pages.yml` so the deploy job runs only for an explicit `workflow_dispatch` event. The follow-up push-triggered Pages run [47494195657](https://github.com/TrentBest/raWWar/actions/runs/47494195657) was **skipped**, confirming that ordinary development pushes no longer publish.
 - Do not dispatch Pages automatically. A future deployment requires the creator's explicit instruction. Do not attempt an automatic rollback; that would itself be another deployment.
 - Latest development head at this checkpoint: `a2d4fd03a5e7234fd5b3726a9d8c75e5a60a8b34`. The immediately preceding full build/contract run [47494037382](https://github.com/TrentBest/raWWar/actions/runs/47494037382) passed. New validation for the Pages-gate commit is running/queued and must be checked before declaring the latest head green.
+
+
+## Station-to-surface Experience checkpoint (2026-12-05)
+- Replaced the static boarding splash with a first-person orbital hangar scene: multiple spacecraft, station gantries, runway/floor geometry, planetary aperture, and visible containment field.
+- Added bounded first-person hangar movement/look through the FSM_UserIO semantic adapter; shuttle boarding is gated by proximity.
+- Added a separate walkable shuttle cabin and pilot-seat semantic interaction. The hatch closes and the departure voice line plays before the existing planetary descent starts.
+- Added syntax validation for userio.js, hangar.js, ship-interior.js, and app.js. The full build/contract workflow passed on commit 36fa89a7d7b9d320330ddd5a0057318b457b445a.
+- Important boundary: hangar/cabin are CSS perspective presentation prototypes, not Renderer-owned 3D assets, authoritative physics, collision, or persistent actor state. Follow docs/STATION_TO_SURFACE_EXPERIENCE.md for the next integration stages.
+- Pages remains manual-dispatch only; no deployment was requested or performed. Preserve the deployment gate.
+- Sith policy still reports five branches; the three extra branches contain unique history and must not be deleted or merged without reconciliation and human direction.
