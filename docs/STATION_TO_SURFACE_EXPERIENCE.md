@@ -17,6 +17,7 @@
 - The .NET deterministic navigation contracts remain separate until a real .NET/AnyApp host connects world coordinates, navigation cells, actor state, and movement advancement.
 - MyVR is not claimed to be connected. Its tracked input must eventually publish the same semantic object/action identities.
 - The hangar containment field and atmospheric effects are presentation effects. A later physics/rendering integration must derive pressure, field behavior, particles, lighting, and atmospheric scattering from explicit simulation inputs rather than treating the current CSS scene as physical evidence.
+- The cross-repository ownership and scene snapshot contract is defined in [Renderer / Visualize / Physics integration](RENDERER_VISUALIZE_PHYSICS_INTEGRATION.md). That document is the handoff boundary for replacing the CSS prototype with a real host-backed 3D scene without duplicating responsibilities.
 
 ## Visual quality roadmap
 
