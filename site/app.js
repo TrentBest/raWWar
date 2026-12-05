@@ -353,6 +353,12 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  el("restartFlightFooter")?.addEventListener("click",start);
  sfxButton?.addEventListener("click",()=>setSfx(!sfxEnabled));
   const enterCockpit=()=>{if(cockpitEntered)return;cockpitEntered=true;document.body.classList.remove("preflight");document.body.classList.add("immersive");el("entryStage").hidden=true;el("cockpitShell").hidden=false;initAudio();playSfx(320,.32,.07);start();};
-  el("enterCockpit")?.addEventListener("click",enterCockpit);
-  document.querySelectorAll(".airlock-door").forEach(door=>door.addEventListener("click",enterCockpit));
+  // The hatch is an Experience action: browser input becomes a semantic intent,
+  // then the Experience resolves the stable world-object identity and boards the pilot.
+  window.addEventListener("rawwar:userio-intent",event=>{
+   const {semanticIntent,payload}=event.detail||{};
+   if(semanticIntent?.name!=="world.interact")return;
+   if(payload?.targetId!=="station.shuttle-07.airlock"||payload?.verb!=="board")return;
+   enterCockpit();
+  });
 })();
