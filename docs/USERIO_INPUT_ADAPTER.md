@@ -1,6 +1,6 @@
 # raWWar — FSM_UserIO input boundary
 
-**Status:** Browser source adapter and semantic shuttle-boarding consumer implemented; world locomotion, navigation execution, and MyVR tracking host remain integration work.  
+**Status:** Browser source adapter, first-person station-hangar locomotion, and semantic shuttle-boarding consumer implemented. Ship-interior locomotion, authoritative navigation execution, and MyVR tracking host remain integration work.  
 **Authority:** `FSM_UserIO` owns the semantic carrier (`SemanticIntent(Name, ProtocolId?)`). raWWar owns its vocabulary, actor/world state, policy, and execution.
 
 ## One intent model, multiple manifestations
@@ -31,7 +31,7 @@ The event detail has this shape:
 
 The semantic object intentionally mirrors the current FSM_UserIO Alpha contract. The static Pages runtime does not load the .NET NuGet assembly; a .NET/AnyApp host adapter must construct the real `TheSingularityWorkshop.FSM_UserIO.SemanticIntent` at its boundary. This is an explicit bridge, not a claim that browser JavaScript is executing the .NET package.
 
-The shuttle's `station.shuttle-07.airlock` boarding controls publish `world.interact` with verb `board`. The Experience consumes that semantic event and enters the cockpit; the controls no longer own a separate direct-click transition. This proves the browser adapter-to-Experience action seam for this one interaction, not a general world-action executor.
+The hangar scene consumes `player.move` start/stop and `player.look` observations to drive a bounded first-person camera. The bay contains multiple craft, station structures, a planetary aperture, and a visible atmospheric containment field. The assigned shuttle's `station.shuttle-07.airlock` control publishes `world.interact` with verb `board`; the Experience consumes that semantic event. The browser scene's locomotion is a presentation prototype, not authoritative actor physics, collision, or persistent world state.
 
 ### Current semantic vocabulary
 
@@ -94,4 +94,4 @@ A future .NET host maps `semanticIntent.name` and its optional protocol identity
 
 ## Current implementation boundary
 
-The browser adapter exposes point-click, FPS movement-intent, mouse-look, and MyVR submission seams. The shuttle hatch now enters the cockpit through the adapter's `world.interact` event and the Experience's stable `station.shuttle-07.airlock` identity. The current Pages pilot is still a bounded training simulation, not a complete walkable 3D world. A navigation mesh/path planner, continuous FPS actor locomotion, first-person body/hand rig, persistent world-object state, authoritative action history, and a live MyVR runtime connection are not yet present. These are the next host/runtime layers; they must not be represented as complete merely because the input bridge exists.
+The browser adapter exposes point-click, FPS movement-intent, mouse-look, and MyVR submission seams. The shuttle hatch now enters the cockpit through the adapter's `world.interact` event and the Experience's stable `station.shuttle-07.airlock` identity. The current Pages hangar is a bounded first-person scene with keyboard locomotion and mouse look; it is not yet connected to the .NET navigation planner or authoritative actor state. A ship-interior walkthrough, first-person body/hand rig, persistent world-object state, authoritative action history, and a live MyVR runtime connection are not yet present. These are the next host/runtime layers; they must not be represented as complete merely because the input bridge exists.
