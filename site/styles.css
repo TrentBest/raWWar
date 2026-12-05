@@ -746,7 +746,7 @@ body.immersive .cockpit-shell{animation:cockpitReveal .85s cubic-bezier(.2,.75,.
 /* Walkable station hangar: first-person camera, layered bay geometry and containment field. */
 body.preflight .entry-stage.hangar-stage{display:block;padding:0;background:#030910}
 .hangar-world{position:absolute;inset:0;overflow:hidden;perspective:1000px;background:#07121b;cursor:crosshair;touch-action:none}
-.hangar-scene{--walk-x:0px;--walk-z:0px;--look-yaw:0deg;--look-pitch:0deg;position:absolute;inset:-8%;transform:translate3d(calc(var(--walk-x)*-1),0,calc(var(--walk-z)*-1)) rotateX(var(--look-pitch)) rotateY(var(--look-yaw));transform-style:preserve-3d;transition:transform .06s linear}
+.hangar-scene{--walk-x:0px;--walk-z:0px;--look-yaw:0deg;--look-pitch:0deg;position:absolute;inset:-8%;transform:translate3d(calc(0px - var(--walk-x)),0,calc(0px - var(--walk-z))) rotateX(var(--look-pitch)) rotateY(var(--look-yaw));transform-style:preserve-3d;transition:transform .06s linear}
 .hangar-sky{position:absolute;inset:0 0 45%;background:radial-gradient(ellipse at 50% 100%,#244958,#081722 65%,#030912);transform:translateZ(-1575px)}
 .hangar-planet-horizon{position:absolute;width:80vw;height:80vw;left:10%;top:48%;border-radius:50%;background:radial-gradient(circle at 38% 32%,#9bb9a0 0 5%,#496e70 35%,#172e42 70%,#050c17 74%);box-shadow:0 0 90px #77d7d977;opacity:.6}
 .hangar-forcefield{position:absolute;inset:0 0 -12%;border:2px solid #8ee9e4aa;border-radius:50% 50% 0 0;background:repeating-linear-gradient(0deg,transparent 0 28px,#83e7ed12 29px 30px),repeating-linear-gradient(90deg,transparent 0 48px,#83e7ed10 49px 50px),linear-gradient(180deg,#74dce41b,transparent 55%);box-shadow:inset 0 0 55px #6de4ec22,0 0 34px #6de4ec22;transform:translateZ(-1080px);animation:fieldPulse 8s ease-in-out infinite}
@@ -785,7 +785,7 @@ body.preflight .entry-stage.hangar-stage{display:block;padding:0;background:#030
 /* Shuttle interior: a traversable cabin volume with a separate flight-deck destination. */
 .ship-interior{position:relative;width:100%;height:100dvh;min-height:520px;overflow:hidden;background:#050d13}
 .ship-interior[hidden]{display:none!important}.ship-world{position:absolute;inset:0;perspective:950px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#243b43,#071117 72%)}
-.ship-scene{--ship-x:0px;--ship-z:0px;--ship-yaw:0deg;--ship-pitch:0deg;position:absolute;inset:-8%;transform:translate3d(calc(var(--ship-x)*-1),0,calc(var(--ship-z)*-1)) rotateX(var(--ship-pitch)) rotateY(var(--ship-yaw));transform-style:preserve-3d}
+.ship-scene{--ship-x:0px;--ship-z:0px;--ship-yaw:0deg;--ship-pitch:0deg;position:absolute;inset:-8%;transform:translate3d(calc(0px - var(--ship-x)),0,calc(0px - var(--ship-z))) rotateX(var(--ship-pitch)) rotateY(var(--ship-yaw));transform-style:preserve-3d}
 .ship-window{position:absolute;left:27%;top:7%;width:46%;height:27%;border:18px solid #263d43;border-radius:48% 48% 12% 12%;background:linear-gradient(#091722,#24434b);transform:translateZ(-720px);overflow:hidden;box-shadow:0 0 45px #69c9c955,inset 0 0 24px #000}
 .ship-window-planet{position:absolute;left:8%;top:42%;width:84%;height:140%;border-radius:50%;background:radial-gradient(circle at 40% 20%,#b4c6a0,#547b79 35%,#1c3545 70%);box-shadow:0 -12px 35px #8be2d5}
 .ship-window-frame{position:absolute;inset:0;border:2px solid #9ab8ad;border-radius:inherit}
@@ -814,3 +814,5 @@ body.preflight .entry-stage.hangar-stage{display:block;padding:0;background:#030
 @keyframes hatchSeal{0%{transform:translateZ(180px) scaleX(1)}100%{transform:translateZ(180px) scaleX(0);opacity:.25}}
 @media(max-width:760px){.ship-copy{top:13%;max-width:270px;padding:12px}.ship-copy p{font-size:12px}.ship-hud-bottom{font-size:8px}.ship-controls{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.ship-interior.closing .ship-hatch{animation:none}}
+
+.craft-board:disabled{opacity:.22;pointer-events:none;filter:saturate(.25)}
