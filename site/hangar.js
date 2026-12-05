@@ -29,8 +29,8 @@
    state.x=clamp(state.x+(dx*Math.cos(angle)-dz*Math.sin(angle))*speed*dt,-13,13);
    state.z=clamp(state.z+(dx*Math.sin(angle)+dz*Math.cos(angle))*speed*dt,-30,9);
   }
-  scene.style.setProperty("--walk-x",state.x.toFixed(3)+"m");
-  scene.style.setProperty("--walk-z",state.z.toFixed(3)+"m");
+  scene.style.setProperty("--walk-x",(state.x*45).toFixed(1)+"px");
+  scene.style.setProperty("--walk-z",(state.z*45).toFixed(1)+"px");
   scene.style.setProperty("--look-yaw",state.yaw.toFixed(2)+"deg");
   scene.style.setProperty("--look-pitch",state.pitch.toFixed(2)+"deg");
   const pos=document.getElementById("hangarPosition");
