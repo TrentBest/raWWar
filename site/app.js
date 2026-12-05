@@ -74,7 +74,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   const sfxButton=el("sfxToggle"),craftNumber="07";
   const initAudio=()=>{
    if(audioContext){if(audioContext.state==="suspended")audioContext.resume();return;}
-   const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+   const AC=window.AudioContext||window.webkitAudioContext;if(!AC){if(sfxButton){sfxButton.disabled=true;sfxButton.textContent="INTERIOR SFX UNAVAILABLE";}return;}
    audioContext=new AC();audioMaster=audioContext.createGain();audioMaster.gain.value=.42;audioMaster.connect(audioContext.destination);
    const engine=audioContext.createOscillator(),filter=audioContext.createBiquadFilter();engine.type="sawtooth";engine.frequency.value=46;filter.type="lowpass";filter.frequency.value=190;engineGain=audioContext.createGain();engineGain.gain.value=.035;engine.connect(filter);filter.connect(engineGain);engineGain.connect(audioMaster);engine.start();
    const harmonic=audioContext.createOscillator(),harmonicGain=audioContext.createGain();harmonic.type="sine";harmonic.frequency.value=92;harmonicGain.gain.value=.012;harmonic.connect(harmonicGain);harmonicGain.connect(audioMaster);harmonic.start();
@@ -131,7 +131,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
    el(id)?.setAttribute("transform",`translate(${450*(1-scale)+x} ${470*(1-scale)+y}) rotate(${cameraRoll*depth} 450 235) scale(${scale})`);
   });
   const stage=sceneStage(p);
-  if(el("flightPhase"))el("flightPhase").textContent=landed?"SPACEPORT TOUCHDOWN CONFIRMED":failed?"APPROACH ABORTED":stage+" · "+(12.4*(1-p/100)).toFixed(1)+" KM";
+  if(el("flightPhase"))el("flightPhase").textContent=landed?"SPACEPORT TOUCHDOWN CONFIRMED":failed?"CRAFT LOST / INCIDENT RECORDED":stage+" · "+(12.4*(1-p/100)).toFixed(1)+" KM";
  };
  const autopilotPhase=()=>{
   if(progress<18)return "PROFILE: ORBITAL VECTOR / CENTERLINE";
@@ -176,7 +176,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   el("boardOffsetReadout").textContent=Math.round(offset);
   el("distanceReadout").textContent=Math.max(0,(12.4*(1-progress/100))).toFixed(1);
   el("boardDistanceReadout").textContent=Math.max(0,(12.4*(1-progress/100))).toFixed(1);
-  el("flightPhase").textContent=landed?"TOUCHDOWN CONFIRMED":failed?"APPROACH ABORTED":`FINAL APPROACH · ${(12.4*(1-progress/100)).toFixed(1)} KM`;
+  el("flightPhase").textContent=landed?"TOUCHDOWN CONFIRMED":failed?"CRAFT LOST / INCIDENT RECORDED":`FINAL APPROACH · ${(12.4*(1-progress/100)).toFixed(1)} KM`;
   el("limitReadout").textContent=limit()+" m/s";
   el("corridorReadout").textContent=Math.abs(offset)<laneWidth*.34?"NOMINAL":Math.abs(offset)<laneWidth*.5?"CAUTION":"BREACH";
   el("gearReadout").textContent=padsDeployed?"DEPLOYED":progress>78?"AUTO DEPLOY":"STOWED";
@@ -248,9 +248,9 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  const finish=success=>{
   landed=success;failed=!success;if(!success)recordCrash();
   el("landingResult").hidden=false;
-  el("landingTitle").textContent=success?"Touchdown confirmed.":"Approach aborted.";
-  el("landingCopy").textContent=success?"The shuttle settles onto the platform. The tower confirms a safe landing. You made it home. From here, continue into the installation tour to see the people, facilities, and support systems that make a place like this work.":"The landing envelope was exceeded. The tower pulled you off the approach before the shuttle could make a safe touchdown. Try again; the recovery vector is available.";
-  announce(success?"Tower confirms touchdown at pad "+assignedLandingPad+". Landing clamps secure. Welcome to the installation.":"Tower has taken you off the approach. Stabilize and request a new vector.","FLIGHT CONTROL // "+(success?"LANDING CONFIRMED":"APPROACH ABORT"));
+  el("landingTitle").textContent=success?"Touchdown confirmed.":"Crash recorded.";
+  el("landingCopy").textContent=success?"The shuttle settles onto the platform. The tower confirms a safe landing. You made it home. From here, continue into the installation tour to see the people, facilities, and support systems that make a place like this work." :"The training scenario records a crash after the shuttle catastrophically leaves its flight envelope or reaches an unsafe touchdown. This is a scenario-level incident record, not a Physics-system collision result. Restart the approach to fly again.";
+  announce(success?"Tower confirms touchdown at pad "+assignedLandingPad+". Landing clamps secure. Welcome to the installation.":"Shuttle 07 has suffered a catastrophic flight-envelope failure. Crash incident recorded. Restart the approach when ready.","FLIGHT CONTROL // "+(success?"LANDING CONFIRMED":"CRASH RECORDED"));
   cancelAnimationFrame(raf);raf=0;render();
  };
  const tick=t=>{

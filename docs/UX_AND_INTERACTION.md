@@ -55,3 +55,17 @@ Examples include reproducing a right-leg kick, a left evasive roll, or a forward
 Desktop reversal must preserve the same semantics. Keyboard/mouse/gamepad can select a technique and synthesize an avatar's movement through the Gesture pipeline, with assistive simplification where needed. It must not teleport the avatar, silently snap a hand to a control, or turn a physical performance into an instant menu command unless that is explicitly an accessibility mode with its assistance made clear.
 
 The repository currently contains design contracts for breathing guidance, tracked VR hands, semantic action parity, and Gesture-based procedures. It does **not** yet contain a runtime ghost performer, player-vs-ghost pose comparison, selectable combat/climbing performances, tracked-hand/body input pipeline, or desktop-to-embodied-motion adapter. See GESTURES_DESIGN.md and data/embodied-interaction-and-control.json for related foundations.
+
+## Pilot entry: station to cockpit
+
+The visitor begins outside the shuttle, at the orbital station open boarding hatch. The cockpit and the planet below are visible through the open entrance. Boarding is an explicit physical invitation: selecting the open door enters the craft and transitions to the pilot seated forward view.
+
+The first cockpit view establishes the departure context: the shuttle is descending from an orbiting station, with the planet below. Autopilot begins engaged, but it is a convenience and safety aid—not a lock on player agency. The pilot may disengage it and fly manually.
+
+### Incident-aware ATC
+
+The browser training experience retains a local hasCrashed incident flag after a catastrophic flight-envelope failure or unsafe touchdown. On a later autopilot disengagement, ATC presents an on-screen transmission:
+
+> Space craft 07, is it wise to disengage autopilot? Especially after that last incident?
+
+This is currently browser-local demonstration state (localStorage), not an authenticated pilot profile, durable game history, or cross-device record. The present training model recognizes a catastrophic lane departure or unsafe touchdown as a crash outcome; it does not yet run a full collision/vehicle-damage simulation. A normal manual flight and a safe autopilot disengagement remain unrestricted.
