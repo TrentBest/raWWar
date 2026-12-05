@@ -353,8 +353,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  el("restartFlightFooter")?.addEventListener("click",start);
  sfxButton?.addEventListener("click",()=>setSfx(!sfxEnabled));
   const enterCockpit=()=>{if(cockpitEntered)return;cockpitEntered=true;document.body.classList.remove("preflight");document.body.classList.add("immersive");el("entryStage").hidden=true;el("cockpitShell").hidden=false;initAudio();playSfx(320,.32,.07);start();};
-  // The hatch is an Experience action: browser input becomes a semantic intent,
-  // then the Experience resolves the stable world-object identity and boards the pilot.
+  // Boarding is still resolved by the Experience after the player reaches the assigned craft.
   window.addEventListener("rawwar:userio-intent",event=>{
    const {semanticIntent,payload}=event.detail||{};
    if(semanticIntent?.name!=="world.interact")return;
