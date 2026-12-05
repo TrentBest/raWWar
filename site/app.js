@@ -297,7 +297,7 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
   }
   if(!landed&&!failed)raf=requestAnimationFrame(tick);
  };
- const start=()=>{cancelAnimationFrame(raf);autopilot=true;padsDeployed=false;speed=180;offset=0;progress=0;altitude=400000;banking=0;landed=false;failed=false;recoveryUsed=false;last=0;lastAnnouncedStage="orbital";assignedLandingPad=7;throttle.value=68;heading.value=0;thrusters.forEach(control=>control.value=35);gimbals.forEach(control=>control.value=0);if(yawControl)yawControl.value=0;if(pitchControl)pitchControl.value=0;if(rollControl)rollControl.value=0;el("landingResult").hidden=true;el("vectorPanel").hidden=true;announce("Welcome aboard. Shuttle systems nominal. Autopilot engaged. We are beginning the standard planetary arrival sequence. You may disengage autopilot at any time to take manual control.","FLIGHT COMPUTER // ARRIVAL SEQUENCE");render();raf=requestAnimationFrame(tick);};
+ const start=(suppressAnnouncement=false)=>{cancelAnimationFrame(raf);autopilot=true;padsDeployed=false;speed=180;offset=0;progress=0;altitude=400000;banking=0;landed=false;failed=false;recoveryUsed=false;last=0;lastAnnouncedStage="orbital";assignedLandingPad=7;throttle.value=68;heading.value=0;thrusters.forEach(control=>control.value=35);gimbals.forEach(control=>control.value=0);if(yawControl)yawControl.value=0;if(pitchControl)pitchControl.value=0;if(rollControl)rollControl.value=0;el("landingResult").hidden=true;el("vectorPanel").hidden=true;if(!suppressAnnouncement)announce("Welcome aboard. Shuttle systems nominal. Autopilot engaged. We are beginning the standard planetary arrival sequence. You may disengage autopilot at any time to take manual control.","FLIGHT COMPUTER // ARRIVAL SEQUENCE");render();raf=requestAnimationFrame(tick);};
 
  // Direct canopy look: drag the forward window to look around from the pilot seat.
  // The same attitude controls drive the shared world camera and remain synchronized with the instruments.
@@ -352,12 +352,13 @@ $("#resetMission").addEventListener("click",()=>terminal.innerHTML=initial);
  el("restartFlight").addEventListener("click",start);
  el("restartFlightFooter")?.addEventListener("click",start);
  sfxButton?.addEventListener("click",()=>setSfx(!sfxEnabled));
-  const enterCockpit=()=>{if(cockpitEntered)return;cockpitEntered=true;document.body.classList.remove("preflight");document.body.classList.add("immersive");el("entryStage").hidden=true;el("cockpitShell").hidden=false;initAudio();playSfx(320,.32,.07);start();};
-  // Boarding is still resolved by the Experience after the player reaches the assigned craft.
+  const enterShipInterior=()=>{if(cockpitEntered)return;el("entryStage").hidden=true;el("shipInterior").hidden=false;window.raWWarShipInterior?.activate();};
+  const enterCockpit=()=>{if(cockpitEntered)return;cockpitEntered=true;el("shipInterior").classList.add("closing");el("shipPosition").textContent="HATCH CLOSING // DEPARTURE SEQUENCE";initAudio();playSfx(320,.32,.07);announce("Autopilot engaged. Safe flight to the surface, sire.","FLIGHT COMPUTER // DEPARTURE");window.setTimeout(()=>{el("shipInterior").hidden=true;document.body.classList.remove("preflight");document.body.classList.add("immersive");el("cockpitShell").hidden=false;start(true);},1900);};
+  // Boarding and taking the pilot's seat are separate semantic world actions.
   window.addEventListener("rawwar:userio-intent",event=>{
    const {semanticIntent,payload}=event.detail||{};
    if(semanticIntent?.name!=="world.interact")return;
-   if(payload?.targetId!=="station.shuttle-07.airlock"||payload?.verb!=="board")return;
-   enterCockpit();
+   if(payload?.targetId==="station.shuttle-07.airlock"&&payload?.verb==="board")enterShipInterior();
+   if(payload?.targetId==="ship.shuttle-07.pilot-seat"&&payload?.verb==="sit")enterCockpit();
   });
 })();
