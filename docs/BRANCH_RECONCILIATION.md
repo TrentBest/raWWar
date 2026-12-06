@@ -1,6 +1,6 @@
 # raWWar branch reconciliation
 
-**Snapshot:** 2026-12-05  
+**Snapshot:** 2026-12-06  
 **Canonical working branch:** `development`  
 **Required permanent branches:** exactly `development` and `master`  
 **Authority:** this inventory is evidence for human reconciliation. It does not authorize merges or branch deletion.
@@ -11,11 +11,11 @@ The repository currently has five branches:
 
 | Branch | Current tip | Relationship to `development` |
 |---|---|---:|
-| `development` | `e08bbdf67bafb7ab6547b8e6f64ab4bfecf64188` | canonical working branch |
+| `development` | `57cbcd00a27c47c168343511fb5b70a7340a1c7e` | canonical working branch |
 | `master` | `d0a17a203b8acfbd500dfa1f362f07c6e9362801` | published/released baseline |
-| `integration/autonomous-development-pipeline` | `f3ef96c5f8ea80761145497991a44788aed6e9d9` | 104 commits ahead, 573 behind |
-| `adp/rawwar-diagnostic-evidence-bridge` | `b361f674549588a5db012cf02e1d7aa58423ce97` | 41 commits ahead, 183 behind |
-| `adp/rawwar-trusted-build-evidence` | `6c16d8ea15ec79bc7035b0b2c851babd97693469` | 8 commits ahead, 274 behind |
+| `integration/autonomous-development-pipeline` | `f3ef96c5f8ea80761145497991a44788aed6e9d9` | 104 commits ahead, 577 behind |
+| `adp/rawwar-diagnostic-evidence-bridge` | `b361f674549588a5db012cf02e1d7aa58423ce97` | 41 commits ahead, 187 behind |
+| `adp/rawwar-trusted-build-evidence` | `6c16d8ea15ec79bc7035b0b2c851babd97693469` | 8 commits ahead, 278 behind |
 
 These are GitHub compare results against the `development` tip shown above. All three ADP branches are diverged, not simple fast-forwards. Their ahead commits are unique work that must be inspected before any branch is retired.
 
@@ -23,9 +23,9 @@ These are GitHub compare results against the `development` tip shown above. All 
 
 | PR | Branch | Purpose | Current assessment |
 |---|---|---|---|
-| [#10](https://github.com/TrentBest/raWWar/pull/10) | `integration/autonomous-development-pipeline` | Broad ADP adoption, world/agency architecture, contract-test TRX and provenance work | 104 unique commits; 573 commits behind. Large, broad reconciliation required. |
-| [#14](https://github.com/TrentBest/raWWar/pull/14) | `adp/rawwar-trusted-build-evidence` | Exact-source TRX and workflow provenance producer | 8 unique commits; 274 commits behind. Focused evidence work, but workflow and test changes overlap later work. |
-| [#15](https://github.com/TrentBest/raWWar/pull/15) | `adp/rawwar-diagnostic-evidence-bridge` | Exact-run observer bridge for pass and actionable-failure evidence | 41 unique commits; 183 commits behind. Workflow-only diff against current development, with substantial overlap with #14. |
+| [#10](https://github.com/TrentBest/raWWar/pull/10) | `integration/autonomous-development-pipeline` | Broad ADP adoption, world/agency architecture, contract-test TRX and provenance work | 104 unique commits; 577 commits behind. Large, broad reconciliation required. |
+| [#14](https://github.com/TrentBest/raWWar/pull/14) | `adp/rawwar-trusted-build-evidence` | Exact-source TRX and workflow provenance producer | 8 unique commits; 278 commits behind. Focused evidence work, but workflow and test changes overlap later work. |
+| [#15](https://github.com/TrentBest/raWWar/pull/15) | `adp/rawwar-diagnostic-evidence-bridge` | Exact-run observer bridge for pass and actionable-failure evidence | 41 unique commits; 187 commits behind. Workflow-only diff against current development, with substantial overlap with #14. |
 
 All three PRs are still open and draft. They are not merge-ready merely because their historical checks passed. Their branch heads and the current `development` have moved independently.
 
