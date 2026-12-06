@@ -3,7 +3,7 @@
 **Status:** Slice A has an initial standalone WebGPU exterior proof in Visualize; raWWar integration and production-quality refinement remain open  
 **Working home:** raWWar Experience, on `development`  
 **Future repository candidate:** a dedicated Workshop station/world library, name undecided  
-**Related design:** [Starbase world archetype](STARBASE_WORLD_ARCHETYPE.md) · [Station-to-surface experience](STATION_TO_SURFACE_EXPERIENCE.md) · [Renderer / Visualize / Physics integration](RENDERER_VISUALIZE_PHYSICS_INTEGRATION.md)
+**Related design:** [Starbase world archetype](STARBASE_WORLD_ARCHETYPE.md) · [Starbase 01 cinematic opening](STARBASE_CINEMATIC_OPENING.md) · [Station-to-surface experience](STATION_TO_SURFACE_EXPERIENCE.md) · [Renderer / Visualize / Physics integration](RENDERER_VISUALIZE_PHYSICS_INTEGRATION.md)
 
 ## Progress update — 2026-12-06
 
