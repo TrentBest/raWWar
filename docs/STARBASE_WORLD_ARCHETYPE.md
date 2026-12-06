@@ -2,7 +2,7 @@
 
 **Status:** candidate reusable world archetype; not established canon or a claim of an implemented 3D simulation  
 **Owner:** raWWar Experience defines each starbase's identity, purpose, history, and authored content. Shared Workshop libraries own reusable simulation, rendering, input, and presentation machinery.  
-**Relationship:** extends the [station-to-surface experience](STATION_TO_SURFACE_EXPERIENCE.md) and the [Renderer / Visualize / Physics integration contract](RENDERER_VISUALIZE_PHYSICS_INTEGRATION.md).
+**Relationship:** extends the [station-to-surface experience](STATION_TO_SURFACE_EXPERIENCE.md), follows the [high-quality 3D implementation plan](STARBASE_3D_IMPLEMENTATION_PLAN.md), and depends on the [Renderer / Visualize / Physics integration contract](RENDERER_VISUALIZE_PHYSICS_INTEGRATION.md).
 
 ## Purpose
 
