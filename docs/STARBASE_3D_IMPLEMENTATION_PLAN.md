@@ -1,0 +1,131 @@
+# Starbase 3D implementation plan
+
+**Status:** implementation plan; no 3D starbase is claimed to exist yet  
+**Working home:** raWWar Experience, on `development`  
+**Future repository candidate:** a dedicated Workshop station/world library, name undecided  
+**Related design:** [Starbase world archetype](STARBASE_WORLD_ARCHETYPE.md) · [Station-to-surface experience](STATION_TO_SURFACE_EXPERIENCE.md) · [Renderer / Visualize / Physics integration](RENDERER_VISUALIZE_PHYSICS_INTEGRATION.md)
+
+## Decision: prove the world here, extract the reusable machinery later
+
+The Workshop already has distinct world concerns emerging around underground/dungeon experiences and surface/city experiences. Orbital installations are another persistent world class: they have exterior volumes, docking and traffic systems, pressure-separated interiors, local gravity choices, inhabitants, logistics, and transitions between spacecraft and station.
+
+There is not currently a confirmed dedicated station repository in the installed repository search. That is not proof that no repository exists anywhere, so this is a provisional architecture decision rather than a naming or ownership decree.
+
+For now:
+
+- raWWar owns the first starbase instance, its identity, authored layout, faction/operator context, narrative, and game-specific interactions.
+- Renderer owns observer-relative representation policy and frame contracts.
+- Visualize owns 3D presentation execution and GPU backend implementation.
+- Physics owns authoritative physical evolution, contact, and supported environmental simulation.
+- Host / MicroBundle composition owns runtime assembly, provider lifecycle, persistence, and commits.
+- UserIO owns semantic player intent across desktop, controller, and VR input.
+
+Do not create a second renderer, physics engine, coordinate convention, or raWWar-only copy of a public Workshop DTO. If the station's reusable construction/runtime systems become substantial and independently useful, extract those into a dedicated repository through an agreed contract and dependency direction. The first instance should remain a consumer, not become the owner of shared engine code.
+
+## Quality bar: what "high-quality 3D" means here
+
+The target is a real navigable 3D environment, not a cinematic still, CSS perspective scene, SVG diagram, or collection of flat panels.
+
+A reviewable starbase slice must demonstrate:
+
+1. **True spatial structure:** visible depth, connected modules, trusses, hull volumes, radiators, antennae, docking hardware, windows, service structures, and readable scale.
+2. **Coherent construction:** repeated parts are instanced or otherwise efficiently represented; modules have stable identities and attachment relationships; faction engineering is expressed in structure and function, not only colour.
+3. **Believable lighting and materials:** directional key light, hard/soft shadow strategy, emissive navigation and safety lights, material response, atmospheric/celestial context, and restrained post-processing. Avoid relying on bloom to hide weak geometry.
+4. **A real camera and spatial interaction:** observer pose, projection, resize, selection/raycast or equivalent hit testing, and a clear navigation contract. No fake parallax standing in for movement.
+5. **Continuity:** approach, exterior, docking interface, hangar, and shuttle transfer share stable world/entity identity. Moving between views must not reset the place.
+6. **Performance evidence:** declared population, geometry/instance counts, draw/dispatch counts where available, frame-time measurements with their measurement method, and repeatable stress cases. Browser JavaScript timing must not be described as GPU timing.
+7. **Honest simulation labels:** distinguish authored geometry, procedural geometry, authoritative Physics state, simplified gameplay state, and presentation-only effects.
+
+The first target should be a polished, legible orbital silhouette and docking approach. Do not attempt a whole inhabited city-sized station before one exterior structure, one dock, and one interior transfer work convincingly.
+
+## Current technology baseline and constraints
+
+The raWWar browser hangar and shuttle cabin are useful interaction prototypes, but their locomotion and spatial presentation are CSS scene transforms. They are not real 3D and must not be presented as the starbase implementation.
+
+Visualize already contains a genuine WebGPU Soldier Field runner. It demonstrates procedural triangle geometry, a GPU camera, explicit observer snapshots, and a narrow Renderer-generated policy handoff. It is a useful implementation reference, not a ready-made general-purpose station renderer:
+
+- It consumes a generated Renderer policy manifest rather than running the complete live Renderer pipeline in the browser.
+- It does not yet consume raWWar world snapshots or a general live Renderer `RenderFrame`.
+- It does not yet demonstrate live per-entity culling or identity-preserving promotion/demotion.
+- Its `soldier-field.world` coordinate frame is sample-specific and must not be assumed to match raWWar or Physics.
+- Its procedural soldier geometry is currently a silhouette blockout, not a finished high-detail asset pipeline.
+
+Renderer's `RenderView`, `RenderDrawCommand`, and `RenderFrame` are real platform-neutral contracts, but the complete observer → selection/buckets → frame → GPU backend path is not yet connected end to end. Physics has useful deterministic models and orbital/encounter groundwork, but not a complete station/spacecraft/planet solver or production GPU physics backend.
+
+Therefore the first 3D implementation task is a cross-repository contract and backend proof, not a speculative raWWar-only renderer. Extend the actual owning repositories and prove each seam before the starbase depends on it.
+
+## First implementation sequence
+
+### Slice A — establish a measurable 3D target
+
+- Select one provisional starbase instance without making its name, faction, or lore canon.
+- Define the station's stable identity hierarchy and authored module inventory in raWWar.
+- Define a small exterior composition: central spine, two distinct functional modules, one docking arm/berth, radiators, navigation lights, and nearby orbital reference.
+- Set explicit nominal dimensions and label them as design values until validated.
+- Produce a reference view from the real Visualize WebGPU path, with source geometry and deterministic generation.
+- Capture repeatable screenshots and geometry/work counters; label this as a standalone presentation proof until it consumes live Renderer frames.
+
+**Exit gate:** the structure reads as a coherent 3D station from wide, medium, and close views; geometry has depth and functional logic; the source is deterministic; and the rendering path is genuinely WebGPU.
+
+### Slice B — connect the world and observer contracts
+
+- Agree the coordinate frame, units, transform convention, stable IDs, revisions, and observer snapshot with Renderer, Visualize, Physics, and the raWWar host.
+- Build the smallest executable path from an raWWar-authored station snapshot through Renderer selection and frame assembly into Visualize.
+- Preserve station/module/entity identity as observer distance and representation change.
+- Keep physical state authoritative in Physics; static authored structure must be explicitly identified as authored.
+- Add contract tests for transforms, identity, snapshot revision, invalid inputs, and representation transitions.
+
+**Exit gate:** an actual raWWar station entity reaches the real 3D backend through agreed contracts; observer movement changes the selected representation without identity discontinuity.
+
+### Slice C — approach, traffic, and docking
+
+- Add a bounded orbital neighbourhood, approach corridor, holding volume, one berth, and one vessel.
+- Model approach and docking as explicit state transitions with observable preconditions and outcomes.
+- Use Physics for supported motion/contact; if a behaviour is temporarily simplified, label and test it as a gameplay approximation.
+- Expose traffic state through lights, signage, comms, and visible vessel motion rather than a floating debug menu.
+
+**Exit gate:** a vessel can approach, wait, align, dock, and undock with repeatable state and physical feedback.
+
+### Slice D — cross the airlock into the existing experience
+
+- Connect the dock to the existing raWWar hangar identity.
+- Preserve the current Shuttle 07 boarding, cabin, pilot-seat, and departure sequence as an interim content path.
+- Replace CSS-only hangar/cabin spatial presentation only when the real 3D scene can host the same interactions and pass the same UserIO tests.
+- Establish pressure boundaries, access state, collision, walkable scale, and a transfer transition that does not duplicate the station.
+- Add one small inhabited/work area with a few purposeful activities only after the physical route works.
+
+**Exit gate:** the player can arrive in orbit, dock, enter the station, walk to the shuttle, board, depart, and return to the same persistent installation.
+
+### Slice E — production quality and reusable station kit
+
+- Refine materials, lighting, surface detail, decals/signage, sound zones, and environmental effects.
+- Add LOD and instance budgets tied to observer relevance, with identity-preserving transitions.
+- Add automated visual regression captures and deterministic performance scenarios.
+- Extract reusable station construction/runtime components only after the APIs and ownership are proven by more than one station use case.
+
+**Exit gate:** a second differently purposed station can reuse the same machinery without copying the first station's world-specific content.
+
+## Explicit non-goals for the first slice
+
+- No whole galaxy simulation or fully inhabited station population.
+- No claim of physically validated artificial gravity, pressure, thermal, radiation, or life-support simulation.
+- No new package or public schema version family before a stable first release.
+- No new coordinate convention chosen only for the starbase sample.
+- No new renderer or physics implementation hidden inside raWWar.
+- No automatic repository creation, extraction, release, Pages deployment, or branch cleanup.
+
+## Evidence checklist
+
+For every milestone, record:
+
+- exact source commit and branch;
+- owning repository and contract version/status;
+- generated asset provenance and deterministic regeneration command;
+- whether geometry is authored, generated, or runtime-modified;
+- backend and GPU capability requirements;
+- screenshots from named observer poses;
+- tests and CI run links;
+- measured performance method and workload;
+- known gaps and unsupported behaviours.
+
+A beautiful screenshot is useful evidence of appearance. It is not by itself evidence of navigation, persistence, Physics, live Renderer integration, or performance.
