@@ -157,3 +157,8 @@ If implementation exposes a better possibility, record the possibility here firs
 - [Interstellar Economies and Multi-System War](books/interstellar-economies-and-multi-system-war.md)
 
 - [Military Industry and Wartime Production](books/military-industry-and-wartime-production.md) — arsenals, shipyards, aerospace and orbital production, mobilization, workforce, bottlenecks, repair, and wartime industrial policy.
+
+
+## Repository governance
+
+- [Branch Reconciliation](BRANCH_RECONCILIATION.md) — current exact-two-branch inventory, diverged ADP branch comparisons, open draft PRs, and human-controlled reconciliation order.
