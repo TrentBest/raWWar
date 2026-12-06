@@ -93,7 +93,7 @@ The handoff is permitted only when the target scene revision is ready, the playe
 3. **Connect the real observer path:** reconcile coordinate frames and route the authored world and observer state through Renderer into Visualize.
 4. **Implement the handoff:** build the blink state machine and tests against the real 3D scene; do not substitute a video or CSS fake for the live first-person world.
 5. **Replace the prototype interior:** only when the real 3D hangar supports the same movement, interaction, and accessibility requirements as the current playable prototype.
-6. **Compose the story:** coordinate the opening's authored facts, voice, station identity, and continuity with StoryBuilder. StoryBuilder's current documented Core is a local-first narrative/build record; runtime cinematic integration is not yet implemented.
+6. **Compose the story:** coordinate the opening's authored facts, voice, station identity, and continuity with StoryBuilder. StoryBuilder's current development README documents canonical place records, scenes assigned to place IDs, ordered Stage action/reaction/dialogue/pose beats, manuscript passages with beat/event provenance, campaign participant choices, and visual-asset/page-composition workflows. These are useful authoring and continuity capabilities for this opening; a raWWar-to-StoryBuilder runtime cinematic/observer integration is not yet implemented.
 
 ## Current evidence and boundaries
 
