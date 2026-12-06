@@ -1,9 +1,20 @@
 # Starbase 3D implementation plan
 
-**Status:** implementation plan; no 3D starbase is claimed to exist yet  
+**Status:** Slice A has an initial standalone WebGPU exterior proof in Visualize; raWWar integration and production-quality refinement remain open  
 **Working home:** raWWar Experience, on `development`  
 **Future repository candidate:** a dedicated Workshop station/world library, name undecided  
 **Related design:** [Starbase world archetype](STARBASE_WORLD_ARCHETYPE.md) · [Station-to-surface experience](STATION_TO_SURFACE_EXPERIENCE.md) · [Renderer / Visualize / Physics integration](RENDERER_VISUALIZE_PHYSICS_INTEGRATION.md)
+
+## Progress update — 2026-12-06
+
+The first real 3D exterior slice now exists as a Visualize-owned WebGPU sample: [Starbase 01 — WebGPU Exterior Survey](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/Starbase01/WebGpuRunner). Its deterministic procedural mesh includes a habitat ring, spokes, service spine, four docking berths, hangar/industrial modules, solar wings, communications dish, and navigation lights. The browser scene uses a perspective camera, depth-tested triangle geometry, lit material response, orbit/zoom controls, and a stable scene/coordinate identity.
+
+- Geometry and component IDs: [starbase-geometry.mjs](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/samples/Starbase01/WebGpuRunner/starbase-geometry.mjs)
+- Deterministic contract tests: [starbase-geometry.test.mjs](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/samples/Starbase01/WebGpuRunner/starbase-geometry.test.mjs)
+- Runnable WebGPU scene: [index.html](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/blob/development/samples/Starbase01/WebGpuRunner/index.html)
+- Visualize development head after initial landing integration: `b0e6f79cf24d46c648ba624cd730dabb3b9d2ae8`
+
+This closes the first *standalone WebGPU exterior proof* portion of Slice A, not the entire Slice A exit gate. The scene is still procedural blockout geometry; no raWWar-authored station snapshot, live Renderer frame, Physics state, station interior, docking behaviour, hardware-specific performance capture, or cinematic asset pass is connected yet. Visualize CI is now wired to syntax-check the browser module and run the geometry contract tests. The Pages workflow builds and validates the artifact on pushes, but its deployment job remains guarded behind explicit `workflow_dispatch` authorization.
 
 ## Decision: prove the world here, extract the reusable machinery later
 
@@ -62,7 +73,8 @@ Therefore the first 3D implementation task is a cross-repository contract and ba
 - Define the station's stable identity hierarchy and authored module inventory in raWWar.
 - Define a small exterior composition: central spine, two distinct functional modules, one docking arm/berth, radiators, navigation lights, and nearby orbital reference.
 - Set explicit nominal dimensions and label them as design values until validated.
-- Produce a reference view from the real Visualize WebGPU path, with source geometry and deterministic generation.
+- [Initial standalone WebGPU exterior proof is now present in Visualize](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/Starbase01/WebGpuRunner), with deterministic geometry and stable component IDs.
+- Refine the blockout into a coherent structure across wide, medium, and close views; add explicit module-level work counters and repeatable visual captures.
 - Capture repeatable screenshots and geometry/work counters; label this as a standalone presentation proof until it consumes live Renderer frames.
 
 **Exit gate:** the structure reads as a coherent 3D station from wide, medium, and close views; geometry has depth and functional logic; the source is deterministic; and the rendering path is genuinely WebGPU.
