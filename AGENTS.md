@@ -23,6 +23,14 @@ Before asking the creator to define a supposedly missing system, inspect the exi
 - Never overwrite concurrent development work: refresh the branch head and file SHA immediately before each write.
 - If the linked GitHub credential is unavailable or expires, stop writes and ask the creator to reconnect it. Never ask the creator to paste a token into chat.
 
+## Shared Workshop documentation and canon discipline
+
+Follow the canonical [FSM_COS Documentation Standard](https://github.com/TrentBest/TheSingularityWorkshop.FSM_COS/blob/development/DOCUMENTATION_STANDARD.md), while preserving raWWar's own universe, voice, and domain authority. The shared Workshop identity connects repositories; it must not flatten raWWar into a generic site or transfer ownership of its setting to StoryBuilder.
+
+For world, history, faction, technology, and campaign claims, make status explicit: **canon / established**, **candidate / proposed**, **experiment / prototype**, **unresolved / open question**, **verified / tested**, or **planned**. Identify the authority that can establish canon, the domain owner responsible for implementation, and the evidence or provenance supporting each assertion. Distinguish designed setting rules from implemented simulation, source-checked behavior, executed tests, measured behavior, and published experience. Do not let a polished sourcebook, visual, or Pages scene silently promote a candidate into canon.
+
+The Pages experience should make raWWar's own defining promise and current playable/inspectable capability visible early, while retaining shared Workshop navigation and an obvious route to its sourcebooks, contracts, evidence, and next steps. StoryBuilder coordinates visitor continuity and reusable experience patterns; raWWar owns its world, mechanics, feature claims, and proof. Respect skip/replay, keyboard operation, captions/text equivalents, reduced motion, and a no-audio path. A built Pages artifact is not a published deployment; retain the manual deployment gate.
+
 ## Domain definition
 
 Warfare is broader than declared wars and national armies, but not every act of violence is warfare. Study organized force, armed contest, coercion, protection, defense, raiding, piracy, privateering, corsairing, outlawry, brigandage, resistance, insurgency, rebellion, occupation, mercenary activity, militias, peacekeeping, military institutions, and adjacent forms of organized coercive power. Classify carefully by organization, authority, legal status, purpose, methods, relationship to surrounding communities, and historical perspective.
