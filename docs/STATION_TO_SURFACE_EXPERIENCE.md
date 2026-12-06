@@ -4,6 +4,12 @@
 
 The orbital hangar in this slice is intended to become part of the reusable [Starbase World Archetype](STARBASE_WORLD_ARCHETYPE.md): a persistent installation with exterior approach, traffic and docking, internal spaces, inhabitants, services, and operating state. Shuttle 07 is a vessel assigned to that installation; boarding it does not leave the starbase world identity behind. The archetype is a candidate design contract, not evidence that a production 3D starbase is implemented.
 
+## Opening: orbit-to-hangar handoff
+
+The intended arrival now begins with the [Starbase 01 cinematic opening](STARBASE_CINEMATIC_OPENING.md): a planet-dominant establishing shot, approach toward the rotating station, hangar reveal, alignment to the authored player spawn, and a blink that conceals the switch from cinematic observer to first-person observer. The handoff must preserve the same station, hangar, shuttle, player identity, world revision, and coordinate frame. The blink is an occlusion window for a validated observer change—not permission to reset or duplicate the world.
+
+This sequence is a candidate production specification, not current runtime behavior. The existing playable slice below still begins in the CSS-based hangar prototype. The 3D cinematic and walkable 3D hangar become one continuous experience only after the raWWar world target and player spawn are connected through Renderer and Visualize.
+
 ## Intended player journey
 
 1. **Hangar arrival** — begin on foot inside a pressurized orbital hangar. The assigned shuttle is one of several craft; station structure, service gantries, runway markings, and the planetary containment aperture establish scale and place.
