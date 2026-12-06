@@ -1,5 +1,9 @@
 # Station-to-surface experience slice
 
+## Starbase context
+
+The orbital hangar in this slice is intended to become part of the reusable [Starbase World Archetype](STARBASE_WORLD_ARCHETYPE.md): a persistent installation with exterior approach, traffic and docking, internal spaces, inhabitants, services, and operating state. Shuttle 07 is a vessel assigned to that installation; boarding it does not leave the starbase world identity behind. The archetype is a candidate design contract, not evidence that a production 3D starbase is implemented.
+
 ## Intended player journey
 
 1. **Hangar arrival** — begin on foot inside a pressurized orbital hangar. The assigned shuttle is one of several craft; station structure, service gantries, runway markings, and the planetary containment aperture establish scale and place.
