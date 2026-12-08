@@ -92,3 +92,12 @@ StoryBuilder should help identify major historical periods and events that deser
 StoryBuilder structures and adapts raWWar source material; it does not establish raWWar canon. Every adaptation should cite its exact source revision, canon status, event identities, point of view, and dramatic changes. The in-world archive and discovered ruins remain distinct from the screen adaptation: an episode is not proof of an event, and a recovered record is not automatically authentic.
 
 See [Galactic History on Screen and in the Archives](GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md).
+
+
+## Conversations and emotionally difficult choices
+
+Idle-time conversations should make soldiers feel like people who have lives beyond the player's objectives. Some conversations are mundane, some funny, some affectionate, some resentful, some political, and some reveal a difficult moral conflict. They should not all be staged as exposition for the player; overhearing a conversation can be an incidental discovery.
+
+The narrative should sometimes place the audience in genuinely difficult choices where competing obligations, incomplete information, and human consequences resist an easy answer. The goal is not shock for its own sake or a simplistic good-versus-evil reveal. Let characters disagree for understandable reasons, let evidence change what they believe, and let decisions carry consequences that persist.
+
+These conversations can foreshadow historical mysteries, expose differences between official teaching and lived experience, or reveal how ordinary soldiers understand a war they did not design.
