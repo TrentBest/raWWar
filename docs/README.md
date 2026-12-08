@@ -20,6 +20,7 @@ The Markdown files are the navigation layer for the Experience: start with the h
 - **Want to build or verify code:** [Technical Design](TECHNICAL_DESIGN.md) → [Examples index](../examples/README.md) → [Production Plan](PRODUCTION_PLAN.md).
 - **Want the orbital-world direction:** [Starbase World Archetype](STARBASE_WORLD_ARCHETYPE.md), [Starbase 3D Implementation Plan](STARBASE_3D_IMPLEMENTATION_PLAN.md), and [Starbase 01 Cinematic Opening](STARBASE_CINEMATIC_OPENING.md) — persistent station design, staged 3D proof, and the planet-to-hangar blink handoff contract.
 - **Want to inspect autonomous-development evidence:** [ADP CI evidence](ADP_CI_EVIDENCE.md) — exact run/attempt provenance, genuine contract TRX, artifact identities, and the independent CiAi trust boundary.
+- **Want the flagship Pages story handoff:** [StoryBuilder narrative request](requests/REQUEST-FROM-raWWar-StoryBuilder-FlagshipPagesExperience.md) — orbital arrival, station/hangar, shuttle, pilot handoff, and surface transition.
 - **Need to know what is unresolved:** [Open Questions](OPEN_QUESTIONS.md) and [TODO](../TODO.md).
 
 ## Documentation standard
