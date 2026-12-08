@@ -23,6 +23,22 @@
 
 ## Current state (verified 2026-12-08)
 
+### Creator direction recorded — 2026-12-08
+
+- [x] Added [Command Headquarters and the Living Base](docs/COMMANDER_HEADQUARTERS_AND_LIVING_BASE.md): underground command bunker, holographic war table (current observation versus historical knowledge), advisors and orders, research leadership and funding, off-duty soldier recreation, nested arcade Experiences, embodied joystick/button interaction, and AnyApp/MyVR/FSM_Execution boundaries.
+- [x] Added [Galactic History on Screen and in the Archives](docs/GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md): school curricula as institutional public history, StoryBuilder-led identification and adaptation of major historical stories, television-first format selection where story length warrants it, films/limited series/anthologies as alternatives, and rediscovered ruins/battlefields/archives.
+- [x] Expanded the master GDD, Game Design Bible, Narrative Design, Humanity's Long History, Contested History, documentation indexes, and StoryBuilder consumer request to reflect these directions. Added raWWar-owned requests for nested Experience process-group execution and MyVR embodied interaction. These are design/request artifacts, not accepted external contracts or proof of implementation.
+- [ ] Verify all documentation commits at the final exact `development` head with build, contract checks, and documentation/link checks. No code changes were made in this documentation increment.
+- [ ] Review the StoryBuilder request with its owner/agent; the shared contract remains proposed and StoryBuilder owns its implementation. Do not edit StoryBuilder from raWWar.
+- [ ] Verify the actual FSM_Execution, AnyApp, and MyVR contracts in their owning repositories before implementing nested scheduling or hand tracking. Do not invent providers, APIs, or package versions.
+
+### Exact-head verification before this documentation increment
+
+- Build and contract checks passed at `9699155eb9bc67bae56f68a17fac98a3b3c69654`: [run #47984828335](https://github.com/TrentBest/raWWar/actions/runs/47984828335).
+- CiAi exact-commit evidence failed at that head: [run #47984828338](https://github.com/TrentBest/raWWar/actions/runs/47984828338), at the observer's evidence-validation step. The trust/evidence gate remains fail-closed; inspect its retained evidence before changing any approval baseline.
+- Sith Policy failed at that head: [run #47984828347](https://github.com/TrentBest/raWWar/actions/runs/47984828347), at permanent branch-policy evaluation. The branch inventory must be reconciled separately; no branch was deleted or rewritten.
+
+
 - [x] **Canonical working branch:** `development`; published baseline remains `master`. No merge, release, package publication, or deployment is authorized by this queue.
 - [x] **Current branch inventory:** exactly five branches were observed: `development`, `master`, `integration/autonomous-development-pipeline`, `adp/rawwar-diagnostic-evidence-bridge`, and `adp/rawwar-trusted-build-evidence`. The three non-canonical branches violate the exact-two-branch policy. Their associated draft PRs remain open; do not delete or reconcile them without explicit creator approval and a fresh unique-commit/safety review.
 - [x] **Open draft PRs:** #10 targets `development` from `integration/autonomous-development-pipeline`; #14 targets `development` from `adp/rawwar-trusted-build-evidence`; #15 targets `development` from `adp/rawwar-diagnostic-evidence-bridge`. All three were open and draft at the latest review. They are separate evidence/integration candidates; none is merged.
