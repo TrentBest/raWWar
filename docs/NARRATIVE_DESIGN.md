@@ -79,3 +79,16 @@ World ownership, resources, faction power, Imperial demands, military losses, re
 
 The story therefore emerges from what the player does to the universe.
 
+
+
+## Public history and historical screen adaptations
+
+The galaxy should have a coherent past that is visible in the present. Students learn the history their society currently teaches: its origins, institutions, conflicts, heroes, defeats, and civic lessons. Curricula are institutional artifacts with a source base, political context, revision history, omissions, disputed interpretations, and intended audience. They may be broadly accurate, selective, or propagandistic; they should not all be simplistic lies.
+
+The player can compare classroom history with rival curricula, public ceremonies, family memory, surviving records, testimony, and physical evidence. The underlying event, the accounts of it, the evidence that survives, the public narrative, and the player's interpretation remain separate.
+
+StoryBuilder should help identify major historical periods and events that deserve screen adaptation. Television is the preferred format when the story's average dramatic length and connected character arcs benefit from episodes and seasons. Films, limited series, and anthologies remain appropriate when their structure fits better. A long war can sustain a series that includes command, politics, logistics, research, civilian life, betrayals, and aftermath—not only battles.
+
+StoryBuilder structures and adapts raWWar source material; it does not establish raWWar canon. Every adaptation should cite its exact source revision, canon status, event identities, point of view, and dramatic changes. The in-world archive and discovered ruins remain distinct from the screen adaptation: an episode is not proof of an event, and a recovered record is not automatically authentic.
+
+See [Galactic History on Screen and in the Archives](GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md).
