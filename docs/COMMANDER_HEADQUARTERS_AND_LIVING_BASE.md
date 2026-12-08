@@ -98,7 +98,7 @@ The division of responsibility is intentional:
 - **raWWar** defines the arcade game, its rules, parent-world relationships, soldier activity, cabinet controls, and consequences.
 - **StoryBuilder** may help author and organize the nested Experience's story/content records; it does not define runtime simulation or execute the game.
 - **FSM_COS** composes declared capabilities when the required contracts and artifacts are actually available.
-- **FSM_Execution** is the intended execution owner for scheduling and stepping composed process groups. It must own scheduling mechanics rather than forcing each game to invent its own scheduler.
+- **FSM_Execution** is the candidate owner for reusable process-group scheduling and stepping, but its supported contract has not yet been verified. AnyApp's current README identifies AnyApp as the host and says the host owns Experience meaning and execution. The precise split between reusable scheduling and host-level execution is therefore an open cross-repository boundary, not an assumed API.
 - **AnyApp** is the primary desktop host and heavy-processing companion for raWWar. It is the practical first proving ground for the larger Experience and nested execution.
 - **MyVR** is the intended immersive client/presentation path. It should receive the world and interaction information needed for headset presentation and return semantic player input; it is not a replacement for the authoritative world or a prerequisite for desktop play.
 - **FSM_UserIO** provides semantic input boundaries where its actual contracts apply.
