@@ -2,8 +2,8 @@
 
 **Requesting project:** TrentBest/raWWar  
 **Receiving repository:** [TrentBest/StoryBuilder](https://github.com/TrentBest/StoryBuilder)  
-**Status:** Proposed consumer alignment with StoryBuilder's shared contract; StoryBuilder issue [#26](https://github.com/TrentBest/StoryBuilder/issues/26) is open  
-**Scope:** StoryBuilder-authored narrative structure and reusable story assets for the raWWar GitHub Pages flagship. This request does not authorize changes in StoryBuilder.
+**Status:** Proposed consumer alignment with StoryBuilder's shared Pages contract and proposed historical adaptation partnership; StoryBuilder issue [#26](https://github.com/TrentBest/StoryBuilder/issues/26) is open  
+**Scope:** StoryBuilder-authored narrative structure and reusable story assets for the raWWar GitHub Pages flagship, plus a separately proposed historical screen-adaptation workstream recorded below. This request does not authorize changes in StoryBuilder.
 
 ## Problem and current evidence
 
