@@ -46,6 +46,21 @@ Create an authored, memorable opening that makes the player feel they have enter
 
 The sequence is a proposed presentation order, not new game canon. The responsible raWWar owner retains authority over names, motives, faction identity, historical facts, and unresolved setting decisions.
 
+## Historical perspective branch for the Pages experience
+
+The flagship should not present the galaxy's history as a neutral, omniscient encyclopedia. It should let visitors encounter a historically situated account: what students in the relevant society are taught in school, what the current institutions publicly commemorate, and how that account frames the present war.
+
+After the opening arrival/hangar handoff, the visitor should be able to follow an optional historical path:
+1. Encounter a concise, age-appropriate school lesson or institutional history artifact from the current era/faction perspective.
+2. Inspect the institution, date, audience, cited sources, omissions, and status of that curriculum.
+3. Compare another faction's or region's account where raWWar source material supports it.
+4. Follow a clue into an archive, recovered record, memorial, abandoned installation, lost battlefield, or ancient ruin.
+5. See how physical evidence and surviving records support, complicate, or contradict the public account—without forcing a premature single interpretation.
+
+This is a Pages-authored narrative path, not a claim that the visitor is literally playing the full game or that the site is an authoritative simulation. It should complement the orbital arrival and starbase destination, remain skippable, and provide a clear route back to the main Experience.
+
+The story records must link to raWWar-owned sources and canon status. StoryBuilder may structure the beats and identify missing material; it must not invent historical facts or promote candidate history into canon. The visitor should be able to understand whose perspective they are seeing and why that perspective exists.
+
 ## StoryBuilder responsibilities requested
 
 Please evaluate and, if compatible with StoryBuilder's current contracts, provide:
