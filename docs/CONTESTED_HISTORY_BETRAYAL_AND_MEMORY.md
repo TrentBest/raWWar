@@ -140,3 +140,13 @@ Tests should ensure that:
 - illustrative incidents are never silently promoted into canon.
 
 The governing rule is simple: **the galaxy remembers what happened; civilizations argue over what it meant; power decides which arguments are easiest to hear.**
+
+## 10. School curricula are public narratives
+
+The official history taught in schools is one of the most durable ways a society reproduces its account of the past. A curriculum should be treated as a versioned institutional source, not as a neutral summary of the event model.
+
+Record its issuing institution, date or era, audience, cited sources, omissions, terminology, disputed claims, revisions, and intended civic lesson. A curriculum may be broadly accurate while still emphasizing some events and minimizing others. Teachers, students, families, veterans, and regional communities may preserve different interpretations.
+
+The player should be able to compare the curriculum they were taught with other factions' teaching materials, screen adaptations, surviving testimony, and physical evidence. A discovery should not automatically replace one simplistic story with another. Preserve uncertainty when the surviving sources cannot establish what happened.
+
+The detailed relationship between public education, screen adaptations, and in-world archives is defined in [Galactic History on Screen and in the Archives](GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md).
