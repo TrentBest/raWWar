@@ -264,3 +264,36 @@ Questions to resolve:
 - Which visual cues are universal and which are faction-specific?
 
 The visual concept may draw broad inspiration from historical military standards and science-fiction unit silhouettes, but final designs must be original.
+
+
+---
+
+## 27. How does the Commander's war table model knowledge?
+
+The Commander normally works from an underground headquarters bunker with a holographic war table. The table distinguishes current observation and available intelligence from historical observations and records.
+
+- Which command roles can see which geographic and organizational layers?
+- How are observation time, source, confidence, stale reports, deception, and contradictory intelligence displayed?
+- What does the table show for an area that was once observed but is no longer visible?
+- How do advisors annotate, challenge, or update the operational picture?
+- Which actions can be issued directly from the table, and which require a conversation, authorization, or physical visit?
+
+## 28. How do nested recreation Experiences execute?
+
+Off-duty soldiers can play genuine nested arcade Experiences. Each nested game declares capabilities, process groups, cadence, resource needs, and lifecycle requirements; the execution layer schedules and steps them.
+
+- What is the accepted declaration format and who owns it?
+- How does parent-world time relate to independently stepped child process groups?
+- Which pause, resume, save, exit, failure, and resource-contention rules apply?
+- How do soldiers retain agency and ongoing obligations while playing?
+- Which physical control, hand contact, grip, joystick, and button semantics are shared between desktop and MyVR?
+
+## 29. Which historical stories become curricula and screen adaptations?
+
+The player should encounter the history taught in their society's schools, then discover that other accounts and physical evidence may complicate it.
+
+- Which historical events are part of the player's initial curriculum, and what educational level does it represent?
+- How do faction, region, era, and political change affect curricula and revisions?
+- Which events deserve films, limited series, multi-season television, anthologies, or in-world media?
+- How should StoryBuilder score historical significance, dramatic potential, source completeness, and adaptation length?
+- Which characters and events are established canon, and which remain candidate history until creator review?
