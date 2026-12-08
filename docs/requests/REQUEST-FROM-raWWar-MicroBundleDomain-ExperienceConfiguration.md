@@ -28,6 +28,17 @@ A clear, versioned, consumable MicroBundle configuration contract that allows an
 
 The receiving agent should choose the appropriate API and representation for MicroBundleDomain. This request does not mandate a particular interface, class layout, serialization format, or dependency.
 
+## Reconciliation findings — 2026-12-08
+
+The current source inspection narrows the integration boundary:
+
+- MicroBundleDomain `development` at `15c86ce6956af52f9f6070a2096fb19cf46f020f` contains the optional [`IMicroBundlePreparable`](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/15c86ce6956af52f9f6070a2096fb19cf46f020f/IMicroBundlePreparable.cs), [`IMicroBundlePreparationContext`](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/15c86ce6956af52f9f6070a2096fb19cf46f020f/IMicroBundlePreparationContext.cs), and [`IMicroBundleProviderResolver`](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/blob/15c86ce6956af52f9f6070a2096fb19cf46f020f/IMicroBundleProviderResolver.cs) contracts. These provide an optional, typed host-provider seam during composition preparation. They do not define the Experience override wire format, decode parameter IDs/values, apply MicroBundle defaults, or validate a MicroBundle's parameter schema.
+- The currently published MicroBundleDomain `1.0.1` package consumed by raWWar does not include those development-only preparation contracts. Do not implement against them while compiling against 1.0.1.
+- FSM_COS `development` at `0ccb2114f687641e141c54517ccf8f0fef735ef3` implements the matching preparation stage, but its project is `0.1.0-alpha.7` and the typed-provider overloads are conditionally compiled under `WorkshopEnableTypedProviderPreparation`. raWWar's contract-test project currently references FSM_COS `0.1.0-alpha.5`.
+- Therefore the typed-provider seam is a real development-source direction, not yet a compatible raWWar consumer contract. The Experience root remains a scaffold until the owning repositories' source/package versions and the AnyApp host path are reconciled and exercised together.
+
+This narrows, but does not close, the request. The required Experience configuration semantics remain: stable parameter ID to literal override value only; absent override preserves the MicroBundle-owned default; the MicroBundle owns type/range validation and effective-value resolution. Provider identity and provider-instance availability remain separate concerns.
+
 ## Acceptance evidence
 
 raWWar can add executable checks demonstrating, using the actual supported contract, that:
