@@ -29,6 +29,10 @@ Fall Out changes an occupied slot to `ReservedForRelease` and requires a named e
 
 The solution build, local package-content verification, executable contract checks, Soldier Field preview generation/parity/tests, event-frame reference verification, and checked-in usage examples passed on commit `429b00e6d8228c3d3b63586b990870c21c54dd07` (Build and Contract run `42168275434`). Sith Policy also passed on that commit (run `42168275438`). No package was published.
 
+## Runnable consumer example
+
+[`examples/FormationCoordinator/Program.cs`](../examples/FormationCoordinator/Program.cs) walks through a one-member Fall In, an incomplete observation, confirmed position and facing, Fall Out, an unconfirmed clearance, and explicit clearance. It is included in the solution and run by the build workflow. The observations are deterministic host-supplied fixtures: this proves the coordinator's organizational contract is usable by a consumer, not that a soldier physically moves or that the host observation has trusted provenance.
+
 ## 1. Scope
 
 The first coordinator should be a deterministic, host-independent component. It owns:
