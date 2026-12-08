@@ -1,8 +1,8 @@
 # Request from raWWar — StoryBuilder flagship Pages experience
 
 **Requesting project:** TrentBest/raWWar  
-**Receiving repository:** The Singularity Workshop StoryBuilder (repository identity/API to be confirmed by its responsible agent)  
-**Status:** Proposed; ready for StoryBuilder owner review  
+**Receiving repository:** [TrentBest/StoryBuilder](https://github.com/TrentBest/StoryBuilder)  
+**Status:** Proposed consumer alignment with StoryBuilder's shared contract; StoryBuilder issue [#26](https://github.com/TrentBest/StoryBuilder/issues/26) is open  
 **Scope:** StoryBuilder-authored narrative structure and reusable story assets for the raWWar GitHub Pages flagship. This request does not authorize changes in StoryBuilder.
 
 ## Problem and current evidence
@@ -19,6 +19,18 @@ raWWar is intended to be the Workshop's flagship first-person war Experience. It
 The existing browser locomotion is a presentation prototype, not a real 3D starbase, authoritative simulation, or AnyApp-hosted playable game. The [Starbase 3D Implementation Plan](../STARBASE_3D_IMPLEMENTATION_PLAN.md) explicitly records this boundary.
 
 The existing Pages workflow assembles the site from `development`, but its deploy job runs only after an explicit human `workflow_dispatch`. A push validates/queues the workflow; it does not publish automatically. This request does not ask StoryBuilder or raWWar automation to bypass that gate.
+
+## Existing StoryBuilder coordination baseline
+
+StoryBuilder already has a proposed shared [Cinematic Pages Experience Contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md), coordinated through [StoryBuilder issue #26](https://github.com/TrentBest/StoryBuilder/issues/26). The contract is present on StoryBuilder `development` at source revision `852a799fe40013bf2b481a933f427311d0ece4e8`; StoryBuilder PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) is still open, so the contract must be treated as proposed rather than an accepted published dependency.
+
+The StoryBuilder [Repository Experience Roster](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_EXPERIENCE_ROSTER.md) already lists raWWar as a **candidate** destination: starbase/cockpit arrival with domain-specific cockpit controls, not a generic FPS/RPG pilot. It specifically asks raWWar to confirm autopilot, flight controls, approach corridor, pad interaction, and which elements are live versus illustrative. raWWar should use that existing roster entry as the coordination baseline rather than create a competing destination definition.
+
+StoryBuilder also has a [RaWWarEmpireWorkspace quickstart](https://github.com/TrentBest/StoryBuilder/blob/development/samples/StoryBuilder.Quickstart/RaWWarEmpireWorkspace.cs). Its source URI currently pins raWWar's `EMPIRE_HISTORY_AND_FACTION_ORIGINS.md` to historical commit `ddd4c0b5ce34d4a1291b76824b265701cb32e436`. Treat that workspace as provisional, source-attributed historical input; refresh and review source provenance before consuming it as current raWWar canon. Do not silently promote proposed historical claims into accepted canon.
+
+The StoryBuilder contract's shared cinematic grammar is a concise target of approximately **20–45 seconds** with immediate **Skip / Explore now**, followed by five visitor questions: Arrival, Purpose, Composition, Proof, and Handoff. It also requires explicit claim classifications (Implemented, Verified, Illustrative, Planned, Fictional framing), a destination declaration, accessibility controls, and separate reporting of source implementation, exact-revision verification, artifact assembly, publication/deployment, public-route observation, and runtime exercise.
+
+The intended raWWar Pages integration is therefore: **StoryBuilder authors and validates the narrative records and shared grammar; raWWar owns its scene assets, domain claims, browser adapter, evidence links, and destination implementation.** StoryBuilder is not being asked to become raWWar's renderer or to host its runtime.
 
 ## Desired narrative experience
 
@@ -38,10 +50,10 @@ The sequence is a proposed presentation order, not new game canon. The responsib
 
 Please evaluate and, if compatible with StoryBuilder's current contracts, provide:
 
-- An authored scene/beat structure for the opening sequence, including stable scene and beat identities, ordering, transitions, visitor agency, and optional/interruptible beats.
+- An authored scene/beat structure for the opening sequence, using StoryBuilder's shared scene grammar and stable identities, ordering, transitions, visitor agency, and optional/interruptible beats.
 - A source-grounded narrative crosswalk mapping each authored beat to raWWar-owned implementation assets, design documents, and evidence level.
 - A clean separation between **authored story records** (StoryBuilder responsibility) and **runtime campaign occurrences, world state, event history, observer receipts, and player consequences** (raWWar/host responsibility).
-- A content/asset handoff contract that can be consumed by the existing static Pages build without inventing a new runtime dependency or requiring StoryBuilder to own raWWar's browser renderer.
+- A destination declaration aligned with StoryBuilder's proposed fields (destination identity, repository, exact source revision, purpose, ownership, ordered beats, proof classifications, interaction mode, controls, audio, accessibility, and handoffs), plus a content/asset handoff that the existing static Pages build can consume without inventing a new runtime dependency.
 - Guidance for cinematic timing, text/audio cue placement, transitions, accessibility, reduced-motion behavior, and fallback presentation.
 - A reviewable StoryBuilder preview or authored source artifact, if supported by its existing workflow, that raWWar can consume by an explicit pinned revision.
 
@@ -49,13 +61,13 @@ StoryBuilder should choose the appropriate representation and implementation. Th
 
 ## Acceptance evidence
 
-1. Every scene and beat has a stable authored identity and deterministic ordering.
+1. Every scene and beat has a stable authored identity and deterministic ordering, and the destination declaration identifies raWWar's exact source revision.
 2. The opening can be reviewed as a complete narrative sequence, including transition and interruption behavior.
 3. Authored facts link back to raWWar-owned source material; unresolved canon remains explicitly unresolved.
 4. StoryBuilder-authored narrative is not presented as proof of runtime simulation, persistence, or player-world consequences.
 5. A pinned, reproducible handoff can be consumed by raWWar's Pages build with no credentials and no privileged repository writes.
 6. The raWWar Pages preview remains buildable from `development`; deployment remains behind the existing human-triggered Pages gate.
-7. The visitor can bypass or reduce cinematic motion and reach the information architecture using keyboard-accessible controls.
+7. The visitor can bypass or reduce cinematic motion and reach the information architecture using keyboard-accessible controls; the opening includes immediate Skip / Explore now and replay. The 20–45 second duration is a target, not a hard requirement.
 
 ## Constraints and non-goals
 
