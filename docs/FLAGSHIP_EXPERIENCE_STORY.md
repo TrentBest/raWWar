@@ -98,6 +98,16 @@ These different forms of evidence complement one another:
 | Executable example and tests | The behavior they actually execute and assert | Uncovered features or end-to-end host integration |
 | End-to-end hosted slice | The specific integrated path exercised | Every planned feature or final production readiness |
 
+## A historical thread: from classroom certainty to recovered evidence
+
+The Pages experience should eventually reveal the galaxy's history from the perspective of people living in it—not begin with a neutral encyclopedia. One useful entry point is a short lesson, public broadcast, or institutional archive excerpt representing what students in the relevant society are currently taught. It should establish the official account of the Empire, the major historical period, and the present conflict at the level appropriate to that audience.
+
+The visitor should then be able to follow the story beyond the classroom account: compare another faction's teaching, inspect a public memorial, open an archive, recover a damaged record, or discover a lost battlefield or ancient ruin. The purpose is not to announce that the school lesson is false. It is to show how public memory, historical events, surviving evidence, and later interpretation can differ.
+
+StoryBuilder can help structure this historical path and identify the records and scenes that make it compelling. raWWar owns the historical claims, canon status, provenance, and evidence. Any Pages narrative must identify whether a claim is established, candidate, illustrative, planned, or fictional framing. The historical thread is an optional deepening path alongside the orbital arrival and starbase handoff, not a replacement for that flagship sequence or proof of a running simulation.
+
+See [Galactic History on Screen and in the Archives](GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md).
+
 ## 5. The next proof should be a slice, not another promise
 
 The strongest next milestone is a small, observable first-person slice in which a person occupies a station or rig, a meaningful intent changes the world, and the result can be inspected through the actual AnyApp composition and presentation path.
