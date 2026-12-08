@@ -3283,3 +3283,26 @@ A very small number of genuinely advanced science-fiction structures may instead
 In parallel, each of the thirteen factions can develop one extraordinary faction-specific apex capability: **thirteen ultimate units, one per faction**.
 
 These are not arbitrary RTS super-weapons. They should emerge from each faction's history, dispositions, doctrine, research, industry, training, politics, resources, and configuration. The exact thirteen remain to be illuminated.
+
+
+---
+
+# 49. The Commander's Operational Loop, Nested Experiences, and Galactic History
+
+The Commander's normal home is an underground headquarters bunker. The strategic room is organized around a holographic war table that distinguishes what the organization can currently observe or credibly report from what it has observed and recorded in the past. Current intelligence can be incomplete, delayed, stale, deceptive, or uncertain; historical knowledge must retain its observation time and provenance. The table is an observer-relative command projection, never an omniscient replacement for the authoritative world.
+
+The Commander uses this room to understand the galaxy, consult advisors, and issue orders. Advisors are qualified people who can explain their reasoning, disagree, receive direction, and report what happened. An order is not proof of execution: communications, subordinate interpretation, qualifications, staffing, material readiness, and consequences remain part of the living organization.
+
+The Commander can leave the bunker and visit facilities. In a constructed and staffed science wing, the Commander can meet the lead researchers and their teams, inspect experiments and failures, ask questions, schedule demonstrations, change priorities, increase funding, reduce funding, or revoke it. Funding changes affect people, materials, schedules, competing work, and risk; they do not instantly unlock a technology. Research, demonstration, qualification, production, staffing, and deployment remain distinct.
+
+The base also contains ordinary life. Off-duty soldiers socialize, talk, play arcade games, and pursue recreation. Their experiences should continue to be genuine activities rather than decorative idle loops. The player can observe them or participate without every conversation becoming exposition.
+
+A physical arcade cabinet can host a nested Experience. The nested game declares its required capabilities, process groups, cadence, resources, and lifecycle needs. The execution environment—not the game author—owns scheduling and stepping those groups under shared resource and lifecycle policy. The parent raWWar world retains ownership of the cabinet, occupant, physical controls, power, and consequences. The player's avatar physically grips and moves a joystick relative to its initial grip frame; the other hand contacts and depresses buttons. This is an embodied interaction target, not a claim that generic hand-tracked arcade interaction is implemented.
+
+The platform path remains **AnyApp first, MyVR next**. AnyApp is the primary desktop host and heavy-processing companion. MyVR is the intended immersive client/presentation path for the same world and semantic interactions, not a second authoritative simulation. FSM_COS composes verified capabilities; FSM_Execution owns reusable process-group execution where its supported contract allows; raWWar owns game meaning and domain state. The end-to-end nested execution and AnyApp/MyVR presentation path remain unverified until demonstrated by exact-source integration evidence.
+
+The galaxy's history should be encountered through both public memory and discovery. Students are taught a society's current curriculum: an institutional account shaped by its sources, omissions, politics, revisions, and educational purpose. The player can later compare it with other curricula, screen adaptations, testimony, physical traces, and archival records. A forgotten battlefield may be stumbled upon during exploration or deliberately located through a recovered record. The underlying event, its accounts, its evidence, its public narrative, and the player's interpretation remain distinct.
+
+StoryBuilder should help identify major historical stories and choose a suitable screen format. Television is preferred when a period or conflict contains enough connected character, political, military, scientific, and civilian material to reward episodic development; a film is appropriate when a story is naturally concentrated; limited series and anthologies are alternatives. Adaptations are entertainment and cultural artifacts derived from raWWar-owned source material. They do not establish canon or replace the historical event model.
+
+See [Command Headquarters and the Living Base](COMMANDER_HEADQUARTERS_AND_LIVING_BASE.md) and [Galactic History on Screen and in the Archives](GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md) for the detailed design, ownership boundaries, certainty labels, and implementation requirements.
