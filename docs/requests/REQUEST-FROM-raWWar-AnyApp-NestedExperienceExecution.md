@@ -16,17 +16,18 @@ The player should operate physical controls through embodied interaction. Hand p
 ## Requested platform responsibilities
 
 - **FSM_COS:** compose only declared, resolvable capabilities and expose the actual composition result; do not infer or invent providers.
-- **FSM_Execution:** own the reusable execution/scheduling mechanics for process groups, cadence, stepping, lifecycle, isolation, and resource coordination where supported by its contract.
-- **AnyApp:** host the parent raWWar Experience and nested runtime work, manage host resources and lifecycle, and provide the practical desktop proving ground.
+- **FSM_Execution:** candidate owner for reusable process-group scheduling, cadence, stepping, lifecycle, isolation, and resource coordination—but this request does not assume a usable contract exists merely because the repository is named FSM_Execution.
+- **AnyApp:** host the parent raWWar Experience and nested runtime work, manage host resources and lifecycle, and provide the practical desktop proving ground. AnyApp's current README describes it as the host and says the host owns Experience meaning and execution; the exact boundary between host orchestration and reusable process-group scheduling must be resolved with the responsible owners.
+
 - **FSM_UserIO / physical-interaction owners:** expose semantic interaction contracts that can represent contact, grip, bounded analog movement, button travel, release, and device-independent intent.
 - **MyVR:** present the same world objects in the immersive client and map tracked hand/body input to the shared semantic interaction model. MyVR must not become a second authoritative world simulation.
 
 ## Questions for the receiving owners
 
-1. What is the current supported contract for declaring required capabilities, process groups, cadence, and resource budgets?
+1. What is the current supported contract, if any, for declaring required capabilities, process groups, cadence, and resource budgets?
 2. Can a nested Experience be stepped independently while remaining coordinated with parent-world time and lifecycle?
 3. How are resource contention, starvation, cancellation, pause/resume, fault isolation, and nested teardown represented?
-4. Which host owns authoritative time and scheduling when AnyApp is the desktop companion and MyVR is a client?
+4. Which component owns authoritative time, reusable process-group scheduling, and host-level Experience execution when AnyApp is the desktop host and MyVR is a client?
 5. What evidence proves a nested Experience was actually composed, scheduled, executed, and presented?
 6. Which repository owns generic hand contact, grip frames, physical control travel, and semantic input mapping?
 
