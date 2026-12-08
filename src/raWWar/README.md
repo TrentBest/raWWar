@@ -13,13 +13,21 @@ The manifests are packaged as content files. Their presence does **not** by itse
 
 ## Current implementation scope
 
-The repository includes a narrow explicit-time elliptic-orbit model, versioned event identity, a process-local in-memory event ledger, a resource-balance replay example, and a fighter-pilot station domain prototype. These are reference implementation slices, not a complete playable game.
+The current source contains bounded, executable domain and mathematical slices:
 
-The MicroBundle root remains a scaffold; complete capability composition, durable event storage, checkpoint reconstruction, and end-to-end AnyApp loading are not yet established. Consult the [repository README](../../README.md), [Technical Design](../../docs/TECHNICAL_DESIGN.md), and [maintained work queue](../../TODO.md) for current boundaries and verification evidence.
+- **Spatiotemporal identity:** galaxy-cell and hierarchical spatial addresses, canonical address encoding, stable address hashing, Cartesian frame transforms, and explicit-time elliptic Kepler orbits.
+- **World identity and history:** stable world-entity identifiers, versioned deterministic event identities, immutable event records, an internal experimental single-process append-only file journal with recovery checks, and narrow resource-balance replay.
+- **People and places:** entity agency policy inputs, inhabited-place snapshots and observer projections, and explicit activity records.
+- **Organization and movement:** grid path planning, bounded one-cell locomotion advancement with current-grid revalidation, formation slot planning and coordination from host-supplied observations.
+- **Campaign and interaction:** validated authored campaign-opening sequences that preserve unresolved canon, plus a fighter-pilot station contract for occupancy, qualification, restraints, interface readiness, bounded control requests, and emergency release.
+
+These are independently testable contracts and prototypes, not a complete running simulation. In particular, the file journal is internal and single-process; it is not a public multi-process event store or an atomic world-state transaction. The locomotion and formation types plan or track state but do not move rendered actors. The pilot station accepts intent but does not run a flight-control law or move a vehicle. The campaign loader validates authored data but does not itself advance the world.
+
+The MicroBundle root remains a composition scaffold: `RaWWarMicroBundle.Load` does not yet compose a domain capability, and `Arbitrate` returns `false`. Complete capability composition, authoritative world advancement, durable world-state reconstruction, and end-to-end AnyApp loading are not yet established. Consult the [repository README](../../README.md), [Technical Design](../../docs/TECHNICAL_DESIGN.md), [examples index](../../examples/README.md), and [maintained work queue](../../TODO.md) for current boundaries and verification evidence.
 
 ## Build and verify
 
-From the repository root with the .NET 8 SDK:
+From the repository root with the **.NET 10 SDK**:
 
 ```bash
 dotnet build raWWar.sln --configuration Release
