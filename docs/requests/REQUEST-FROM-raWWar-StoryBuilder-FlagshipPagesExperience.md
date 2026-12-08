@@ -87,3 +87,27 @@ StoryBuilder should choose the appropriate representation and implementation. Th
 - [Station-to-Surface Experience](../STATION_TO_SURFACE_EXPERIENCE.md)
 - [Shared-Experience architecture issue #8](https://github.com/TrentBest/raWWar/issues/8), which requires authored StoryBuilder records to remain distinct from runtime campaign occurrences.
 - [Maintained work queue](../../TODO.md)
+
+
+---
+
+## Additional proposed workstream — Galactic history adaptations
+
+This is a separate proposed StoryBuilder workstream, not a requirement that the flagship Pages opening become a television trailer or that the Pages build consume a screenplay runtime.
+
+raWWar intends to build a coherent historical backdrop for its galaxy. Societies teach students institutional histories; popular screen adaptations dramatize selected periods; archives and physical discoveries preserve material that may confirm or contradict both. raWWar owns the underlying historical events, canon, source records, world consequences, and evidence status.
+
+StoryBuilder is requested to help:
+- identify historically significant candidate events, periods, turning points, and character arcs from raWWar-owned source packets;
+- assess which stories deserve adaptation and why;
+- choose the best format based on natural story length and dramatic structure, with television preferred when a connected period has enough material for episodes and seasons;
+- consider feature films, limited series, multi-season television, anthologies, and in-world documentary/propaganda artifacts where appropriate;
+- structure season arcs, episodes, scene/beat sequences, character perspectives, and screenplay drafts where supported;
+- map every adaptation back to source event identities, exact raWWar revisions, canon status, and unresolved contradictions;
+- identify what is compressed, reordered, dramatized, omitted, or invented as connective material.
+
+A long conflict should not be reduced to disconnected battle episodes. Political decisions, logistics, research, command relationships, civilian life, intelligence, betrayal, cultural change, and aftermath can carry the series. Original raWWar characters, factions, history, and visual identity must remain its own; no borrowing another franchise's plot, characters, signature imagery, or distinctive worldbuilding.
+
+The creator remains the canon authority. StoryBuilder may propose candidate stories and adaptations, but a polished screenplay or episode bible does not promote candidate history into canon. The in-world historical event, official school curriculum, screen adaptation, surviving archive, and player interpretation remain separate records.
+
+See [Galactic History on Screen and in the Archives](../GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md). StoryBuilder's existing proposed shared contract and issue #26 remain the coordination baseline; this request does not authorize changes in StoryBuilder.
