@@ -15,7 +15,7 @@
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/raWWar/actions/workflows/sith-policy.yml)
 **Explore:** [Gallery](docs/GALLERY.md) · [Operation Sith branch reconciliation](docs/OPERATION_SITH_BRANCH_RECONCILIATION.md)
 
-**Choose your depth:** [Enter the world](docs/FLAGSHIP_EXPERIENCE_STORY.md#1-enter-a-world-that-does-not-wait-for-you) · [Meet the soldier](docs/FLAGSHIP_EXPERIENCE_STORY.md#2-the-soldier-is-the-star) · [Understand the machinery](docs/FLAGSHIP_EXPERIENCE_STORY.md#3-make-the-world-legible-as-a-system) · [Inspect the evidence](docs/FLAGSHIP_EXPERIENCE_STORY.md#4-let-the-visuals-point-to-real-experiments) · [ADP CI evidence](docs/ADP_CI_EVIDENCE.md)
+**Choose your depth:** [Command headquarters and living base](docs/COMMANDER_HEADQUARTERS_AND_LIVING_BASE.md) · [Galactic history on screen and in the archives](docs/GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md) · [Enter the world](docs/FLAGSHIP_EXPERIENCE_STORY.md#1-enter-a-world-that-does-not-wait-for-you) · [Meet the soldier](docs/FLAGSHIP_EXPERIENCE_STORY.md#2-the-soldier-is-the-star) · [Understand the machinery](docs/FLAGSHIP_EXPERIENCE_STORY.md#3-make-the-world-legible-as-a-system) · [Inspect the evidence](docs/FLAGSHIP_EXPERIENCE_STORY.md#4-let-the-visuals-point-to-real-experiments) · [ADP CI evidence](docs/ADP_CI_EVIDENCE.md)
 
 > **The flagship Experience for the Workshop.** raWWar is intended to be the recognizable, ambitious Experience shipped with the AnyApp system—the platform's Mario Brothers / Duck Hunt moment: not just a framework demo, but a world people can understand, enter, and care about.
 
@@ -196,6 +196,8 @@ Each example must say whether it is verified, source-shaped, or conceptual; name
 
 ![](docs/assets/dividers/violet.svg)
 
+- [Command Headquarters and the Living Base](docs/COMMANDER_HEADQUARTERS_AND_LIVING_BASE.md) — the holographic war table, advisors, research leadership, soldier recreation, and nested Experiences.
+- [Galactic History on Screen and in the Archives](docs/GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md) — school curricula, historical screen adaptations, television series, and discoverable battlefields.
 - [Flagship Experience Story](docs/FLAGSHIP_EXPERIENCE_STORY.md) — a connected visual narrative linking the intended world, the soldier, architecture, and bounded implementation evidence.
 - [Game Design Document](docs/GAME_DESIGN_DOCUMENT.md) — living master description of the player experience.
 - [Game Design Bible](docs/GAME_DESIGN_BIBLE.md) — foundational principles and world rules.
