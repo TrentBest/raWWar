@@ -7,7 +7,7 @@
 
 # Formation Assembly, Drill-Field Presentation, and Fall Out
 
-**Status:** Candidate Experience design and implementation brief. This document records the direction for the first visible formation proof; it does not claim that the formation coordinator, movement, or scene is implemented.
+**Status:** Candidate Experience presentation design. The deterministic slot planner and immutable, host-independent formation coordinator are implemented and exercised by contract checks and a runnable example. Physical movement, pathfinding, authoritative observation provenance, Gesture/Physics integration, and the drill-field scene are not implemented by this slice.
 
 > **A formation is not a group of soldiers placed near one another. It is an organization that assembles, occupies known positions, acts together, and can safely release those positions.**
 
