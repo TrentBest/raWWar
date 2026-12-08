@@ -123,3 +123,16 @@ First establish major era boundaries and causal event order. Then decide which e
 Do not lock a precise far-future date merely to make the timeline look authoritative. Build the causal history and the duration its consequences require; assign dates when they improve coherence and play.
 
 > **The player discovers surviving pieces of a history that continued long before them—and will continue after they leave.**
+
+
+## 11. Public education and screen memory
+
+A civilization does not encounter its past only through archives. It teaches a version of that past to each generation. Schools, military academies, faction institutions, museums, memorials, public ceremonies, and popular entertainment all shape what people believe they know.
+
+A curriculum should be represented as a dated institutional artifact: who issued it, which students it addresses, which sources it uses, what it emphasizes or omits, how it describes contested events, and when it was revised. Different factions and regions may teach incompatible accounts of the same event. An account can preserve important truths while still serving institutional interests.
+
+The creator also intends important periods of galactic history to become screen entertainment. StoryBuilder should help identify the events and long arcs worth adapting, then evaluate whether a film, limited series, anthology, or multi-season television series best serves the story's natural length. Television is preferred when the story contains enough connected dramatic material to benefit from episodic development. These adaptations must be derived from raWWar-owned history and must not become canon authorities.
+
+The player may encounter a story first as a school lesson or screen adaptation, then discover a lost archive, battlefield, wreck, or ancient ruin that complicates the familiar account. The historical event, official curriculum, adaptation, surviving evidence, and player interpretation must remain separately identifiable.
+
+See [Galactic History on Screen and in the Archives](GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md) for the production and provenance model.
