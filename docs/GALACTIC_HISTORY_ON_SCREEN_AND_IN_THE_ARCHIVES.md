@@ -50,7 +50,7 @@ StoryBuilder should help identify historically important periods, turning points
 
 A long war or era containing many consequential moments may deserve a full television series. Individual battles may be episodes, but the series should not reduce history to a sequence of disconnected battles. Political decisions, logistics, science, civilian life, command relationships, intelligence failures, betrayals, cultural change, and aftermath can be as important as combat.
 
-The goal is original raWWar storytelling. Historical adaptation should draw from raWWar's own canon, characters, institutions, places, conflicts, and consequences. It should not borrow another franchise's characters, plotlines, signature imagery, or distinctive worldbuilding.
+The goal is original raWWar storytelling. Historical adaptation should draw from raWWar's own canon, characters, institutions, places, conflicts, and consequences. The creator also intends to use the Workshop technology stack to substantially undercut conventional Hollywood production costs while pursuing near-Hollywood-quality film and television. This is a production ambition, not a measured capability or current quality claim. The format should maximize entertainment value without stretching a story beyond its natural length. It should not borrow another franchise's characters, plotlines, signature imagery, or distinctive worldbuilding.
 
 ## 4. StoryBuilder's role and the boundary of canon
 
@@ -117,7 +117,7 @@ Each layer has its own author, date, source revision, status, and provenance. A 
 7. Place appropriate in-world artifacts—broadcasts, school materials, archives, memorials, recovered media—inside the game universe.
 8. Let the player's discoveries and actions reveal additional history without rewriting the underlying event sequence.
 
-This production path is aspirational. It is not a claim that raWWar currently has a finished historical series, an automated Hollywood-quality production pipeline, or an integrated StoryBuilder-to-runtime pipeline.
+This production path is aspirational. It is not a claim that raWWar currently has a finished historical series, an automated near-Hollywood-quality low-cost production pipeline, or an integrated StoryBuilder-to-runtime pipeline. Renderer/Visualize, CreatorNetwork, AnyApp, and MyVR each have separate ownership and maturity gates; the intended production workflow must use only verified capabilities from those domains.
 
 ## 8. Related sources
 
