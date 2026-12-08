@@ -359,3 +359,16 @@ The Bible is intentionally incomplete.
 Areas still requiring elicitation include the setting and history of the war, factions, the premise of each universe, the player's initial relationship to a faction, death and replacement, individual soldier identity and persistence, injuries and recovery, recruitment, qualifications and training, command hierarchy, communications, logistics, economy, weapons and technology, research progression, base construction, vehicle ownership, aircraft and spacecraft rules, fleet organization, intelligence and fog of war, simulation scale, how much the world continues when nobody is watching, campaign victory conditions, persistent-universe victory or termination conditions, player-created organizations, moderation and governance, monetization, persistent-universe operating cost, cross-universe interaction, pocket dimensions, cooperative campaign structure, multiplayer rules, VR comfort, and how the Experience manifests in development environments.
 
 This document should grow from conversation with the creator, not generic game-design assumptions.
+
+
+## 21. The Commander's headquarters and the galaxy's memory
+
+The Commander typically operates from an underground headquarters bunker. Its holographic war table distinguishes what the organization can presently observe or credibly report from what it has observed in the past. The table is not omniscient: current intelligence can be delayed, incomplete, uncertain, or wrong, and historical knowledge remains tied to when and how it was acquired.
+
+The Commander directs the organization through qualified advisors and staff, then physically visits the facilities and people doing the work. In a constructed science wing, the Commander can meet research leaders, inspect their work, schedule demonstrations, and change or revoke funding. Funding and orders have organizational consequences; they are not instant unlock buttons.
+
+The Commander can leave command and experience the base as a first-person place. Off-duty soldiers have social lives and can participate in real nested recreational Experiences. A nested game declares its capability and execution needs; the execution layer schedules it. Physical controls are operated through embodied contact and movement, not abstract overlay clicks. These are creator-directed design requirements; generic nested execution and tracked-hand interaction remain unverified until integrated and tested.
+
+The historical galaxy has both a public memory and a discoverable past. Societies teach their students a current institutional history, while archives, testimony, rival accounts, and physical discoveries may complicate it. StoryBuilder may help adapt important raWWar historical periods into films, limited series, or television series; the creator remains the authority for canon, and adaptations must preserve source provenance and status.
+
+The platform direction remains **AnyApp first; MyVR next**: AnyApp is the primary desktop host and heavy-processing companion, while MyVR is the intended immersive client for the same Experience rather than a separate authoritative world.
