@@ -38,7 +38,7 @@ jobs:
           mkdir -p _site/soldier-lab _site/images/soldier-field _site/starbase-survey
           cp -R site/. _site/
           cp -R _visualize/samples/Starbase01/WebGpuRunner/. _site/starbase-survey/
-          printf '%s\\n' 'Source: TrentBest/TheSingularityWorkshop.Visualize' 'Revision: 4f0ad4a7762b860459455416dbc45d52c9e88611' 'Sample: samples/Starbase01/WebGpuRunner' > _site/starbase-survey/SOURCE_REVISION.txt
+          printf '%s\n' 'Source: TrentBest/TheSingularityWorkshop.Visualize' 'Revision: 4f0ad4a7762b860459455416dbc45d52c9e88611' 'Sample: samples/Starbase01/WebGpuRunner' > _site/starbase-survey/SOURCE_REVISION.txt
           cp -R samples/SoldierField/WebGpuRunner/. _site/soldier-lab/
           cp -R docs/images/soldier-field/. _site/images/soldier-field/
       - name: Upload Pages artifact
