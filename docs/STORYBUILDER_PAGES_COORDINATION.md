@@ -14,12 +14,18 @@ raWWar owns the world meaning, authored identities, player role, local actors, i
 
 ## Visitor promise and navigation choice
 
+The current Pages opening begins with the Visualize-owned Starbase 01 WebGPU exterior survey, pinned to Visualize revision `4f0ad4a7762b860459455416dbc45d52c9e88611`. The visitor can play the orbital arrival previsualization and orbit/approach the actual procedural 3D geometry, then enter raWWar's existing hangar and Shuttle 07 journey. The survey is a standalone presentation proof—not a live raWWar world snapshot, Physics simulation, or complete Renderer-to-Visualize integration. The following hangar/cabin CSS scenes remain explicitly labelled prototypes until the real 3D interior replaces them.
+
+raWWar's creator has explicitly authorized Pages improvements and deployments from `development` as of 2026-12-09. This is a raWWar-specific deployment authorization; it does not alter the separate package-release, `master`, trust, or branch-governance boundaries.
+
+## Visitor promise and navigation choice
+
 The primary visitor is a player or creator who wants to understand what it means to inhabit a soldier's life inside a living military system. The Pages destination should feel like entering a field station and then taking a place inside its world—not browsing a conventional product catalogue.
 
-- **Primary mode:** first-person exploration for the hangar / station environment.
+- **Primary entry:** interactive 3D orbital survey of Starbase 01, followed by first-person exploration of the hangar / station environment.
 - **Domain-specific mode:** cockpit interaction during shuttle flight; do not force piloting into generic FPS movement.
 - **Secondary mode:** atlas, archive, and engineering panels for visitors who want strategic or technical context.
-- **Current control evidence:** desktop WASD movement intent, Pointer Lock mouse look with drag fallback, Escape release, and semantic interactable events are implemented in `site/userio.js`. The hangar's CSS scene transforms are presentation locomotion, not authoritative Physics or collision.
+- **Current control evidence:** the Starbase 01 exhibit provides WebGPU perspective-camera orbit/zoom and a replayable arrival previsualization. Desktop WASD movement intent, Pointer Lock mouse look with drag fallback, Escape release, and semantic interactable events remain implemented in `site/userio.js`. The hangar's CSS scene transforms are presentation locomotion, not authoritative Physics or collision.
 - **Not yet claimed:** live MyVR device tracking, production body/hand rig, gamepad parity, live .NET host execution, or a persistent authoritative 3D world.
 
 ## StoryBuilder record mapping

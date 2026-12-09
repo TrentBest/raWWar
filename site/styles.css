@@ -816,3 +816,21 @@ body.preflight .entry-stage.hangar-stage{display:block;padding:0;background:#030
 @media(prefers-reduced-motion:reduce){.ship-interior.closing .ship-hatch{animation:none}}
 
 .craft-board:disabled{opacity:.22;pointer-events:none;filter:saturate(.25)}
+
+
+/* Starbase 01 — first-entry WebGPU exhibit. The GPU scene itself remains Visualize-owned. */
+.starbase-view{padding:clamp(18px,3vw,42px) 0 48px}
+.starbase-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:28px;padding:8px 0 22px}
+.starbase-heading h1{font-size:clamp(2.8rem,6vw,5.8rem);line-height:.9;letter-spacing:-.075em;margin:12px 0}
+.starbase-heading h1 span{color:var(--mint)}
+.starbase-heading p{max-width:760px;margin:0}
+.starbase-heading .hero-actions{flex-shrink:0;margin:0}
+.starbase-frame{position:relative;width:100%;height:min(76vh,900px);min-height:520px;overflow:hidden;border:1px solid #52756888;background:#030910;box-shadow:0 24px 90px #0009}
+.starbase-frame iframe{display:block;width:100%;height:100%;border:0;background:#050b13}
+.starbase-proof{display:flex;gap:14px;align-items:flex-start;padding:18px 20px;margin-top:14px;border:1px solid var(--line);background:linear-gradient(110deg,#10211f99,#09121999)}
+.starbase-proof>.led{flex:0 0 7px;margin-top:5px;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+.starbase-proof b{font:.68rem var(--mono);letter-spacing:.12em;color:var(--mint)}
+.starbase-proof p{margin:7px 0;color:#aabdb7;max-width:1100px;font-size:.88rem}
+.starbase-proof small{font:.58rem/1.6 var(--mono);letter-spacing:.08em;color:var(--dim);overflow-wrap:anywhere}
+@media(max-width:900px){.starbase-heading{display:block}.starbase-heading .hero-actions{margin-top:18px}.starbase-frame{height:70vh;min-height:460px}}
+@media(max-width:560px){.starbase-frame{height:64vh;min-height:400px}.starbase-proof{padding:14px}}

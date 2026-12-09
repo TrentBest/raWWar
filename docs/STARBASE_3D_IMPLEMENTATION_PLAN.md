@@ -124,7 +124,7 @@ Therefore the first 3D implementation task is a cross-repository contract and ba
 - No new package or public schema version family before a stable first release.
 - No new coordinate convention chosen only for the starbase sample.
 - No new renderer or physics implementation hidden inside raWWar.
-- No automatic repository creation, extraction, release, Pages deployment, or branch cleanup.
+- No automatic repository creation, extraction, package release, or branch cleanup. raWWar Pages deployment is explicitly authorized by the creator as of 2026-12-09 and publishes improvements from `development`.
 
 ## Evidence checklist
 
@@ -141,3 +141,12 @@ For every milestone, record:
 - known gaps and unsupported behaviours.
 
 A beautiful screenshot is useful evidence of appearance. It is not by itself evidence of navigation, persistence, Physics, live Renderer integration, or performance.
+
+
+## Pages showcase integration — 2026-12-09
+
+The first public entry now opens the Visualize-owned Starbase 01 WebGPU exterior survey inside raWWar Pages. The Pages workflow checks out the exact Visualize source revision `4f0ad4a7762b860459455416dbc45d52c9e88611` and copies only `samples/Starbase01/WebGpuRunner` into the published `starbase-survey/` route. raWWar does not fork the sample renderer or claim ownership of its GPU code.
+
+This improves the visitor's first contact with the starbase: a real depth-tested 3D structure, interactive perspective camera, procedural component geometry, and a replayable orbital-to-hangar camera previsualization are visible before entering the existing hangar journey. The page labels this as a standalone Visualize presentation exhibit and states the missing live raWWar snapshot, Renderer frame, Physics state, and interior integration explicitly.
+
+The next engineering step is not to duplicate this sample in raWWar. Visualize should extend the owned 3D scene/backend contracts toward an inhabitable hangar module and host-controlled observer; raWWar should then supply its authored hangar/Shuttle 07 identities through an agreed, tested snapshot contract. Physics and Renderer integration remain separate acceptance gates.

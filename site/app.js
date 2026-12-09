@@ -1,5 +1,5 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
-const views=["arrival","pilot","galaxy","factions","summons","soldier","world","archive","engineering","extremes"];
+const views=["starbase","arrival","pilot","galaxy","factions","summons","soldier","world","archive","engineering","extremes"];
 let cockpitEntered=false;
 function go(name){document.body.classList.toggle("immersive",name==="pilot"&&cockpitEntered);document.body.classList.toggle("preflight",name==="pilot"&&!cockpitEntered);views.forEach(v=>$("#view-"+v).classList.toggle("active",v===name));$$(".navitem").forEach(b=>b.classList.toggle("active",b.dataset.view===name));$("#crumb").textContent=name.toUpperCase().replaceAll("-"," ");$("#rail").classList.remove("open");window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
 $$("[data-view]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.view)));
