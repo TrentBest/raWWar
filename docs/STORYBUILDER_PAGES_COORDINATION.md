@@ -1,0 +1,98 @@
+# StoryBuilder Pages coordination — raWWar
+
+**Status:** Active coordination record; narrative authoring and runtime integration are separate work  
+**Owning repository:** raWWar  
+**Narrative coordinator:** StoryBuilder  
+**Implementation branch:** `development`  
+**Last checked source:** `a05d08304c37cb747a36e380bb05456f5a66a45c`
+
+## One-sentence role in the Workshop
+
+**raWWar is the inhabited-war Experience:** it gives the Workshop's systems a persistent military world in which people, organizations, logistics, vehicles, places, and consequential choices matter.
+
+raWWar owns the world meaning, authored identities, player role, local actors, interactions, campaign state, and Experience lifecycle. StoryBuilder owns the narrative records and continuity used to author the shared story; it does not own raWWar's runtime or game rules.
+
+## Visitor promise and navigation choice
+
+The primary visitor is a player or creator who wants to understand what it means to inhabit a soldier's life inside a living military system. The Pages destination should feel like entering a field station and then taking a place inside its world—not browsing a conventional product catalogue.
+
+- **Primary mode:** first-person exploration for the hangar / station environment.
+- **Domain-specific mode:** cockpit interaction during shuttle flight; do not force piloting into generic FPS movement.
+- **Secondary mode:** atlas, archive, and engineering panels for visitors who want strategic or technical context.
+- **Current control evidence:** desktop WASD movement intent, Pointer Lock mouse look with drag fallback, Escape release, and semantic interactable events are implemented in `site/userio.js`. The hangar's CSS scene transforms are presentation locomotion, not authoritative Physics or collision.
+- **Not yet claimed:** live MyVR device tracking, production body/hand rig, gamepad parity, live .NET host execution, or a persistent authoritative 3D world.
+
+## StoryBuilder record mapping
+
+The raWWar Pages story should be authored and reconciled against StoryBuilder's existing canonical workspace concepts rather than inventing a parallel narrative database.
+
+| raWWar story element | StoryBuilder concept | raWWar authority / current boundary |
+|---|---|---|
+| Starbase 01, hangar, dock, Shuttle 07, named people | Canonical `PlaceRecord` and character records | raWWar owns in-game identity and world semantics; current station name/layout remains provisional where marked |
+| Arrival, approach, blink, observer handoff, hangar encounter | Ordered Stage beats and scene records assigned to place IDs | `STARBASE_CINEMATIC_OPENING.md` is a candidate specification; the complete 3D sequence is not implemented |
+| Campaign events and consequential choices | Timeline events, campaign choices, event-to-beat provenance | raWWar owns game rules and authoritative outcomes; StoryBuilder records authored narrative and provenance |
+| Field reports, archive passages, sourcebook extracts | Manuscript passages and immutable book/publication editions | A written account is not itself proof that a runtime event occurred |
+| Concept art, cinematic frames, scene illustrations | Versioned visual asset records and page compositions | Asset provenance/review is distinct from runtime scene geometry or deployment |
+| Implementation claims and test evidence | Linked build record / source references, not fictional canon | raWWar CI, tests, and exact commits remain the authority for engineering status |
+
+The current StoryBuilder development README documents canonical places, ordered Stage beats, manuscript passages with beat/event provenance, campaign participant choices, visual-asset revisions, page compositions, and continuity tools. These are authoring capabilities, not evidence of a live raWWar ↔ StoryBuilder runtime connection. No direct runtime integration is claimed.
+
+## Opening composition
+
+The opening direction is a continuous arrival into a place:
+
+1. **Threshold — the orbital world:** establish planetary scale and reveal a station as a functional installation, not a logo backdrop.
+2. **Approach — the installation:** show a legible starbase silhouette, approach corridor, hangar-facing side, and navigation cues.
+3. **Resolve — the player:** settle on one authored arrival marker and a first-person observer pose.
+4. **Blink — the handoff:** close the view, switch observers against the same world revision, and reopen at the player's eyes.
+5. **Encounter — the hangar:** invite the visitor to look around, move, inspect the assigned shuttle, and discover the airlock interaction.
+6. **Departure — the cockpit:** boarding and pilot-seat actions remain distinct; the cockpit becomes a domain-specific control environment.
+7. **Consequence — the surface:** later connect departure and planetary approach to the same persistent world rather than swapping to a disconnected backdrop.
+
+The current arrival renderer is a procedural WebGL2 shader-based orbital/planetary-to-surface presentation. The current hangar and cabin use CSS scene transforms. The standalone Visualize Starbase 01 WebGPU sample is a separate proof. None of these currently forms a live raWWar-authored scene flowing through the full Renderer → Visualize pipeline.
+
+## Claim and evidence register
+
+| Claim | Classification | Evidence / limitation |
+|---|---|---|
+| Semantic desktop FPS input adapter exists | Implemented | `site/userio.js`; Pointer Lock, drag fallback, focus/visibility cleanup, and point-click/FPS separation |
+| Hangar and shuttle cabin are explorable Pages prototypes | Implemented, bounded | `site/hangar.js`, `site/ship-interior.js`; CSS presentation transforms, not authoritative movement |
+| Orbital arrival has a procedural GPU presentation path | Implemented, bounded | `site/planet-renderer.js`; WebGL2 shader scene, not a connected station world or production 3D runtime |
+| Starbase 01 has a standalone WebGPU exterior study | Implemented in Visualize, separate repository | [Visualize Starbase 01 sample](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/Starbase01/WebGpuRunner); not consumed by raWWar as a live Renderer frame |
+| MyVR is the intended primary embodied manifestation | Planned / architecture target | [First-person reality and platform contract](FIRST_PERSON_REALITY_AND_PLATFORM_CONTRACT.md); no live raWWar MyVR bridge |
+| Planet-to-hangar blink handoff | Planned | [Starbase cinematic opening](STARBASE_CINEMATIC_OPENING.md); stable world/observer handoff still requires the real scene path |
+| StoryBuilder runtime narrative integration | Planned | Authoring concepts are available; no runtime connector or shared live workspace is implemented |
+| Pages artifact and public deployment | Must be checked per run | A successful build does not authorize or prove deployment; manual deployment remains owner-controlled |
+
+## Shared experience acceptance checklist
+
+- [ ] Opening has Skip / Explore now and Replay.
+- [ ] Reduced-motion and keyboard paths are verified; no essential meaning depends on sound.
+- [ ] Navigation mode and active pointer capture are clearly explained.
+- [ ] FPS scene click captures look but does not also issue point-click movement.
+- [ ] Interactables remain keyboard reachable and have visible feedback.
+- [ ] Current status and exact source evidence are reachable from the experience.
+- [ ] Every cinematic visual is classified as live, simulated, illustrative, or fictional framing.
+- [ ] Starbase, hangar, shuttle, player, and arrival marker identities remain stable across the eventual handoff.
+- [ ] StoryBuilder-authored narrative facts retain provenance and do not become engineering evidence.
+- [ ] Pages artifact build, deployment authorization, public route, and runtime exercise are reported as separate states.
+
+## Next coordinated work
+
+1. Keep the real 3D vertical slice as the technical priority: authored hangar snapshot, stable IDs, actor-derived observer, docked Shuttle 07, and one airlock interaction.
+2. Ask the owning Renderer, Visualize, Physics, and host workstreams for contract confirmation; do not add parallel raWWar renderer/physics DTOs.
+3. Keep StoryBuilder's record focused on place identity, beat ordering, manuscript/event provenance, and reviewed visual assets. Reconcile narrative after raWWar confirms technical facts.
+4. Add an experience declaration only when its schema and validation contract are agreed; do not invent a competing manifest.
+5. Preserve Skip/Replay, reduced-motion, keyboard, touch, and silent paths as first-class acceptance gates.
+6. Revisit the page after the live scene proof exists; do not claim a full cinematic or production 3D world based on the current prototypes.
+
+## Coordination references
+
+- [StoryBuilder ecosystem narrative charter](https://github.com/TrentBest/StoryBuilder/blob/development/docs/ECOSYSTEM_NARRATIVE_CHARTER.md)
+- [StoryBuilder cinematic Pages contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/CINEMATIC_PAGES_EXPERIENCE_CONTRACT.md)
+- [StoryBuilder repository cinematic and navigation contract](https://github.com/TrentBest/StoryBuilder/blob/development/docs/REPOSITORY_CINEMATIC_AND_NAVIGATION_CONTRACT.md)
+- [StoryBuilder coordination index, issue #21](https://github.com/TrentBest/StoryBuilder/issues/21)
+- [raWWar first-person reality contract](FIRST_PERSON_REALITY_AND_PLATFORM_CONTRACT.md)
+- [raWWar Renderer / Visualize / Physics integration plan](RENDERER_VISUALIZE_PHYSICS_INTEGRATION.md)
+- [raWWar Starbase 3D implementation plan](STARBASE_3D_IMPLEMENTATION_PLAN.md)
+- [raWWar Starbase cinematic opening](STARBASE_CINEMATIC_OPENING.md)
