@@ -26,7 +26,7 @@
    return;
   }
   const surface=event.target.closest("[data-userio-world]");
-  if(!surface||ignored(event.target))return;
+  if(mode==="fps"||!surface||ignored(event.target))return;
   const bounds=surface.getBoundingClientRect();
   if(!bounds.width||!bounds.height)return;
   publish("player.move-to",{
@@ -84,6 +84,7 @@
  });
  document.addEventListener("pointerlockchange",()=>{
   if(document.pointerLockElement)pointer=null;
+  else if(mode==="fps")stopMovement();
  });
  const release=event=>{if(pointer&&pointer.id===event.pointerId)pointer=null;};
  document.addEventListener("pointerup",release);
