@@ -24,6 +24,7 @@ The Markdown files are the navigation layer for the Experience: start with the h
 - **Want the immersive player target:** [First-Person Reality and Platform Contract](FIRST_PERSON_REALITY_AND_PLATFORM_CONTRACT.md) — MyVR-first embodiment, desktop FPS parity, browser/WebGPU capability gates, and the real 3D observer pipeline.
 - **Want to inspect autonomous-development evidence:** [ADP CI evidence](ADP_CI_EVIDENCE.md) — exact run/attempt provenance, genuine contract TRX, artifact identities, and the independent CiAi trust boundary.
 - **Want the flagship Pages story handoff:** [StoryBuilder narrative request](requests/REQUEST-FROM-raWWar-StoryBuilder-FlagshipPagesExperience.md) — orbital arrival, station/hangar, shuttle, pilot handoff, and surface transition.
+- **Want the active StoryBuilder coordination record:** [StoryBuilder Pages coordination](STORYBUILDER_PAGES_COORDINATION.md) — maps raWWar's Pages story to canonical places, Stage beats, event/manuscript provenance, visual asset revisions, and verified implementation boundaries.
 - **Need to know what is unresolved:** [Open Questions](OPEN_QUESTIONS.md) and [TODO](../TODO.md).
 
 ## Documentation standard
