@@ -22,9 +22,8 @@ concurrency:
 
 jobs:
   deploy:
-    # Site pushes validate/queue the workflow but never publish automatically.
-    # A deployment requires an explicit workflow_dispatch action by a human.
-    if: github.event_name == 'workflow_dispatch'
+    # The creator authorized raWWar Pages improvements from development (2026-12-09).
+    # Site changes publish automatically; workflow_dispatch remains available for redeploys.
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
