@@ -10,6 +10,14 @@ Build raWWar as a coherent, persistent, galaxy-scale war universe that can be au
 
 Do not invent canon to make a pipeline pass. The Autonomous Development pipeline must preserve unknowns as explicit blockers, distinguish canon from candidates and experiments, and produce evidence-backed structured data plus human-readable visualizations. Continue sourcebook work only when it fills a demonstrated gap in the universe or simulation; do not resume broad catalogue expansion as the default activity. Keep the creator informed through concise progress updates.
 
+### Current Experience-production focus — immersive 3D raWWar
+
+raWWar is already a public, published repository. Do not treat this repository as private, blocked on a first-publication decision, or waiting for permission to become public. The active product objective is to turn raWWar into a genuinely inhabitable, high-quality 3D Experience. The current browser arrival uses a WebGL2 full-screen shader; the hangar and Shuttle 07 cabin still use CSS scene transforms for locomotion/presentation; the in-repository Soldier Field WebGPU lab is a separate soldier/research experiment, not the starbase. These are useful existing pieces, not the completed 3D world.
+
+The next substantive milestone is a real 3D hangar vertical slice that preserves the existing world/entity and interaction identities for the hangar, Shuttle 07 airlock, cabin, and pilot seat. Use the agreed Renderer → Visualize presentation path, Physics for supported authoritative motion/contact, and the host for composition and lifecycle. raWWar owns world meaning, authored entities, player experience, and interactions. Do not add a competing renderer, physics engine, coordinate convention, or speculative shared DTO in this repository. Coordinate provider work through explicit requests and executable acceptance evidence. StoryBuilder owns narrative continuity and page-story composition, not runtime engineering truth.
+
+Repository visibility/publication and Pages deployment are separate concerns. Do not recommend making raWWar public again. Do not deploy Pages, alter protected trust configuration, merge to `master`, or publish packages/releases without the applicable creator authorization.
+
 Before asking the creator to define a supposedly missing system, inspect the existing design corpus. The thirteen major factions and their hidden Empress-alignment spectrum are already established in `docs/GAME_DESIGN_DOCUMENT.md`; reconcile `docs/FACTIONS.md` and `docs/EMPIRE_HISTORY_AND_FACTION_ORIGINS.md` rather than inventing a new roster. The Earth-to-campaign historical framework already exists in `docs/HUMANITYS_LONG_HISTORY_AND_DISCOVERABLE_PAST.md` and `data/human-galactic-history.json`. These sources contain a mix of established direction and candidate history; preserve their declared status and provenance. The current war's cause and belligerents remain unresolved, but the faction count does not.
 
 ## Current branch and safety boundaries
@@ -18,7 +26,7 @@ Before asking the creator to define a supposedly missing system, inspect the exi
 - Long-term repository branch policy: exactly `master` and `development`.
 - The branch `integration/autonomous-development-pipeline` was observed alongside those two branches on 2026-11-23. It is a reconciliation candidate, **not approved for deletion**. Inspect ancestry and unique commits, report it as ready to delete only when proven safe, and wait for explicit approval before deleting.
 - Do not merge to `master`, publish packages, create releases, deploy, or dispatch privileged workflows without explicit authorization.
-- The current creator-directed priority is universe definition and campaign data, not further broad sourcebook expansion. This does not authorize destructive Git operations or protected release actions.
+- The current creator-directed product priority is the immersive 3D Experience described above; universe/campaign work remains essential domain content and must stay aligned with the experience. This does not authorize destructive Git operations or protected release actions.
 - Keep changes focused, validate them, and commit coherent increments to `development`.
 - Never overwrite concurrent development work: refresh the branch head and file SHA immediately before each write.
 - If the linked GitHub credential is unavailable or expires, stop writes and ask the creator to reconnect it. Never ask the creator to paste a token into chat.
@@ -29,7 +37,7 @@ Follow the canonical [FSM_COS Documentation Standard](https://github.com/TrentBe
 
 For world, history, faction, technology, and campaign claims, make status explicit: **canon / established**, **candidate / proposed**, **experiment / prototype**, **unresolved / open question**, **verified / tested**, or **planned**. Identify the authority that can establish canon, the domain owner responsible for implementation, and the evidence or provenance supporting each assertion. Distinguish designed setting rules from implemented simulation, source-checked behavior, executed tests, measured behavior, and published experience. Do not let a polished sourcebook, visual, or Pages scene silently promote a candidate into canon.
 
-The Pages experience should make raWWar's own defining promise and current playable/inspectable capability visible early, while retaining shared Workshop navigation and an obvious route to its sourcebooks, contracts, evidence, and next steps. StoryBuilder coordinates visitor continuity and reusable experience patterns; raWWar owns its world, mechanics, feature claims, and proof. Respect skip/replay, keyboard operation, captions/text equivalents, reduced motion, and a no-audio path. A built Pages artifact is not a published deployment; retain the manual deployment gate.
+The Pages experience should become a doorway into raWWar's own world, not merely a documentation portal: prioritize an authored cinematic arrival that hands off into the same navigable 3D environment, then expose diegetic exploration and inspectable engineering evidence. StoryBuilder coordinates visitor continuity and reusable experience patterns; raWWar owns its world, mechanics, feature claims, and proof. Respect skip/replay, keyboard operation, captions/text equivalents, reduced motion, and a no-audio path. Repository publication does not imply Pages deployment; keep deployment distinct and creator-authorized.
 
 ## Domain definition
 
