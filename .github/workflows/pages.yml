@@ -9,6 +9,8 @@ on:
       - "docs/images/soldier-field/**"
       - "docs/SOLDIER_RENDERING_ROADMAP.md"
       - ".github/workflows/pages.yml"
+      - "data/starbase-01.json"
+      - "tools/verify_starbase_visualize_mapping.mjs"
   workflow_dispatch:
 
 permissions:
@@ -31,6 +33,10 @@ jobs:
           ref: 4f0ad4a7762b860459455416dbc45d52c9e88611
           path: _visualize
           persist-credentials: false
+      - name: Verify raWWar identities against pinned Visualize geometry
+        run: |
+          node --test _visualize/samples/Starbase01/WebGpuRunner/starbase-geometry.test.mjs _visualize/samples/Starbase01/WebGpuRunner/starbase-arrival-camera.test.mjs
+          node tools/verify_starbase_visualize_mapping.mjs data/starbase-01.json _visualize/samples/Starbase01/WebGpuRunner/starbase-geometry.mjs site/index.html 4f0ad4a7762b860459455416dbc45d52c9e88611
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Assemble site and 3D exhibits

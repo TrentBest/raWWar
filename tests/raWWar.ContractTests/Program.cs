@@ -600,6 +600,48 @@ Check(imperialSummons.RootElement.GetProperty("validation")
     "Imperial Summons validation forbids silently invented canon");
 
 
+using var starbase = ReadData("starbase-01.json");
+var starbaseRoot = starbase.RootElement;
+Check(starbaseRoot.GetProperty("schemaVersion").GetString() == "raWWar.starbase-instance.v1",
+    "Starbase instance declares its versioned raWWar data contract");
+Check(starbaseRoot.GetProperty("id").GetString() == "station.starbase-01" &&
+      starbaseRoot.GetProperty("status").GetString() == "candidate-instance" &&
+      starbaseRoot.GetProperty("canonStatus").GetString() == "candidate-not-confirmed",
+    "Starbase 01 remains a candidate instance rather than promoted setting canon");
+Check(starbaseRoot.GetProperty("presentation").GetProperty("sourceRevision").GetString()
+        == "4f0ad4a7762b860459455416dbc45d52c9e88611" &&
+      starbaseRoot.GetProperty("presentation").GetProperty("sceneId").GetString() == "starbase-01.exterior",
+    "Starbase presentation provenance is pinned to the exact Visualize sample revision");
+Check(starbaseRoot.GetProperty("presentation").GetProperty("frameAuthority").GetString()!
+        .Contains("not adopted as the authoritative", StringComparison.Ordinal),
+    "Visualize sample coordinates are not silently adopted as raWWar or Physics world authority");
+var starbaseEntities = starbaseRoot.GetProperty("entities").EnumerateArray().ToArray();
+var starbaseEntityIds = starbaseEntities.Select(entity => entity.GetProperty("id").GetString()!).ToArray();
+Unique("Starbase entity", starbaseEntityIds);
+var starbaseEntitySet = starbaseEntityIds.ToHashSet(StringComparer.Ordinal);
+Check(starbaseEntities.All(entity => entity.GetProperty("parentId").ValueKind == System.Text.Json.JsonValueKind.Null ||
+      starbaseEntitySet.Contains(entity.GetProperty("parentId").GetString()!)),
+    "Starbase entity parent relationships resolve within the candidate instance");
+var starbaseComponentIds = starbaseEntities.SelectMany(entity =>
+    entity.GetProperty("presentationComponentIds").EnumerateArray().Select(component => component.GetString()!)).ToArray();
+Unique("Starbase presentation component mapping", starbaseComponentIds);
+Check(starbaseEntities.Single(entity => entity.GetProperty("id").GetString() == "station.hangar-bay-01")
+        .GetProperty("presentationComponentIds").EnumerateArray().Select(component => component.GetString())
+        .SequenceEqual(new[] { "hangar.primary", "hangar.door" }),
+    "The raWWar hangar identity maps only to the pinned sample's authored hangar components");
+Check(starbaseEntities.Single(entity => entity.GetProperty("id").GetString() == "ship.shuttle-07")
+        .GetProperty("status").GetString() == "existing-css-prototype-not-in-current-visualize-survey",
+    "Shuttle 07 remains visibly outside the current 3D survey rather than being falsely represented");
+var starbaseWorldSurfaces = starbaseRoot.GetProperty("worldSurfaces").EnumerateArray().ToArray();
+Check(starbaseWorldSurfaces.Select(surface => surface.GetProperty("id").GetString())
+        .ToHashSet(StringComparer.Ordinal).SetEquals(new[] { "station.hangar-bay-01", "ship.shuttle-07.interior" }),
+    "Starbase mapping preserves the existing hangar and Shuttle 07 cabin world-surface identities");
+var starbaseInteractions = starbaseRoot.GetProperty("interactionTargets").EnumerateArray().ToArray();
+Check(starbaseInteractions.Select(target => target.GetProperty("id").GetString())
+        .ToHashSet(StringComparer.Ordinal).SetEquals(new[] { "station.shuttle-07.airlock", "ship.shuttle-07.pilot-seat" }) &&
+      starbaseInteractions.All(target => starbaseEntitySet.Contains(target.GetProperty("parentId").GetString()!)),
+    "Starbase mapping preserves both existing semantic interaction targets and their entity parents");
+
 var resourceIds = Ids(resources, "resources").ToHashSet(StringComparer.Ordinal);
 var technologyIds = Ids(technologies, "technologies").ToHashSet(StringComparer.Ordinal);
 var vehicleIds = Ids(vehicles, "vehicles").ToHashSet(StringComparer.Ordinal);

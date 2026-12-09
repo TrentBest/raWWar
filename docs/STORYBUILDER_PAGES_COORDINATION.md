@@ -34,7 +34,7 @@ The raWWar Pages story should be authored and reconciled against StoryBuilder's 
 
 | raWWar story element | StoryBuilder concept | raWWar authority / current boundary |
 |---|---|---|
-| Starbase 01, hangar, dock, Shuttle 07, named people | Canonical `PlaceRecord` and character records | raWWar owns in-game identity and world semantics; current station name/layout remains provisional where marked |
+| Starbase 01, hangar, dock, Shuttle 07, named people | Canonical `PlaceRecord` and character records | raWWar owns in-game identity and world semantics; `data/starbase-01.json` is a candidate instance/identity graph, not canon promotion. Its Visualize component mapping is pinned and executable-tested; current station name/layout remains provisional where marked |
 | Arrival, approach, blink, observer handoff, hangar encounter | Ordered Stage beats and scene records assigned to place IDs | `STARBASE_CINEMATIC_OPENING.md` is a candidate specification; the complete 3D sequence is not implemented |
 | Campaign events and consequential choices | Timeline events, campaign choices, event-to-beat provenance | raWWar owns game rules and authoritative outcomes; StoryBuilder records authored narrative and provenance |
 | Field reports, archive passages, sourcebook extracts | Manuscript passages and immutable book/publication editions | A written account is not itself proof that a runtime event occurred |

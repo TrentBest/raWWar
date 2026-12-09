@@ -150,3 +150,17 @@ The first public entry now opens the Visualize-owned Starbase 01 WebGPU exterior
 This improves the visitor's first contact with the starbase: a real depth-tested 3D structure, interactive perspective camera, procedural component geometry, and a replayable orbital-to-hangar camera previsualization are visible before entering the existing hangar journey. The page labels this as a standalone Visualize presentation exhibit and states the missing live raWWar snapshot, Renderer frame, Physics state, and interior integration explicitly.
 
 The next engineering step is not to duplicate this sample in raWWar. Visualize should extend the owned 3D scene/backend contracts toward an inhabitable hangar module and host-controlled observer; raWWar should then supply its authored hangar/Shuttle 07 identities through an agreed, tested snapshot contract. Physics and Renderer integration remain separate acceptance gates.
+
+
+## raWWar-owned instance identity and executable sample mapping — 2026-12-09
+
+`data/starbase-01.json` is the candidate raWWar instance record. It owns the semantic station/hangar/docking/shuttle identities and preserves the already-used Pages/UserIO identities for the hangar, Shuttle 07 cabin, airlock, and pilot seat. The name remains candidate rather than established canon. Visualize component IDs are presentation references only; they are not world entity IDs, physical state, or authority to move an entity.
+
+The Pages build now runs the pinned Visualize geometry and arrival-camera tests, then executes `tools/verify_starbase_visualize_mapping.mjs`. That check imports the exact pinned `buildStarbaseGeometry()` module and verifies:
+
+- source revision, scene identity, coordinate-space identity, and declared sample axes;
+- every mapped component exists in the real generated geometry and no component is mapped to multiple raWWar entities;
+- parent references resolve within the raWWar candidate instance;
+- the existing hangar/cabin world surfaces and airlock/pilot-seat semantic targets remain present in Pages markup.
+
+This is a consumer-side, source-linked identity/presentation contract test. It does **not** convert the Visualize sample frame into raWWar/Physics world authority, create a live Renderer frame, or claim authoritative Physics, persistence, docking, or interior locomotion. The Visualize issue [#58](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/58) tracks the provider-owned next slice: 3D hangar geometry and a host-controlled observer.

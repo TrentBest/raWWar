@@ -1,0 +1,294 @@
+{
+  "schemaVersion": "raWWar.starbase-instance.v1",
+  "id": "station.starbase-01",
+  "name": "Starbase 01",
+  "status": "candidate-instance",
+  "canonStatus": "candidate-not-confirmed",
+  "purpose": "A bounded orbital installation instance for developing the station-to-surface Experience.",
+  "authority": {
+    "worldMeaning": "raWWar",
+    "gpuPresentation": "TheSingularityWorkshop.Visualize",
+    "observerPolicy": "TheSingularityWorkshop.Renderer",
+    "physicalState": "TheSingularityWorkshop.Physics",
+    "narrativeContinuity": "StoryBuilder"
+  },
+  "presentation": {
+    "repository": "TrentBest/TheSingularityWorkshop.Visualize",
+    "sourceRevision": "4f0ad4a7762b860459455416dbc45d52c9e88611",
+    "samplePath": "samples/Starbase01/WebGpuRunner",
+    "sceneId": "starbase-01.exterior",
+    "coordinateSpaceId": "starbase-01.world",
+    "coordinateSystem": {
+      "handedness": "right",
+      "units": "metres",
+      "right": "+X",
+      "up": "+Y",
+      "forward": "+Z"
+    },
+    "frameAuthority": "visualize-sample-only; not adopted as the authoritative raWWar or Physics world frame",
+    "geometryStatus": "deterministic-procedural-static-presentation-blockout"
+  },
+  "entities": [
+    {
+      "id": "station.starbase-01",
+      "kind": "orbital-installation",
+      "parentId": null,
+      "status": "candidate-instance-root",
+      "presentationComponentIds": []
+    },
+    {
+      "status": "candidate-authored-static",
+      "id": "station.starbase-01.habitat-ring",
+      "kind": "habitat-ring",
+      "parentId": "station.starbase-01",
+      "presentationComponentIds": [
+        "habitat.rotating-ring",
+        "ring.spoke.0",
+        "ring.spoke.0.upper",
+        "ring.spoke.0.lower",
+        "ring.spoke.1",
+        "ring.spoke.1.upper",
+        "ring.spoke.1.lower",
+        "ring.spoke.2",
+        "ring.spoke.2.upper",
+        "ring.spoke.2.lower",
+        "ring.spoke.3",
+        "ring.spoke.3.upper",
+        "ring.spoke.3.lower"
+      ]
+    },
+    {
+      "status": "candidate-authored-static",
+      "id": "station.starbase-01.service-spine",
+      "kind": "service-spine",
+      "parentId": "station.starbase-01",
+      "presentationComponentIds": [
+        "central.service-spine",
+        "upper.hub",
+        "lower.hub",
+        "comms.mast",
+        "comms.dish.support",
+        "comms.dish"
+      ]
+    },
+    {
+      "status": "candidate-authored-static",
+      "id": "station.starbase-01.docking-berth-01",
+      "kind": "docking-berth",
+      "parentId": "station.starbase-01",
+      "presentationComponentIds": [
+        "dock.0.arm",
+        "dock.0.collar",
+        "dock.0.berth",
+        "dock.0.beacon"
+      ]
+    },
+    {
+      "status": "candidate-authored-static",
+      "id": "station.starbase-01.docking-berth-02",
+      "kind": "docking-berth",
+      "parentId": "station.starbase-01",
+      "presentationComponentIds": [
+        "dock.1.arm",
+        "dock.1.collar",
+        "dock.1.berth",
+        "dock.1.beacon"
+      ]
+    },
+    {
+      "status": "candidate-authored-static",
+      "id": "station.starbase-01.docking-berth-03",
+      "kind": "docking-berth",
+      "parentId": "station.starbase-01",
+      "presentationComponentIds": [
+        "dock.2.arm",
+        "dock.2.collar",
+        "dock.2.berth",
+        "dock.2.beacon"
+      ]
+    },
+    {
+      "status": "candidate-authored-static",
+      "id": "station.starbase-01.docking-berth-04",
+      "kind": "docking-berth",
+      "parentId": "station.starbase-01",
+      "presentationComponentIds": [
+        "dock.3.arm",
+        "dock.3.collar",
+        "dock.3.berth",
+        "dock.3.beacon"
+      ]
+    },
+    {
+      "status": "candidate-authored-static",
+      "id": "station.hangar-bay-01",
+      "kind": "hangar-bay",
+      "parentId": "station.starbase-01",
+      "presentationComponentIds": [
+        "hangar.primary",
+        "hangar.door"
+      ]
+    },
+    {
+      "status": "candidate-authored-static",
+      "id": "station.starbase-01.industrial-module-port",
+      "kind": "industrial-module",
+      "parentId": "station.starbase-01",
+      "presentationComponentIds": [
+        "industrial.module.port"
+      ]
+    },
+    {
+      "status": "candidate-authored-static",
+      "id": "station.starbase-01.industrial-module-starboard",
+      "kind": "industrial-module",
+      "parentId": "station.starbase-01",
+      "presentationComponentIds": [
+        "industrial.module.starboard"
+      ]
+    },
+    {
+      "status": "candidate-authored-static",
+      "id": "station.starbase-01.solar-wing-port",
+      "kind": "solar-wing",
+      "parentId": "station.starbase-01",
+      "presentationComponentIds": [
+        "solar.port.boom",
+        "solar.port.array",
+        "solar.port.array.rib.1",
+        "solar.port.array.rib.2",
+        "solar.port.array.rib.3",
+        "solar.port.array.rib.4",
+        "solar.port.array.rib.5",
+        "solar.port.array.rib.6",
+        "solar.port.array.rib.7",
+        "solar.port.array.rib.8",
+        "solar.port.array.rib.9"
+      ]
+    },
+    {
+      "status": "candidate-authored-static",
+      "id": "station.starbase-01.solar-wing-starboard",
+      "kind": "solar-wing",
+      "parentId": "station.starbase-01",
+      "presentationComponentIds": [
+        "solar.starboard.boom",
+        "solar.starboard.array",
+        "solar.starboard.array.rib.1",
+        "solar.starboard.array.rib.2",
+        "solar.starboard.array.rib.3",
+        "solar.starboard.array.rib.4",
+        "solar.starboard.array.rib.5",
+        "solar.starboard.array.rib.6",
+        "solar.starboard.array.rib.7",
+        "solar.starboard.array.rib.8",
+        "solar.starboard.array.rib.9"
+      ]
+    },
+    {
+      "status": "candidate-authored-static",
+      "id": "station.starbase-01.navigation-lights",
+      "kind": "navigation-light-system",
+      "parentId": "station.starbase-01",
+      "presentationComponentIds": [
+        "ring.light.0",
+        "ring.light.1",
+        "ring.light.2",
+        "ring.light.3",
+        "ring.light.4",
+        "ring.light.5",
+        "ring.light.6",
+        "ring.light.7",
+        "ring.light.8",
+        "ring.light.9",
+        "ring.light.10",
+        "ring.light.11",
+        "ring.light.12",
+        "ring.light.13",
+        "ring.light.14",
+        "ring.light.15",
+        "ring.light.16",
+        "ring.light.17",
+        "ring.light.18",
+        "ring.light.19",
+        "ring.light.20",
+        "ring.light.21",
+        "ring.light.22",
+        "ring.light.23",
+        "ring.light.24",
+        "ring.light.25",
+        "ring.light.26",
+        "ring.light.27",
+        "ring.light.28",
+        "ring.light.29",
+        "ring.light.30",
+        "ring.light.31",
+        "ring.light.32",
+        "ring.light.33",
+        "ring.light.34",
+        "ring.light.35",
+        "ring.light.36",
+        "ring.light.37",
+        "ring.light.38",
+        "ring.light.39",
+        "ring.light.40",
+        "ring.light.41",
+        "ring.light.42",
+        "ring.light.43",
+        "ring.light.44",
+        "ring.light.45",
+        "ring.light.46",
+        "ring.light.47"
+      ]
+    },
+    {
+      "status": "existing-css-prototype-not-in-current-visualize-survey",
+      "id": "ship.shuttle-07",
+      "kind": "spacecraft",
+      "parentId": "station.hangar-bay-01",
+      "presentationComponentIds": []
+    },
+    {
+      "status": "existing-css-prototype-not-in-current-visualize-survey",
+      "id": "ship.shuttle-07.cabin",
+      "kind": "spacecraft-interior",
+      "parentId": "ship.shuttle-07",
+      "presentationComponentIds": []
+    }
+  ],
+  "worldSurfaces": [
+    {
+      "id": "station.hangar-bay-01",
+      "kind": "hangar-world",
+      "status": "existing-css-prototype"
+    },
+    {
+      "id": "ship.shuttle-07.interior",
+      "kind": "shuttle-interior-world",
+      "status": "existing-css-prototype"
+    }
+  ],
+  "interactionTargets": [
+    {
+      "id": "station.shuttle-07.airlock",
+      "parentId": "ship.shuttle-07",
+      "verb": "board",
+      "status": "existing-semantic-userio-target"
+    },
+    {
+      "id": "ship.shuttle-07.pilot-seat",
+      "parentId": "ship.shuttle-07.cabin",
+      "verb": "sit",
+      "status": "existing-semantic-userio-target"
+    }
+  ],
+  "validation": {
+    "candidateNamesMustNotBePromotedToCanon": true,
+    "presentationComponentsAreNotWorldEntityIds": true,
+    "sampleCoordinateFrameIsNotAuthoritativeWorldFrame": true,
+    "geometryDoesNotImplyPhysicsOrPersistence": true,
+    "requireUniqueEntityIdsAndResolvableParents": true,
+    "requireMappedComponentsToExistInPinnedVisualizeRevision": true,
+    "requireWorldSurfacesAndInteractionTargetsToMatchPagesMarkup": true
+  }
+}
