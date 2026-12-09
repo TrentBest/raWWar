@@ -361,3 +361,15 @@ Start by reading this file, then inspect the actual current GitHub state (branch
 - Integration ownership remains strict: raWWar owns world meaning and authored content; Renderer owns observer-relative frame policy; Visualize owns 3D presentation execution; Physics owns authoritative supported motion/contact; host owns composition/lifecycle; StoryBuilder owns narrative continuity and Pages story composition.
 - The CSS prototype remains a fallback until the real scene matches its interaction contract. Do not claim it is 3D, physics-backed, persistent, or MyVR-integrated. Do not duplicate provider implementations or invent cross-repository DTOs.
 - Repository visibility is not a blocker. Pages setup/deployment is separate and remains creator-controlled. No publication or privacy change is requested or needed for this work.
+
+
+## Starbase 01 Pages deployment checkpoint — 2026-12-09
+
+- **Live Experience:** [https://trentbest.github.io/raWWar/](https://trentbest.github.io/raWWar/)
+- **Deployed source:** `development` commit [`17b290156d1c6813efcd846808af2aeeaebdc8d7`](https://github.com/TrentBest/raWWar/commit/17b290156d1c6813efcd846808af2aeeaebdc8d7).
+- **Pages deployment:** [run 48253794651](https://github.com/TrentBest/raWWar/actions/runs/48253794651) — build artifact and deployment both succeeded.
+- **Cross-repository visual verification:** the Pages build ran the pinned Visualize geometry and arrival-camera tests, then verified the raWWar manifest against the actual Visualize geometry: 15 raWWar entities, 109 unique presentation components, 2 existing world surfaces, and 2 semantic interaction targets. All passed.
+- **raWWar implementation verification:** [build/contract run 48253794739](https://github.com/TrentBest/raWWar/actions/runs/48253794739) passed, including the executable contract suite (531/531).
+- **Pages reliability:** upload and deploy now run in separate jobs. This avoids the upstream `actions/deploy-pages` artifact-visibility race documented in [actions/deploy-pages #451](https://github.com/actions/deploy-pages/issues/451); rerunning a failed same-job upload/deploy can create duplicate named artifacts.
+- **CiAi exact-commit observer:** [run 48253794747](https://github.com/TrentBest/raWWar/actions/runs/48253794747) failed closed with `workflow-definition.content-mismatch`. Approved protected revision remains `4abb6b403a2cda30f0cfc47a8e8ce793e50ba843`; no trust approval was changed.
+- **Sith Policy:** [run 48253794802](https://github.com/TrentBest/raWWar/actions/runs/48253794802) failed because the branch inventory remains `adp/rawwar-diagnostic-evidence-bridge`, `adp/rawwar-trusted-build-evidence`, `development`, `integration/autonomous-development-pipeline`, and `master`. No branch was deleted; branch cleanup remains creator-controlled.

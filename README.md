@@ -13,6 +13,8 @@
 ![raWWar — The war is alive](docs/images/rawwar-hero.svg)
 
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/raWWar/actions/workflows/sith-policy.yml)
+**Live Experience:** [Enter raWWar — Starbase 01 orbital survey](https://trentbest.github.io/raWWar/) · [Latest Pages deployment evidence](https://github.com/TrentBest/raWWar/actions/runs/48253794651)
+
 **Explore:** [Gallery](docs/GALLERY.md) · [Operation Sith branch reconciliation](docs/OPERATION_SITH_BRANCH_RECONCILIATION.md)
 
 **Choose your depth:** [Command headquarters and living base](docs/COMMANDER_HEADQUARTERS_AND_LIVING_BASE.md) · [Galactic history on screen and in the archives](docs/GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md) · [Enter the world](docs/FLAGSHIP_EXPERIENCE_STORY.md#1-enter-a-world-that-does-not-wait-for-you) · [Meet the soldier](docs/FLAGSHIP_EXPERIENCE_STORY.md#2-the-soldier-is-the-star) · [Understand the machinery](docs/FLAGSHIP_EXPERIENCE_STORY.md#3-make-the-world-legible-as-a-system) · [Inspect the evidence](docs/FLAGSHIP_EXPERIENCE_STORY.md#4-let-the-visuals-point-to-real-experiments) · [ADP CI evidence](docs/ADP_CI_EVIDENCE.md) · [First-person reality and platform contract](docs/FIRST_PERSON_REALITY_AND_PLATFORM_CONTRACT.md) · [StoryBuilder Pages coordination](docs/STORYBUILDER_PAGES_COORDINATION.md)
@@ -23,7 +25,7 @@ The documentation is part of that demonstration. **SVGs make the world tangible;
 
 We will keep the evidence honest: concept art communicates intent, explanatory SVGs communicate structure, experiments prove only their measured scope, and examples prove only the behavior they actually execute. None is mislabeled as a finished playable game or end-to-end host launch.
 
-**Current truth:** raWWar's design and supporting technology are actively being built and verified. A complete playable slice and end-to-end AnyApp host launch have not yet been delivered. The goal is to make the vision convincing now while making the path to implementation clear. Follow the connected [Flagship Experience Story](docs/FLAGSHIP_EXPERIENCE_STORY.md) for a guided visual narrative from the living world to the soldier, architecture, and current evidence.
+**Current truth:** raWWar's design and supporting technology are actively being built and verified. The published Pages Experience now opens with a real Visualize-owned WebGPU Starbase 01 exterior survey; the hangar and Shuttle 07 cabin remain CSS presentation prototypes while the real 3D interior and end-to-end AnyApp host path are developed. A complete playable slice has not yet been delivered. The goal is to make the vision convincing now while making the path to implementation clear. Follow the connected [Flagship Experience Story](docs/FLAGSHIP_EXPERIENCE_STORY.md) for a guided visual narrative from the living world to the soldier, architecture, and current evidence.
 
 ## 🟦 01 What
 
