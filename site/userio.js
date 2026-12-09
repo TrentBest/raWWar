@@ -51,29 +51,52 @@
   activeDirections.delete(direction);
   publish("player.move",{direction,phase:"stop"},"keyboard");
  });
+ // Prefer pointer lock for a conventional desktop FPS camera. If the browser
+ // denies it or does not implement it, retain click-and-drag look as a fallback.
+ const releaseLookCapture=()=>{
+  pointer=null;
+  if(document.pointerLockElement&&typeof document.exitPointerLock==="function")document.exitPointerLock();
+ };
  document.addEventListener("pointerdown",event=>{
   if(mode!=="fps")return;
   const surface=event.target.closest("[data-userio-look]");
   if(!surface||event.button!==0||ignored(event.target))return;
   pointer={id:event.pointerId,x:event.clientX,y:event.clientY,surface};
+  if(typeof surface.requestPointerLock==="function"){
+   try{
+    const request=surface.requestPointerLock();
+    if(request&&typeof request.catch==="function")request.catch(()=>{});
+   }catch{/* Drag-to-look remains available when capture is unavailable. */}
+  }
  });
  document.addEventListener("pointermove",event=>{
-  if(!pointer||pointer.id!==event.pointerId||mode!=="fps")return;
+  if(mode!=="fps")return;
+  if(document.pointerLockElement){
+   const surface=document.pointerLockElement;
+   const dx=event.movementX||0,dy=event.movementY||0;
+   if(dx||dy)publish("player.look",{deltaX:dx,deltaY:dy,surfaceId:surface.dataset.userioLook||null,captured:true},"mouse");
+   return;
+  }
+  if(!pointer||pointer.id!==event.pointerId)return;
   const dx=event.clientX-pointer.x,dy=event.clientY-pointer.y;
   pointer.x=event.clientX;pointer.y=event.clientY;
-  if(dx||dy)publish("player.look",{deltaX:dx,deltaY:dy,surfaceId:pointer.surface.dataset.userioLook},"mouse");
+  if(dx||dy)publish("player.look",{deltaX:dx,deltaY:dy,surfaceId:pointer.surface.dataset.userioLook,captured:false},"mouse");
+ });
+ document.addEventListener("pointerlockchange",()=>{
+  if(document.pointerLockElement)pointer=null;
  });
  const release=event=>{if(pointer&&pointer.id===event.pointerId)pointer=null;};
  document.addEventListener("pointerup",release);
  document.addEventListener("pointercancel",release);
- window.addEventListener("blur",()=>{stopMovement();pointer=null;});
- document.addEventListener("visibilitychange",()=>{if(document.hidden){stopMovement();pointer=null;}});
+ window.addEventListener("blur",()=>{stopMovement();releaseLookCapture();});
+ document.addEventListener("visibilitychange",()=>{if(document.hidden){stopMovement();releaseLookCapture();}});
  window.raWWarUserIO=Object.freeze({
   eventName:intentEvent,
   get mode(){return mode;},
+  get lookCaptured(){return !!document.pointerLockElement;},
   setMode(next){
    if(!["point-click","fps","myvr"].includes(next))throw new RangeError("Unsupported input mode.");
-   if(next!==mode){stopMovement();pointer=null;mode=next;}
+   if(next!==mode){stopMovement();releaseLookCapture();mode=next;}
    return mode;
   },
   publish,
