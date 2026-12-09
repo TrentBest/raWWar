@@ -25,7 +25,7 @@ Before asking the creator to define a supposedly missing system, inspect the exi
 - Work on `development`.
 - Long-term repository branch policy: exactly `master` and `development`.
 - The branch `integration/autonomous-development-pipeline` was observed alongside those two branches on 2026-11-23. It is a reconciliation candidate, **not approved for deletion**. Inspect ancestry and unique commits, report it as ready to delete only when proven safe, and wait for explicit approval before deleting.
-- Do not merge to `master`, publish packages, create releases, deploy, or dispatch privileged workflows without explicit authorization.
+- Do not merge to `master`, publish packages, create releases, or dispatch privileged workflows without explicit authorization. raWWar Pages deployments from `development` are explicitly authorized; other deployment targets still require authorization.
 - The current creator-directed product priority is the immersive 3D Experience described above; universe/campaign work remains essential domain content and must stay aligned with the experience. This does not authorize destructive Git operations or protected release actions.
 - Keep changes focused, validate them, and commit coherent increments to `development`.
 - Never overwrite concurrent development work: refresh the branch head and file SHA immediately before each write.
