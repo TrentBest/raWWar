@@ -14,7 +14,7 @@ raWWar owns the world meaning, authored identities, player role, local actors, i
 
 ## Visitor promise and navigation choice
 
-The current Pages opening begins with the Visualize-owned Starbase 01 WebGPU exterior survey, pinned to Visualize revision `4f0ad4a7762b860459455416dbc45d52c9e88611`. The visitor can play the orbital arrival previsualization and orbit/approach the actual procedural 3D geometry, then enter raWWar's existing hangar and Shuttle 07 journey. The survey is a standalone presentation proof—not a live raWWar world snapshot, Physics simulation, or complete Renderer-to-Visualize integration. The following hangar/cabin CSS scenes remain explicitly labelled prototypes until the real 3D interior replaces them.
+The current Pages opening begins with the Visualize-owned Starbase 01 WebGPU exterior survey, pinned to Visualize revision `4f0ad4a7762b860459455416dbc45d52c9e88611`. The visitor can play the orbital arrival previsualization and orbit/approach the actual procedural 3D geometry, then enter raWWar's existing hangar and Shuttle 07 journey. The survey is a standalone presentation proof—not a live raWWar world snapshot, Physics simulation, or complete Renderer-to-Visualize integration. The following hangar/cabin CSS scenes remain explicitly labelled prototypes until the real 3D interior replaces them. The opening now also contains a replayable continuity console fed by a JSON trace generated from the actual raWWar `StarbaseArrivalSequence` C# example. It demonstrates the domain handoff gate and stale-input rejection; it is explicitly not a live host session or 3D interior integration.
 
 raWWar's creator has explicitly authorized Pages improvements and deployments from `development` as of 2026-12-09. This is a raWWar-specific deployment authorization; it does not alter the separate package-release, `master`, trust, or branch-governance boundaries.
 
@@ -35,7 +35,7 @@ The raWWar Pages story should be authored and reconciled against StoryBuilder's 
 | raWWar story element | StoryBuilder concept | raWWar authority / current boundary |
 |---|---|---|
 | Starbase 01, hangar, dock, Shuttle 07, named people | Canonical `PlaceRecord` and character records | raWWar owns in-game identity and world semantics; `data/starbase-01.json` is a candidate instance/identity graph, not canon promotion. Its Visualize component mapping is pinned and executable-tested; current station name/layout remains provisional where marked |
-| Arrival, approach, blink, observer handoff, hangar encounter | Ordered Stage beats and scene records assigned to place IDs | `STARBASE_CINEMATIC_OPENING.md` is a candidate specification; the complete 3D sequence is not implemented |
+| Arrival, approach, blink, observer handoff, hangar encounter | Ordered Stage beats and scene records assigned to place IDs | `STARBASE_CINEMATIC_OPENING.md` remains candidate story specification; raWWar now has an executable domain handoff gate and a Pages trace, but the complete 3D sequence/host integration is not implemented |
 | Campaign events and consequential choices | Timeline events, campaign choices, event-to-beat provenance | raWWar owns game rules and authoritative outcomes; StoryBuilder records authored narrative and provenance |
 | Field reports, archive passages, sourcebook extracts | Manuscript passages and immutable book/publication editions | A written account is not itself proof that a runtime event occurred |
 | Concept art, cinematic frames, scene illustrations | Versioned visual asset records and page compositions | Asset provenance/review is distinct from runtime scene geometry or deployment |
@@ -66,7 +66,7 @@ The current arrival renderer is a procedural WebGL2 shader-based orbital/planeta
 | Orbital arrival has a procedural GPU presentation path | Implemented, bounded | `site/planet-renderer.js`; WebGL2 shader scene, not a connected station world or production 3D runtime |
 | Starbase 01 has a standalone WebGPU exterior study | Implemented in Visualize, separate repository | [Visualize Starbase 01 sample](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/tree/development/samples/Starbase01/WebGpuRunner); not consumed by raWWar as a live Renderer frame |
 | MyVR is the intended primary embodied manifestation | Planned / architecture target | [First-person reality and platform contract](FIRST_PERSON_REALITY_AND_PLATFORM_CONTRACT.md); no live raWWar MyVR bridge |
-| Planet-to-hangar blink handoff | Planned | [Starbase cinematic opening](STARBASE_CINEMATIC_OPENING.md); stable world/observer handoff still requires the real scene path |
+| Planet-to-hangar blink handoff | Domain transition gate implemented; live host/render path planned | [Starbase cinematic opening](STARBASE_CINEMATIC_OPENING.md); C# contract enforces continuity and input gates, but the real 3D scene path is still required |
 | StoryBuilder runtime narrative integration | Planned | Authoring concepts are available; no runtime connector or shared live workspace is implemented |
 | Pages artifact and public deployment | Must be checked per run | A successful build does not authorize or prove deployment; manual deployment remains owner-controlled |
 
