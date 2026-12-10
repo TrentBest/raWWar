@@ -102,3 +102,12 @@ The current arrival renderer is a procedural WebGL2 shader-based orbital/planeta
 - [raWWar Renderer / Visualize / Physics integration plan](RENDERER_VISUALIZE_PHYSICS_INTEGRATION.md)
 - [raWWar Starbase 3D implementation plan](STARBASE_3D_IMPLEMENTATION_PLAN.md)
 - [raWWar Starbase cinematic opening](STARBASE_CINEMATIC_OPENING.md)
+
+
+## StoryBuilder owner handoff — 2026-12-10
+
+The current destination refresh was posted to [StoryBuilder issue #26](https://github.com/TrentBest/StoryBuilder/issues/26) (comment [#7576835129](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7576835129)). The request is to update StoryBuilder's existing raWWar roster entry—not create a competing destination definition—with the Starbase 01 orbital arrival, hangar, Shuttle 07 cockpit/flight, planetary approach, and field-operations journey. It records the cockpit as a domain-specific navigation mode and keeps the destination in progress/candidate status until the 3D interior and runtime seams are proven.
+
+At the time of handoff, raWWar `development` head `346936e2548ccf10f3b13bae7307cfb71c7dba8b` passed build/browser/contract validation ([run #48457224014](https://github.com/TrentBest/raWWar/actions/runs/48457224014)). Pages deployment [run #48456709033](https://github.com/TrentBest/raWWar/actions/runs/48456709033) published source `9cdb21cf6554419b8ef38d28cdf86b75f3212560`; the four commits since that source are documentation-only. Public-route observation and live runtime exercise remain unverified.
+
+The current critical implementation dependency remains a provider-owned navigable 3D interior/observer path. raWWar will not duplicate Renderer or Visualize. The CSS hangar/cabin are still prototypes, the WebGPU exterior remains a standalone Visualize presentation proof, and the C# arrival trace remains a deterministic domain example—not a live host/Physics session.
