@@ -21,7 +21,7 @@
 - Do **not** merge PRs or publish NuGet packages without explicit creator approval. A GitHub token is permission to continue engineering, not permission to merge or publish.
 - Keep changes reviewable and explain what changed, why, how it was verified, and what remains.
 
-## Current state (verified 2026-12-08)
+## Current state (verified 2026-12-10)
 
 ### Creator direction recorded — 2026-12-08
 
@@ -363,6 +363,14 @@ Start by reading this file, then inspect the actual current GitHub state (branch
 - The CSS prototype remains a fallback until the real scene matches its interaction contract. Do not claim it is 3D, physics-backed, persistent, or MyVR-integrated. Do not duplicate provider implementations or invent cross-repository DTOs.
 - Repository visibility is not a blocker. Pages setup/deployment is separate and remains creator-controlled. No publication or privacy change is requested or needed for this work.
 
+
+## Exact-head verification — Starbase arrival handoff gate (2026-12-10)
+
+- Source head: `ff12e90abf61d9f78576e5bedde0e8985fa486bd` on `development`.
+- Build and contract checks passed: [run 48447673121](https://github.com/TrentBest/raWWar/actions/runs/48447673121). The .NET 10 Release solution build completed with **0 warnings / 0 errors**; the executable suite passed **554/554** checks. The new Starbase arrival handoff checks ran in this suite. Local package-content validation, event-frame reference verification, existing Soldier Field tests, and both checked-in examples also passed.
+- The exact-commit CiAi observer is still running at [run 48447673183](https://github.com/TrentBest/raWWar/actions/runs/48447673183); do not report it green until it completes. Sith Policy failed at [run 48447673128](https://github.com/TrentBest/raWWar/actions/runs/48447673128) because the repository still has noncanonical branches; no branch was deleted or rewritten.
+- The Pages artifact was not rebuilt or redeployed for this code/docs-only increment. The existing live Pages deployment remains the previously verified Visualize Starbase 01 exterior survey; the new C# gate is not yet connected to the live browser scene or a host.
+- The published `master` tree was checked after a branch-targeting mistake: three development-only documentation files were accidentally added there, then removed to restore their absence from the current `master` tree. No package or release was published, no PR was merged, and no history rewrite was performed. The accidental commits remain in branch history; all intended implementation and documentation changes are on `development`.
 
 ## Starbase 01 Pages deployment checkpoint — 2026-12-09
 
