@@ -143,6 +143,12 @@ For every milestone, record:
 A beautiful screenshot is useful evidence of appearance. It is not by itself evidence of navigation, persistence, Physics, live Renderer integration, or performance.
 
 
+## Executable arrival handoff gate — 2026-12-10
+
+raWWar now has a domain-owned [`StarbaseArrivalSequence`](../src/raWWar/Places/StarbaseArrivalSequence.cs) that enforces the cinematic-to-first-person transition preconditions before a host changes observers. The handoff is gated by full occlusion, target-scene readiness, exact world/revision/frame identity, stable observer and spawn identities, valid player pose, and cleared input accumulation. The player observer remains behind the closed blink until reveal completion; player input is enabled only in the final first-person phase. Failures retain the last valid observer and a diagnostic reason.
+
+The executable checks are wired into the normal raWWar contract-test program. This closes a **domain lifecycle contract** gap only. It does not implement the 3D hangar, camera matrices, spawn-pose authoring, Renderer frame generation, Visualize rendering, Physics movement, or a live host integration.
+
 ## Pages showcase integration — 2026-12-09
 
 The first public entry now opens the Visualize-owned Starbase 01 WebGPU exterior survey inside raWWar Pages. The Pages workflow checks out the exact Visualize source revision `4f0ad4a7762b860459455416dbc45d52c9e88611` and copies only `samples/Starbase01/WebGpuRunner` into the published `starbase-survey/` route. raWWar does not fork the sample renderer or claim ownership of its GPU code.
