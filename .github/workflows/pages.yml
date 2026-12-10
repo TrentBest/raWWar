@@ -11,6 +11,12 @@ on:
       - ".github/workflows/pages.yml"
       - "data/starbase-01.json"
       - "tools/verify_starbase_visualize_mapping.mjs"
+      - "tools/verify_starbase_arrival_trace.mjs"
+      - "src/raWWar/Places/StarbaseArrivalSequence.cs"
+      - "examples/StarbaseArrival/**"
+      - "docs/STARBASE_CINEMATIC_OPENING.md"
+      - "docs/TECHNICAL_DESIGN.md"
+      - ".github/workflows/build.yml"
   workflow_dispatch:
 
 permissions:
@@ -37,6 +43,15 @@ jobs:
         run: |
           node --test _visualize/samples/Starbase01/WebGpuRunner/starbase-geometry.test.mjs _visualize/samples/Starbase01/WebGpuRunner/starbase-arrival-camera.test.mjs
           node tools/verify_starbase_visualize_mapping.mjs data/starbase-01.json _visualize/samples/Starbase01/WebGpuRunner/starbase-geometry.mjs site/index.html 4f0ad4a7762b860459455416dbc45d52c9e88611
+      - name: Set up .NET 10 for the raWWar domain trace
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Generate and verify the raWWar-owned arrival trace
+        run: |
+          mkdir -p _site/evidence
+          dotnet run --project examples/StarbaseArrival/raWWar.StarbaseArrivalExample.csproj --configuration Release -- _site/evidence/starbase-arrival-trace.json
+          node tools/verify_starbase_arrival_trace.mjs _site/evidence/starbase-arrival-trace.json
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Assemble site and 3D exhibits
