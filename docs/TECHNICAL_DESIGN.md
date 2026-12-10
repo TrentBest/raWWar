@@ -62,6 +62,12 @@ The goal is to express behavior through data, relationships, requirements, provi
 
 Gestures extend this model into physical motion. A Gesture is a sequence of poses plus a mathematical transition rule. Gesture FSMs can be supplied by the capability that owns a physical interaction, such as a vehicle or building MicroBundle. The general Gesture pipeline remains an architectural direction; do not infer that a complete runtime pipeline exists from this description.
 
+### Starbase arrival observer handoff — implemented domain gate
+
+The raWWar-owned [`StarbaseArrivalSequence`](../src/raWWar/Places/StarbaseArrivalSequence.cs) now models the one-shot cinematic → blink-close → player-observer → reveal → first-person lifecycle. The host must prove full occlusion, target-scene readiness, matching world identity/revision and coordinate-frame identity, matching cinematic/player observer and spawn identities, a valid player pose, and cleared pending input before the observer can switch. Input remains disabled until reveal completion; failure retains the last valid observer behind closed eyelids. The contract tests exercise every rejection reason and both pre-/post-handoff failure paths.
+
+This does not implement a camera, renderer, physical locomotion, or a universal coordinate convention. It is the raWWar domain gate that a future host adapter must call. The live Renderer → Visualize frame path and authoritative Physics movement remain separate integration requirements.
+
 ### Fighter-pilot station contract — implemented domain slice
 
 The current development tree contains [`FighterPilotStation`](../src/raWWar/Interaction/FighterPilotStation.cs), an immutable-style Experience-owned contract for station occupancy, pilot qualification, restraint securing, interface connection, rig readiness, bounded input, and emergency release. Its transition methods return explicit before/after snapshots; rejected transitions preserve the prior state. Accepted pilot input produces a `PilotControlRequest` and does **not** move the aircraft or mutate station state.
