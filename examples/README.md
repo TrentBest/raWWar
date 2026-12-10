@@ -30,7 +30,8 @@ The examples demonstrate focused implemented slices, not a complete galaxy simul
 From the repository root:
 
 ```sh
-dotnet run --project examples/FormationCoordinator/raWWar.FormationCoordinatorExample.csproj\ndotnet run --project examples/StarbaseArrival/raWWar.StarbaseArrivalExample.csproj
+dotnet run --project examples/FormationCoordinator/raWWar.FormationCoordinatorExample.csproj
+dotnet run --project examples/StarbaseArrival/raWWar.StarbaseArrivalExample.csproj
 dotnet run --project examples/KeplerOrbit/raWWar.KeplerOrbitExample.csproj
 dotnet run --project examples/CartesianTransform/raWWar.CartesianTransformExample.csproj
 dotnet run --project examples/HierarchicalSpatialAddress/raWWar.HierarchicalSpatialAddressExample.csproj
