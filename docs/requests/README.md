@@ -45,6 +45,7 @@ Requests describe raWWar's requirements. They must not imply that another reposi
 - [MicroBundleDomain — Experience configuration contract](REQUEST-FROM-raWWar-MicroBundleDomain-ExperienceConfiguration.md)
 - [AnyApp — immutable artifact dependency closure](REQUEST-FROM-raWWar-AnyApp-ArtifactClosure.md)
 - [Visualize — source-connected SVG manifestation](REQUEST-FROM-raWWar-Visualize-SourceConnectedSvgManifestation.md)
+- [Visualize — navigable Starbase interior](REQUEST-FROM-raWWar-Visualize-NavigableStarbaseInterior.md)
 - [StoryBuilder — flagship Pages and historical adaptation experience](REQUEST-FROM-raWWar-StoryBuilder-FlagshipPagesExperience.md)
 - [AnyApp / FSM_Execution — nested Experience process-group scheduling](REQUEST-FROM-raWWar-AnyApp-NestedExperienceExecution.md)
 - [MyVR — embodied interaction and shared world controls](REQUEST-FROM-raWWar-MyVR-EmbodiedInteraction.md)
