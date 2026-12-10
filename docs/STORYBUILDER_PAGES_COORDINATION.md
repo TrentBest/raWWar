@@ -4,7 +4,7 @@
 **Owning repository:** raWWar  
 **Narrative coordinator:** StoryBuilder  
 **Implementation branch:** `development`  
-**Last checked source:** `a05d08304c37cb747a36e380bb05456f5a66a45c`
+**Last reviewed:** 2026-12-10 (raWWar `development` head `3f2a06c313349be5b7120b50847c5dbbdd8a42c8`)
 
 ## One-sentence role in the Workshop
 
@@ -16,7 +16,7 @@ raWWar owns the world meaning, authored identities, player role, local actors, i
 
 The current Pages opening begins with the Visualize-owned Starbase 01 WebGPU exterior survey, pinned to Visualize revision `4f0ad4a7762b860459455416dbc45d52c9e88611`. The visitor can play the orbital arrival previsualization and orbit/approach the actual procedural 3D geometry, then enter raWWar's existing hangar and Shuttle 07 journey. The survey is a standalone presentation proof—not a live raWWar world snapshot, Physics simulation, or complete Renderer-to-Visualize integration. The following hangar/cabin CSS scenes remain explicitly labelled prototypes until the real 3D interior replaces them. The opening now also contains a replayable continuity console fed by a JSON trace generated from the actual raWWar `StarbaseArrivalSequence` C# example. It demonstrates the domain handoff gate and stale-input rejection; it is explicitly not a live host session or 3D interior integration.
 
-raWWar's creator has explicitly authorized Pages improvements and deployments from `development` as of 2026-12-09. This is a raWWar-specific deployment authorization; it does not alter the separate package-release, `master`, trust, or branch-governance boundaries.
+raWWar's creator has explicitly authorized Pages improvements and deployments from `development` as of 2026-12-09. The source-triggered Pages workflow has now completed a successful build and deployment at [run #48448213366](https://github.com/TrentBest/raWWar/actions/runs/48448213366), using Pages source commit `dc8fcc1b846786651ae76fdabb3f5e22cb385dcd`. The deployed artifact contains the WebGPU exterior survey and the deterministic C# arrival trace. This confirms artifact assembly and deployment, not independent public-route inspection or a live playable 3D interior. The authorization does not alter package-release, `master`, trust, or branch-governance boundaries.
 
 ## Visitor promise and navigation choice
 
@@ -41,7 +41,7 @@ The raWWar Pages story should be authored and reconciled against StoryBuilder's 
 | Concept art, cinematic frames, scene illustrations | Versioned visual asset records and page compositions | Asset provenance/review is distinct from runtime scene geometry or deployment |
 | Implementation claims and test evidence | Linked build record / source references, not fictional canon | raWWar CI, tests, and exact commits remain the authority for engineering status |
 
-The current StoryBuilder development README documents canonical places, ordered Stage beats, manuscript passages with beat/event provenance, campaign participant choices, visual-asset revisions, page compositions, and continuity tools. These are authoring capabilities, not evidence of a live raWWar ↔ StoryBuilder runtime connection. No direct runtime integration is claimed.
+The current StoryBuilder development README documents canonical places, ordered Stage beats, manuscript passages with beat/event provenance, campaign participant choices, visual-asset revisions, page compositions, and continuity tools. These are authoring capabilities, not evidence of a live raWWar ↔ StoryBuilder runtime connection. No direct runtime integration is claimed. Read-only coordination was refreshed on 2026-12-10: StoryBuilder issue [#26](https://github.com/TrentBest/StoryBuilder/issues/26) remains open and its cinematic/navigation contracts remain marked proposed; StoryBuilder PR [#1](https://github.com/TrentBest/StoryBuilder/pull/1) remains open. raWWar therefore continues to follow the proposed grammar as a consumer without representing it as an accepted dependency or editing StoryBuilder.
 
 ## Opening composition
 
@@ -55,7 +55,7 @@ The opening direction is a continuous arrival into a place:
 6. **Departure — the cockpit:** boarding and pilot-seat actions remain distinct; the cockpit becomes a domain-specific control environment.
 7. **Consequence — the surface:** later connect departure and planetary approach to the same persistent world rather than swapping to a disconnected backdrop.
 
-The current arrival renderer is a procedural WebGL2 shader-based orbital/planetary-to-surface presentation. The current hangar and cabin use CSS scene transforms. The standalone Visualize Starbase 01 WebGPU sample is a separate proof. None of these currently forms a live raWWar-authored scene flowing through the full Renderer → Visualize pipeline.
+The current arrival renderer is a procedural WebGL2 shader-based orbital/planetary-to-surface presentation. The current hangar and cabin use CSS scene transforms. The standalone Visualize Starbase 01 WebGPU sample is a separate proof. None of these currently forms a live raWWar-authored scene flowing through the full Renderer → Visualize pipeline. The next cross-repository requirement is recorded in [the raWWar request for a Visualize-owned navigable Starbase interior](requests/REQUEST-FROM-raWWar-Visualize-NavigableStarbaseInterior.md); it is a proposed consumer request, not accepted provider work.
 
 ## Claim and evidence register
 
