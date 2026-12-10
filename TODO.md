@@ -3,7 +3,7 @@
 **Owner:** raWWar engineering assistant (raWWar repository only)  
 **Working branch:** `development`  
 **Open draft PRs:** [#10 — ADP integration](https://github.com/TrentBest/raWWar/pull/10), [#14 — exact-source TRX/provenance](https://github.com/TrentBest/raWWar/pull/14), [#15 — CiAi diagnostic bridge](https://github.com/TrentBest/raWWar/pull/15)  
-**Last reviewed:** 2026-12-08  
+**Last reviewed:** 2026-12-10  
 **Purpose:** Durable handoff and execution queue. Update this file as work is completed, priorities change, or the conversation is reset. The repository—not chat history—is the source of truth.
 
 ## Operating rules
@@ -120,6 +120,7 @@ The creator has redirected the primary task from broad sourcebook expansion to d
 - [x] **Runnable formation proof:** the one-member lifecycle now has a standalone consumer example, included in the solution and run by CI. Exact-head verification is recorded in [Build and Contract run #48189616930](https://github.com/TrentBest/raWWar/actions/runs/48189616930). The example uses deterministic host-supplied observations and does not prove movement.
 - [x] Posted the implementation/evidence boundary update to [raWWar issue #7](https://github.com/TrentBest/raWWar/issues/7#issuecomment-7534983001); the issue now has a dated comment distinguishing the completed pure coordinator from the outstanding physical integration.
 - [ ] **Physical formation integration:** pursue the host observation adapter only after the Gestures/Physics contract gate in issue #7 is satisfied. Do not duplicate locomotion or infer occupancy from commands.
+- [x] **Starbase arrival observer handoff gate:** added immutable raWWar-owned phases and an evidence-checked observer switch that requires full occlusion, target-scene readiness, matching world/revision/frame and stable observer/spawn identities, a valid player pose, and cleared pending input. Rejected handoffs preserve the cinematic observer; reveal failure preserves the last valid observer behind closed eyelids. `StarbaseArrivalSequenceChecks` covers all gates and failure paths. This is domain transition logic only; live host/Renderer/Visualize integration, camera math, spawn resolution, and Physics movement remain open.
 - [x] Added a standalone .NET 10 [Formation Coordinator usage example](examples/FormationCoordinator/Program.cs), included it in `raWWar.sln`, and added it to the build workflow and `examples/README.md`. The example explicitly uses host-supplied deterministic observations and states that it does not prove physical movement.
 - [ ] Re-establish the station-and-rig prototype only after design readiness is confirmed. A historical prototype/test snapshot at `7ec40343f15a15639951a096165169cf991d7920` passed 195/195 checks in [run 38001820718](https://github.com/TrentBest/raWWar/actions/runs/38001820718), but that prototype was subsequently reverted; do not count it as current implementation.
 - [ ] Resolve the relevant creator-owned interaction/control questions before selecting the fighter-pilot implementation slice. See [Open Question 23](docs/OPEN_QUESTIONS.md#23-what-exactly-does-the-pilot-control-rig-measure-and-command) and the [candidate Fighter Pilot Action Slice](docs/FIGHTER_PILOT_ACTION_SLICE.md). The sketch is design-only, not canon or a runnable example.
