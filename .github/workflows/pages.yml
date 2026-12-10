@@ -11,6 +11,8 @@ on:
       - ".github/workflows/pages.yml"
       - "data/starbase-01.json"
       - "tools/verify_starbase_visualize_mapping.mjs"
+      - "tools/starbase-manifest-contract.mjs"
+      - "tools/starbase-manifest-contract.test.mjs"
       - "tools/verify_starbase_arrival_trace.mjs"
       - "src/raWWar/Places/StarbaseArrivalSequence.cs"
       - "examples/StarbaseArrival/**"
@@ -41,6 +43,7 @@ jobs:
           persist-credentials: false
       - name: Verify raWWar identities against pinned Visualize geometry
         run: |
+          node --test tools/starbase-manifest-contract.test.mjs
           node --test _visualize/samples/Starbase01/WebGpuRunner/starbase-geometry.test.mjs _visualize/samples/Starbase01/WebGpuRunner/starbase-arrival-camera.test.mjs
           node tools/verify_starbase_visualize_mapping.mjs data/starbase-01.json _visualize/samples/Starbase01/WebGpuRunner/starbase-geometry.mjs site/index.html 4f0ad4a7762b860459455416dbc45d52c9e88611
       - name: Set up .NET 10 for the raWWar domain trace
