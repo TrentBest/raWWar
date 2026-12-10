@@ -104,6 +104,10 @@ jobs:
           echo 'Checking shuttle interior'; node --check site/ship-interior.js
           echo 'Checking Experience app'; node --check site/app.js
           echo 'Checking arrival trace console'; node --check site/arrival-trace.js
+          echo 'Checking Starbase manifest contract'; node --check tools/starbase-manifest-contract.mjs
+          echo 'Checking Starbase manifest verifier'; node --check tools/verify_starbase_visualize_mapping.mjs
+          echo 'Checking Starbase manifest contract tests'; node --check tools/starbase-manifest-contract.test.mjs
+          node --test tools/starbase-manifest-contract.test.mjs
       - name: Generate Soldier Field README previews from the procedural mesh
         id: preview
         run: node samples/SoldierField/WebGpuRunner/render-soldier-previews.mjs
