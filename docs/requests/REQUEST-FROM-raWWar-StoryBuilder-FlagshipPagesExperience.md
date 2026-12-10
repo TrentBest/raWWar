@@ -18,7 +18,7 @@ raWWar is intended to be the Workshop's flagship first-person war Experience. It
 
 The existing browser locomotion is a presentation prototype, not a real 3D starbase, authoritative simulation, or AnyApp-hosted playable game. The [Starbase 3D Implementation Plan](../STARBASE_3D_IMPLEMENTATION_PLAN.md) explicitly records this boundary.
 
-The existing Pages workflow assembles the site from `development`, but its deploy job runs only after an explicit human `workflow_dispatch`. A push validates/queues the workflow; it does not publish automatically. This request does not ask StoryBuilder or raWWar automation to bypass that gate.
+The Pages workflow assembles the site from `development` and now deploys on authorized pushes to that branch; `workflow_dispatch` remains an additional manual trigger. Successful build and deployment are recorded at [run #48448213366](https://github.com/TrentBest/raWWar/actions/runs/48448213366), source commit `dc8fcc1b846786651ae76fdabb3f5e22cb385dcd`. This is evidence of artifact publication, not public-route observation or a live 3D runtime. This request does not authorize bypassing the separate trust, branch, package-release, or merge gates.
 
 ## Existing StoryBuilder coordination baseline
 
