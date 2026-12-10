@@ -103,6 +103,7 @@ jobs:
           echo 'Checking hangar scene'; node --check site/hangar.js
           echo 'Checking shuttle interior'; node --check site/ship-interior.js
           echo 'Checking Experience app'; node --check site/app.js
+          echo 'Checking arrival trace console'; node --check site/arrival-trace.js
       - name: Generate Soldier Field README previews from the procedural mesh
         id: preview
         run: node samples/SoldierField/WebGpuRunner/render-soldier-previews.mjs
@@ -178,6 +179,9 @@ jobs:
         run: |
           dotnet run --project examples/KeplerOrbit/raWWar.KeplerOrbitExample.csproj --configuration Release
           dotnet run --project examples/FormationCoordinator/raWWar.FormationCoordinatorExample.csproj --configuration Release
+          mkdir -p artifacts
+          dotnet run --project examples/StarbaseArrival/raWWar.StarbaseArrivalExample.csproj --configuration Release -- artifacts/starbase-arrival-trace.json
+          node tools/verify_starbase_arrival_trace.mjs artifacts/starbase-arrival-trace.json
       - name: Summarize exact provider evidence
         if: always()
         shell: bash
