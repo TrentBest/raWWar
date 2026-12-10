@@ -10,6 +10,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "raWWar.KeplerOrbitExample",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "raWWar.FormationCoordinatorExample", "examples\FormationCoordinator\raWWar.FormationCoordinatorExample.csproj", "{F47D3A8C-5C51-4E7B-9A2D-1D5E6B7C8A90}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "raWWar.StarbaseArrivalExample", "examples\StarbaseArrival\raWWar.StarbaseArrivalExample.csproj", "{5A4E6D21-3C8F-4B17-9D42-6E7A1C0F9B53}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -32,6 +34,10 @@ Global
 		{F47D3A8C-5C51-4E7B-9A2D-1D5E6B7C8A90}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F47D3A8C-5C51-4E7B-9A2D-1D5E6B7C8A90}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F47D3A8C-5C51-4E7B-9A2D-1D5E6B7C8A90}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A4E6D21-3C8F-4B17-9D42-6E7A1C0F9B53}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A4E6D21-3C8F-4B17-9D42-6E7A1C0F9B53}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A4E6D21-3C8F-4B17-9D42-6E7A1C0F9B53}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A4E6D21-3C8F-4B17-9D42-6E7A1C0F9B53}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
