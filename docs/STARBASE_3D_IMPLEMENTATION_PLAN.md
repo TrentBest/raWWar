@@ -16,6 +16,18 @@ The first real 3D exterior slice now exists as a Visualize-owned WebGPU sample: 
 
 This closes the first *standalone WebGPU exterior proof* portion of Slice A, not the entire Slice A exit gate. The scene is still procedural blockout geometry; no raWWar-authored station snapshot, live Renderer frame, Physics state, station interior, docking behaviour, hardware-specific performance capture, or cinematic asset pass is connected yet. Visualize CI is now wired to syntax-check the browser module and run the geometry contract tests. The Pages workflow now builds and deploys from authorized pushes to `development`; `workflow_dispatch` remains an additional manual trigger. The successful Pages deployment for source `dc8fcc1b846786651ae76fdabb3f5e22cb385dcd` is recorded in the current TODO evidence. This closes the prior manual-dispatch-only statement; it does not close the real 3D interior or full Renderer integration gates.
 
+## Progress update — 2026-12-10
+
+The raWWar-owned candidate identity graph now has a reusable validation contract and nine negative/positive contract tests. The gate verifies the hangar → Shuttle 07 → cabin parent chain, candidate-not-canon status, pinned Visualize component references, semantic airlock/seat mappings, Pages world-surface declarations, and the explicit non-authoritative status of the exterior sample coordinate frame. It does **not** create an interior renderer or convert the current CSS scenes into 3D.
+
+- Validator: [starbase-manifest-contract.mjs](../tools/starbase-manifest-contract.mjs)
+- Tests: [starbase-manifest-contract.test.mjs](../tools/starbase-manifest-contract.test.mjs)
+- Exact-source build and contract checks passed at `9cdb21cf6554419b8ef38d28cdf86b75f3212560`: [run #48456709194](https://github.com/TrentBest/raWWar/actions/runs/48456709194).
+- Pages artifact assembly and deployment succeeded for that exact source: [run #48456709033](https://github.com/TrentBest/raWWar/actions/runs/48456709033).
+- The Visualize-owned interior capability is tracked as a proposed consumer request: [REQUEST-FROM-raWWar-Visualize-NavigableStarbaseInterior](requests/REQUEST-FROM-raWWar-Visualize-NavigableStarbaseInterior.md). No changes were made in Visualize.
+
+The next implementation gate is the provider-owned 3D interior/observer path. Do not claim the current CSS hangar or cabin as true 3D, and do not create a duplicate raWWar renderer while that capability is under review.
+
 ## Decision: prove the world here, extract the reusable machinery later
 
 The Workshop already has distinct world concerns emerging around underground/dungeon experiences and surface/city experiences. Orbital installations are another persistent world class: they have exterior volumes, docking and traffic systems, pressure-separated interiors, local gravity choices, inhabitants, logistics, and transitions between spacecraft and station.
