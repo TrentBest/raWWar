@@ -25,8 +25,9 @@ Record(
     "phase",
     sequence);
 
-if (!sequence.TryBeginBlinkClose(out sequence))
+if (!sequence.TryBeginBlinkClose(out var closing))
     throw new InvalidOperationException("The candidate arrival could not begin its blink-close phase.");
+sequence = closing;
 
 Record(
     "Eyelids fully close",
@@ -59,8 +60,9 @@ var readyEvidence = new StarbaseObserverHandoffEvidence(
     playerPoseValid: true,
     hasPendingInput: false);
 
-if (!sequence.TryHandoff(readyEvidence, out sequence, out var handoffReason))
+if (!sequence.TryHandoff(readyEvidence, out var opening, out var handoffReason))
     throw new InvalidOperationException($"The valid observer handoff was rejected: {handoffReason}.");
+sequence = opening;
 
 Record(
     "Player observer selected",
@@ -68,8 +70,9 @@ Record(
     "accepted",
     sequence);
 
-if (!sequence.TryCompleteReveal(out sequence))
+if (!sequence.TryCompleteReveal(out var firstPerson))
     throw new InvalidOperationException("The first-person reveal could not complete.");
+sequence = firstPerson;
 
 Record(
     "First-person view revealed",
