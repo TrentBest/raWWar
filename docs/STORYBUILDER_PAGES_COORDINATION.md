@@ -4,7 +4,7 @@
 **Owning repository:** raWWar  
 **Narrative coordinator:** StoryBuilder  
 **Implementation branch:** `development`  
-**Last reviewed:** 2026-12-10 (raWWar `development` head `3f2a06c313349be5b7120b50847c5dbbdd8a42c8`)
+**Last reviewed:** 2026-12-10; see `TODO.md` for the exact current source head and verification runs
 
 ## One-sentence role in the Workshop
 
@@ -55,7 +55,7 @@ The opening direction is a continuous arrival into a place:
 6. **Departure — the cockpit:** boarding and pilot-seat actions remain distinct; the cockpit becomes a domain-specific control environment.
 7. **Consequence — the surface:** later connect departure and planetary approach to the same persistent world rather than swapping to a disconnected backdrop.
 
-The current arrival renderer is a procedural WebGL2 shader-based orbital/planetary-to-surface presentation. The current hangar and cabin use CSS scene transforms. The standalone Visualize Starbase 01 WebGPU sample is a separate proof. None of these currently forms a live raWWar-authored scene flowing through the full Renderer → Visualize pipeline. The next cross-repository requirement is recorded in [the raWWar request for a Visualize-owned navigable Starbase interior](requests/REQUEST-FROM-raWWar-Visualize-NavigableStarbaseInterior.md); it is a proposed consumer request, not accepted provider work.
+The current arrival renderer is a procedural WebGL2 shader-based orbital/planetary-to-surface presentation. The current hangar and cabin use CSS scene transforms. The standalone Visualize Starbase 01 WebGPU sample is a separate proof. None of these currently forms a live raWWar-authored scene flowing through the full Renderer → Visualize pipeline. The next cross-repository requirement is recorded in [the raWWar request for a Visualize-owned navigable Starbase interior](requests/REQUEST-FROM-raWWar-Visualize-NavigableStarbaseInterior.md); it is a proposed consumer request, not accepted provider work. The candidate identity graph is now guarded by nine passing positive/negative manifest contract tests in the exact-source build; this validates authored identities and crosswalks, not 3D execution.
 
 ## Claim and evidence register
 
