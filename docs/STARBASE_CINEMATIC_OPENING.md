@@ -1,9 +1,24 @@
 # Starbase 01 cinematic-to-first-person opening
 
-**Status:** Candidate experience specification; not yet implemented  
+**Status:** Candidate experience specification with an executable raWWar-owned observer-handoff gate; host/render integration remains unimplemented  
 **Owner:** raWWar owns the authored opening, Starbase 01 identity, player spawn, and Experience transitions  
 **Rendering boundary:** Visualize owns 3D GPU execution; Renderer owns observer-relative representation and frame policy; Physics owns authoritative physical state  
 **Narrative coordination:** StoryBuilder owns the authored story/build record and continuity model; no runtime integration is claimed
+
+## Executable domain handoff gate
+
+`StarbaseArrivalSequence` in [the raWWar domain source](../src/raWWar/Places/StarbaseArrivalSequence.cs) now implements the transition lifecycle independently of any rendering backend. Its immutable phases are `Cinematic`, `BlinkClosing`, `BlinkOpening`, `FirstPerson`, and `Failed`. The host must provide explicit handoff evidence before the active observer can change.
+
+The handoff gate requires all of the following:
+
+- the view is fully occluded and the target scene is ready;
+- world identity, exact world revision, coordinate-frame identity, both observer identities, and player spawn identity match the sequence;
+- the player observer pose is valid; and
+- no pending input remains to leak across the observer switch.
+
+A rejected handoff leaves the cinematic observer active and the transition closed. A successful handoff selects the player observer but keeps input disabled until the reveal completes. A transition failure retains the last valid observer, keeps the view closed, and preserves a diagnostic reason.
+
+`StarbaseArrivalSequenceChecks` exercises success, phase ordering, every handoff rejection reason, one-shot behavior, input gating, and safe failure. This is **domain transition logic only**: it does not calculate camera matrices, supply a coordinate convention, render an eyelid, create the spawn pose, move an actor, execute Physics, or connect a live Renderer/Visualize frame. The candidate Starbase 01 coordinate frame remains explicitly unresolved at the raWWar world level.
 
 ## The promise
 
