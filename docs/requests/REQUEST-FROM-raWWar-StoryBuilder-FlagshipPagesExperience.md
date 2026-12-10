@@ -126,3 +126,12 @@ A long conflict should not be reduced to disconnected battle episodes. Political
 The creator remains the canon authority. StoryBuilder may propose candidate stories and adaptations, but a polished screenplay or episode bible does not promote candidate history into canon. The in-world historical event, official school curriculum, screen adaptation, surviving archive, and player interpretation remain separate records.
 
 See [Galactic History on Screen and in the Archives](../GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md). StoryBuilder's existing proposed shared contract and issue #26 remain the coordination baseline; this request does not authorize changes in StoryBuilder.
+
+
+## Owner refresh and StoryBuilder coordination — 2026-12-10
+
+The current raWWar `development` head is `346936e2548ccf10f3b13bae7307cfb71c7dba8b`. The exact-head build/browser/contract workflow passed at [run #48457224014](https://github.com/TrentBest/raWWar/actions/runs/48457224014). The current Pages artifact was assembled and deployed at [run #48456709033](https://github.com/TrentBest/raWWar/actions/runs/48456709033) from source `9cdb21cf6554419b8ef38d28cdf86b75f3212560`. A GitHub compare confirms the four commits from that deployed source to the current head modify only `TODO.md`, this implementation plan, and the StoryBuilder coordination record; no Pages source changed.
+
+The owner-provided destination refresh was posted to [StoryBuilder issue #26](https://github.com/TrentBest/StoryBuilder/issues/26) as comment [#7576835129](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7576835129). It asks StoryBuilder to refresh its existing raWWar roster row with the orbital arrival → hangar → Shuttle 07 → cockpit/flight → planetary approach → field-operations journey, the domain-specific cockpit navigation choice, exact evidence, and current 3D interior/runtime gaps. StoryBuilder remains the roster and narrative owner; this request does not authorize changes to StoryBuilder files or shared contract status.
+
+The destination remains **in progress / candidate**. The WebGPU exterior is a pinned Visualize-owned standalone presentation proof; the C# arrival trace is an executable raWWar domain handoff example; the CSS hangar/cabin remain prototypes. The next critical capability is a provider-owned navigable 3D interior and observer path. No duplicate renderer, package dependency, canon promotion, or live Physics/runtime claim is introduced by this refresh.
