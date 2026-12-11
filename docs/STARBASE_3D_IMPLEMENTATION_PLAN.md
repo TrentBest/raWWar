@@ -182,3 +182,11 @@ The Pages build now runs the pinned Visualize geometry and arrival-camera tests,
 - the existing hangar/cabin world surfaces and airlock/pilot-seat semantic targets remain present in Pages markup.
 
 This is a consumer-side, source-linked identity/presentation contract test. It does **not** convert the Visualize sample frame into raWWar/Physics world authority, create a live Renderer frame, or claim authoritative Physics, persistence, docking, or interior locomotion. The Visualize issue [#58](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/58) tracks the provider-owned next slice: 3D hangar geometry and a host-controlled observer.
+
+## Mobile presentation correction — 2026-12-11
+
+The first Pages iframe embeds a WebGPU-only Visualize exterior. Browsers without `navigator.gpu` cannot render that sample; its in-frame status reports WebGPU unavailability. The mobile presentation now deliberately switches to a raWWar-authored, responsive SVG orbital survey instead of showing an unsupported embedded surface. This fallback is an authored visual overview, **not** a claim of mobile 3D or a replacement for the Visualize-owned WebGPU implementation. Desktop continues to use the interactive WebGPU sample.
+
+The current mobile art direction also raises the quality bar for the provider-owned exterior: the station should read as far-future orbital infrastructure, not present-day industrial hardware transplanted into orbit. The next Visualize review should consider monumental scale, layered megastructure silhouettes, non-terrestrial construction logic, integrated luminous systems, and a distinctive civilization-level design language. raWWar supplies the world brief; Visualize retains implementation ownership.
+
+Validation note: responsive CSS and fallback markup are committed on `development`; real-device Safari/Chrome validation remains an explicit release check.
