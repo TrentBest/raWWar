@@ -21,7 +21,55 @@
   <div><div class="eyebrow">00 / ORBITAL ARRIVAL · VISUALIZE WEBGPU EXHIBIT</div><h1>STARBASE <span>01.</span></h1><p class="muted">A first look at the orbital installation: habitat ring, docking berths, service spine, industrial modules, solar wings, and navigation lights. Play the arrival sequence, then take control of the camera.</p></div>
   <div class="hero-actions"><button class="actionbtn primary" data-go="pilot">ENTER THE HANGAR →</button><button class="actionbtn" data-go="arrival">OPEN THE FIELD BRIEFING</button></div>
  </div>
- <div class="starbase-frame"><iframe src="starbase-survey/index.html" title="Starbase 01 interactive WebGPU exterior survey" allowfullscreen loading="eager"></iframe></div>
+ <div class="starbase-frame">
+  <div class="starbase-mobile-fallback" role="img" aria-label="Starbase 01 orbital megastructure, mobile visual survey">
+   <svg viewBox="0 0 1000 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+     <radialGradient id="sb-space"><stop stop-color="#15334a"/><stop offset=".55" stop-color="#081522"/><stop offset="1" stop-color="#02060d"/></radialGradient>
+     <radialGradient id="sb-planet"><stop stop-color="#d5e4e2"/><stop offset=".12" stop-color="#6e9da9"/><stop offset=".55" stop-color="#1d435a"/><stop offset="1" stop-color="#06101e"/></radialGradient>
+     <linearGradient id="sb-hull" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#9bb7c2"/><stop offset=".24" stop-color="#3b6476"/><stop offset=".55" stop-color="#172d42"/><stop offset=".8" stop-color="#6d8d9b"/><stop offset="1" stop-color="#152839"/></linearGradient>
+     <linearGradient id="sb-edge"><stop stop-color="#2d647a"/><stop offset=".5" stop-color="#a9f5ed"/><stop offset="1" stop-color="#316d8a"/></linearGradient>
+     <filter id="sb-glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+     <pattern id="sb-panels" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 0H22V22" fill="none" stroke="#a8d5db" stroke-opacity=".14" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="1000" height="700" fill="url(#sb-space)"/>
+    <g fill="#d8f5ff" opacity=".8"><circle cx="75" cy="90" r="2"/><circle cx="190" cy="190" r="1.5"/><circle cx="840" cy="110" r="2"/><circle cx="920" cy="270" r="1.5"/><circle cx="740" cy="55" r="1"/><circle cx="110" cy="380" r="1.5"/><circle cx="895" cy="520" r="2"/><circle cx="320" cy="70" r="1.5"/><circle cx="640" cy="180" r="1"/></g>
+    <circle cx="760" cy="520" r="285" fill="url(#sb-planet)" opacity=".82"/>
+    <path d="M476 420Q690 300 1000 360" fill="none" stroke="#79d7ef" stroke-opacity=".45" stroke-width="3" filter="url(#sb-glow)"/>
+    <g transform="translate(485 340) rotate(-17)">
+     <ellipse rx="355" ry="190" fill="none" stroke="#3b8196" stroke-width="28" opacity=".5"/>
+     <ellipse rx="355" ry="190" fill="none" stroke="url(#sb-edge)" stroke-width="5" stroke-dasharray="42 12 6 12" filter="url(#sb-glow)"/>
+     <ellipse rx="300" ry="145" fill="none" stroke="#91c9d5" stroke-opacity=".3" stroke-width="2"/>
+     <g fill="url(#sb-hull)" stroke="#9ed3dd" stroke-width="2">
+      <path d="M-20-175L-16-92 16-92 20-175 0-210Z"/><path d="M-20 175L-16 92 16 92 20 175 0 210Z"/>
+      <path d="M-330-20L-250-16-250 16-330 20-365 0Z"/><path d="M330-20L250-16 250 16 330 20 365 0Z"/>
+     </g>
+     <g fill="#b9e9ec" filter="url(#sb-glow)"><circle cx="0" cy="-190" r="5"/><circle cx="0" cy="190" r="5"/><circle cx="-345" cy="0" r="5"/><circle cx="345" cy="0" r="5"/></g>
+     <path d="M-245-70L-175-42 175-42 245-70M-245 70L-175 42 175 42 245 70" fill="none" stroke="#79aebd" stroke-width="12"/>
+    </g>
+    <g transform="translate(485 340)">
+     <path d="M-34-245L-24-95 24-95 34-245 0-275Z" fill="url(#sb-hull)" stroke="#a8d9df" stroke-width="3"/>
+     <path d="M-24-245L-15-115 15-115 24-245" fill="url(#sb-panels)" opacity=".8"/>
+     <path d="M-34 245L-24 95 24 95 34 245 0 275Z" fill="url(#sb-hull)" stroke="#a8d9df" stroke-width="3"/>
+     <path d="M-15 112H15V240H-15Z" fill="url(#sb-panels)"/>
+     <path d="M-300-22L-92-15-92 15-300 22-330 0Z" fill="url(#sb-hull)" stroke="#a8d9df" stroke-width="3"/>
+     <path d="M300-22L92-15 92 15 300 22 330 0Z" fill="url(#sb-hull)" stroke="#a8d9df" stroke-width="3"/>
+     <path d="M-285-9H-105M105-9H285" stroke="#9af3eb" stroke-width="4" filter="url(#sb-glow)"/>
+     <path d="M-70-42H70V42H-70Z" fill="#203e52" stroke="#9cc8d3" stroke-width="3"/>
+     <path d="M-54-30H54V30H-54Z" fill="url(#sb-panels)"/>
+     <ellipse rx="95" ry="62" fill="none" stroke="#c2f4ed" stroke-width="5" filter="url(#sb-glow)"/>
+     <ellipse rx="72" ry="43" fill="#071725" stroke="#6eb6c6" stroke-width="3"/>
+     <path d="M-55 0H55M0-38V38" stroke="#72d6dc" stroke-opacity=".7"/>
+     <g fill="#f1c878" filter="url(#sb-glow)"><circle cx="-310" cy="0" r="5"/><circle cx="310" cy="0" r="5"/><circle cx="0" cy="-250" r="5"/><circle cx="0" cy="250" r="5"/></g>
+    </g>
+    <g fill="none" stroke="#a2dce4" stroke-opacity=".55"><path d="M190 300L285 282 390 290M575 400L700 430 800 470" stroke-width="2"/><path d="M240 265L270 245 300 245M670 290L720 270 760 270" stroke-dasharray="5 8"/></g>
+    <g fill="#d9f7f4" font-family="monospace" letter-spacing="4"><text x="48" y="62" font-size="15">SINGULARITY WORKSHOP // ORBITAL COMMAND</text><text x="48" y="105" font-size="34" font-weight="bold">STARBASE 01</text><text x="50" y="132" font-size="12" fill="#8bb9c8">DEEP-SPACE HABITAT · FLEET LOGISTICS · DOCKING COMPLEX</text><text x="50" y="650" font-size="12" fill="#8bb9c8">MOBILE VISUAL SURVEY / ORBITAL SCALE / CONCEPTUAL PRESENTATION</text></g>
+    <g fill="#9ff5ec" filter="url(#sb-glow)"><circle cx="165" cy="250" r="3"/><circle cx="812" cy="220" r="3"/><circle cx="750" cy="590" r="2"/></g>
+   </svg>
+   <div class="mobile-survey-note"><span class="led"></span> MOBILE FIELD DISPLAY / VISUAL SURVEY MODE</div>
+  </div>
+  <iframe src="starbase-survey/index.html" title="Starbase 01 interactive WebGPU exterior survey" allowfullscreen loading="eager"></iframe>
+ </div>
  <div class="starbase-proof"><span class="led"></span><div><b>LIVE 3D PRESENTATION · VISUALIZE-OWNED</b><p>This embedded exhibit is the pinned Starbase 01 WebGPU sample from Visualize. It proves procedural 3D geometry, depth-tested rendering, a perspective camera, lit materials, and a replayable orbital approach. It is not yet a live raWWar world snapshot, Physics simulation, or complete Renderer-to-Visualize runtime integration. The hangar and Shuttle 07 interior remain the next spatial integration target.</p><small>SOURCE REVISION 4f0ad4a7762b · DRAG TO ORBIT · SCROLL TO APPROACH · USE PLAY ARRIVAL IN THE SCENE</small></div></div>
  <div class="arrival-trace-console">
   <div class="trace-console-head">
