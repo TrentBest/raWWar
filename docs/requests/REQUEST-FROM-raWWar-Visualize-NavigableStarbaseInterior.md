@@ -68,3 +68,11 @@ A proposed solution should demonstrate, through a runnable sample and automated 
 - [Cross-repository request index](README.md)
 
 This is a raWWar-owned consumer requirement, not an assignment or an assertion that Visualize has accepted or implemented the capability.
+
+## Addendum — far-future visual identity and mobile resilience (2026-12-11)
+
+The exterior proof is technically meaningful, but its current silhouette reads closer to contemporary industrial infrastructure than a civilization-scale science-fiction starbase. The desired direction is not merely more glow or decorative neon. Please evaluate a distinct far-future architectural language: monumental layered volumes, non-terrestrial structural logic, nested orbital rings and docking systems, deep spatial hierarchy, integrated emissive navigation/energy systems, and strong scale cues that communicate a mature interstellar civilization. The station should feel operational, inhabited, and strategically important.
+
+Mobile is also a first-class delivery target. The current WebGPU sample explicitly reports an unavailable-browser condition when `navigator.gpu` is absent. raWWar Pages now supplies a responsive authored SVG survey on narrow viewports rather than exposing that unsupported iframe. This is a deliberate fallback, not a mobile 3D claim. A future provider-owned mobile-capable renderer path should be evaluated separately and should retain graceful failure behavior.
+
+The request remains a proposal to Visualize; no Visualize implementation was changed by this raWWar update.
