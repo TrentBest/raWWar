@@ -111,3 +111,11 @@ The current destination refresh was posted to [StoryBuilder issue #26](https://g
 At the time of handoff, raWWar `development` head `346936e2548ccf10f3b13bae7307cfb71c7dba8b` passed build/browser/contract validation ([run #48457224014](https://github.com/TrentBest/raWWar/actions/runs/48457224014)). Pages deployment [run #48456709033](https://github.com/TrentBest/raWWar/actions/runs/48456709033) published source `9cdb21cf6554419b8ef38d28cdf86b75f3212560`; the four commits since that source are documentation-only. Public-route observation and live runtime exercise remain unverified.
 
 The current critical implementation dependency remains a provider-owned navigable 3D interior/observer path. raWWar will not duplicate Renderer or Visualize. The CSS hangar/cabin are still prototypes, the WebGPU exterior remains a standalone Visualize presentation proof, and the C# arrival trace remains a deterministic domain example—not a live host/Physics session.
+
+## Pages review feedback — mobile and science-fiction identity (2026-12-11)
+
+The current Starbase 01 exterior reads as a credible orbital facility but not yet as unmistakably far-future science fiction. The next cinematic pass should establish a stronger civilization-scale visual language and sell the station as a monumental, inhabited, strategically vital port—not simply contemporary industrial hardware in space.
+
+A mobile-specific failure was reported by the owner: the embedded WebGPU starbase was replaced by a URL/unavailable surface on mobile. raWWar has now added a narrow-viewport SVG survey fallback and hides the WebGPU iframe at mobile breakpoints. The fallback is intentionally labeled as a visual survey, not 3D. StoryBuilder should preserve that distinction in the destination narrative and ensure the mobile journey is still coherent, legible, and atmospheric. Actual device/browser verification remains outstanding.
+
+Ownership remains unchanged: raWWar owns the experience content and implementation; StoryBuilder owns narrative continuity and destination registration; Visualize owns 3D presentation execution.
