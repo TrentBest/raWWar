@@ -426,3 +426,19 @@ The player's base is therefore not a menu state.
 It is part of history.
 
 > **The galaxy remembers what the player built just as it remembers what the player destroyed.**
+
+
+## Starbase 01 engineering handoff — 2026-12-13
+
+Starbase 01 is the first orbital-installation consumer of the general construction/design capability in [SingularityShipBuilder](https://github.com/TrentBest/SingularityShipBuilder). Cross-repository coordination is tracked in:
+
+- [Ship Builder issue #5 — Starbase 01 engineered assembly](https://github.com/TrentBest/SingularityShipBuilder/issues/5)
+- [raWWar issue #20 — consuming-side integration](https://github.com/TrentBest/raWWar/issues/20)
+
+**Ownership:** Ship Builder owns the revisioned engineering definition, module composition, attachment/frame contracts, construction readiness and non-mutating build planning. raWWar owns persistent world identity, gameplay meaning, construction gameplay, operational state and FSM orchestration. Physics owns supported physical models/material evidence; Renderer/Visualize own observer policy and presentation; StoryBuilder owns narrative continuity.
+
+The current [candidate instance record](../data/starbase-01.json) provides stable world entity IDs and a candidate module hierarchy. Its presentation component IDs are not engineering part identities. The current Visualize procedural geometry is a static presentation blockout, not source geometry, manufacturing data or physical state.
+
+The first engineering seed must preserve unknown dimensions, geometry, materials, masses, power loads and manufacturing quantities as unavailable until authored or sourced. It must define explicit coordinate-frame and attachment semantics before a geometry handoff. A validated design, a build plan, an in-progress construction project and a completed persistent world entity are separate lifecycle states. A station is not implicitly a shipyard.
+
+No engineering seed or public DTO handoff is claimed complete yet; the cross-repository issues define the first milestone and acceptance criteria.
