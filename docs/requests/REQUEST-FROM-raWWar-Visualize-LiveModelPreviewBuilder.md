@@ -1,9 +1,10 @@
 # Visualize consumer request — Live Model Preview Builder (LMPB)
 
-**Status:** Proposed cross-repository consumer request; provider implementation not yet accepted  
+**Status:** Active consumer request; first Starbase-specific provider behavior proof is deployed, reusable multi-subject LMPB remains in progress  
 **Consumer:** raWWar  
 **Provider:** TheSingularityWorkshop.Visualize  
-**Branch:** raWWar `development`  
+**Provider branch/head reviewed:** `development` / `c1921dd26758ffd95aeae04ed9e98f5db997afc3`  
+**Provider evidence:** [build/test](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49072553940), [observer proof](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49072553962), [Pages deployment](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/actions/runs/49072554093)  
 **Related provider request:** [Visualize issue #59](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/59)  
 **Existing Starbase interior request:** [Visualize issue #58](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/58)
 
