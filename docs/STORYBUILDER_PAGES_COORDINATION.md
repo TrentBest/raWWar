@@ -3,7 +3,7 @@
 
 **Status correction — 2026-12-13:** Visualize `development` revision `c1921dd26758ffd95aeae04ed9e98f5db997afc3` now has a verified and deployed Starbase-specific subject-turntable correction. Its exact-head build/tests, observer proof, Sith Policy, and Pages deployment passed. The sample applies turntable rotation to subject vertices independently of camera orientation, with a regression assertion and implementation-boundary documentation. This does **not** yet establish the reusable multi-subject LMPB contract, a fighter mesh, or a raWWar consumer integration. raWWar's published embed remains pinned to its previously recorded Visualize revision; it has not been advanced by this provider deployment.
 
-The raWWar catalogue-backed inspection contract is implemented and tested: ten authored vehicle/chassis identities, immutable revisioned selection, and a Vanguard Starfighter candidate. It supplies semantic identity and authored simulation dimensions only. There is still no verified mesh URI, axis/coordinate frame, origin, or preview pivot for the starfighter, so the large inspection viewport must remain gated rather than fabricating geometry metadata.
+The raWWar catalogue-backed inspection contract now exposes the full authored read-only vehicle/chassis inspection profile: stable identity, family/role, configuration (with JSON types preserved), crew, capacity, readiness dependencies, commander consequences, electronic systems, integration/commissioning model, optional cut-sheet identity, and chassis physical/engineering profiles. Selection remains immutable and revisioned. There is still no verified mesh URI, axis/coordinate frame, origin, or preview pivot for the starfighter, so the large inspection viewport must remain gated rather than fabricating geometry metadata.
 
 The future hangar beat remains optional within orbital arrival → Starbase 01 → hangar → Shuttle 07 → planetary operations. raWWar owns subject meaning and selection semantics; Visualize owns the reusable preview surface; GUI/host owns catalogue controls and input routing; StoryBuilder owns narrative continuity and destination registration. No StoryBuilder runtime integration or new raWWar Pages deployment is claimed.
 
@@ -156,3 +156,18 @@ The existing narrative sequence remains: orbital arrival → Starbase 01 hangar 
 The raWWar-owned vehicle-inspection contract is present on `development` and its exact-head build completed successfully: [run #49142402060](https://github.com/TrentBest/raWWar/actions/runs/49142402060), with 563/563 executable contracts passing. This is source-domain evidence only. It does not mean the fleet/vehicle index, 3D viewport, or a live hangar inspection station has shipped to Pages.
 
 The current Pages artifact has not been redeployed for this increment because no site source changed. StoryBuilder should continue to treat the inspection station as a planned optional hangar beat until a real viewport/provider integration and a new Pages deployment are both verified. Keep the unavailable/awaiting-asset state visible rather than substituting a fabricated starfighter model.
+
+
+## Expanded vehicle inspection projection — 2026-12-13
+
+The inspection contract has been widened from identity-and-envelope lookup to a source-faithful read-only domain projection. The hangar inspection surface can now receive:
+
+- vehicle identity, environment, family, role, authored configuration, crew roles, capacity, readiness dependencies, commander strengths/weaknesses, electronic-system identities, integration/commissioning requirements, and optional cut-sheet identity;
+- chassis dry mass, payload, crew/passenger seating, dimensions, hardpoints, power-bus, thermal, mobility, protection, service, resource dependencies, and compatible families; and
+- the authored chassis measurement policy.
+
+Nested configuration and engineering profiles retain their original JSON value kinds and are cloned before the source documents are disposed. The implementation deliberately does not normalize mixed unit-bearing strings, infer component compatibility, evaluate readiness, or create fleet/inventory state. Those are separate domain contracts requiring their own authoritative rules and lifecycle.
+
+**StoryBuilder composition opportunity:** the optional hangar inspection beat can now expose meaningful technical and operational *catalogue facts* alongside a selected subject—crew complement, payload/capacity, systems, readiness prerequisites, and chassis engineering profile—rather than only a name and dimensional silhouette. Keep these as authored specification panels, clearly distinct from a live vehicle status board. A vehicle's listed readiness dependencies are prerequisites, not a readiness verdict; a crew role list is not an assigned crew; a configuration is not proof of assembly; and the inspection profile does not prove a mesh exists.
+
+This is a data/domain handoff only. No new site UI, Visualize consumer session, Renderer frame, Physics simulation, StoryBuilder runtime integration, or Pages deployment is claimed. The viewport remains unavailable until Visualize/host integration supplies verified model and coordinate/pivot metadata. The optional beat must not block the established Shuttle 07 path.
