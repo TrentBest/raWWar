@@ -58,6 +58,8 @@ jobs:
           mkdir -p _site/evidence
           dotnet run --project examples/StarbaseArrival/raWWar.StarbaseArrivalExample.csproj --configuration Release -- _site/evidence/starbase-arrival-trace.json
           node tools/verify_starbase_arrival_trace.mjs _site/evidence/starbase-arrival-trace.json
+      - name: Verify hangar vehicle registry contract
+        run: node --test tools/vehicle-inspection-browser-contract.test.mjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Assemble site and 3D exhibits
