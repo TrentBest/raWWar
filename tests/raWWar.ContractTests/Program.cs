@@ -665,6 +665,30 @@ Unique("Install package", Ids(upgradesData, "installPackages"));
 
 AllExist("Vehicle chassis", vehicles.RootElement.GetProperty("vehicles").EnumerateArray()
     .Select(v => v.GetProperty("chassisDefinition").GetString()!), chassisIds);
+
+var vehicleRecords = vehicles.RootElement.GetProperty("vehicles").EnumerateArray().ToArray();
+var chassisRecords = chassisData.RootElement.GetProperty("chassis").EnumerateArray().ToArray();
+var chassisById = chassisRecords.ToDictionary(
+    chassis => chassis.GetProperty("id").GetString()!, StringComparer.Ordinal);
+Check(vehicleRecords.All(vehicle =>
+{
+    var chassisId = vehicle.GetProperty("chassisDefinition").GetString()!;
+    if (!chassisById.TryGetValue(chassisId, out var chassis))
+        return false;
+
+    var embeddedChassisId = vehicle.GetProperty("chassis").GetProperty("id").GetString();
+    var dimensions = chassis.GetProperty("dimensionsM");
+    var length = dimensions.GetProperty("length").GetDouble();
+    var width = dimensions.GetProperty("width").GetDouble();
+    var height = dimensions.GetProperty("height").GetDouble();
+
+    return string.Equals(embeddedChassisId, chassisId, StringComparison.Ordinal) &&
+           string.Equals(vehicle.GetProperty("environment").GetString(),
+               chassis.GetProperty("environment").GetString(), StringComparison.Ordinal) &&
+           double.IsFinite(length) && length > 0 &&
+           double.IsFinite(width) && width > 0 &&
+           double.IsFinite(height) && height > 0;
+}), "Every vehicle's nested chassis identity, operating environment, and positive finite dimensional envelope agree with its canonical chassis definition");
 AllExist("Vehicle electronic subsystem", vehicles.RootElement.GetProperty("vehicles").EnumerateArray()
     .SelectMany(v => v.GetProperty("electronicSystems").EnumerateArray().Select(x => x.GetString()!)), electronicIds);
 AllExist("Facility assembly", facilities.RootElement.GetProperty("facilities").EnumerateArray()
