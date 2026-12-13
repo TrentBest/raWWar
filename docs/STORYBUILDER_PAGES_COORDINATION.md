@@ -4,7 +4,7 @@
 **Owning repository:** raWWar  
 **Narrative coordinator:** StoryBuilder  
 **Implementation branch:** `development`  
-**Last reviewed:** 2026-12-10; see `TODO.md` for the exact current source head and verification runs
+**Last reviewed:** 2026-12-13; see `TODO.md` for the exact current source head and verification runs
 
 ## One-sentence role in the Workshop
 
@@ -141,3 +141,10 @@ raWWar now has a catalogue-backed inspection contract in [VEHICLE_INSPECTION_CON
 **First showcase subject:** Vanguard Starfighter (`vehicle.starfighter_mk1`) → `chassis.starfighter_01`, environment `orbital_space`, authored simulation envelope 14 × 9.5 × 4.2 m. These are raWWar catalogue facts, not a verified mesh specification. No mesh URI, axis convention, local origin, inspection pivot, or loadability is claimed.
 
 The existing narrative sequence remains: orbital arrival → Starbase 01 hangar → assigned Shuttle 07 / cockpit → planetary operations. The new inspection surface is an optional hangar discovery and should not interrupt the authored Shuttle 07 path. The LMPB request remains a consumer request to Visualize; raWWar does not implement a renderer, model loader, camera controls, or Physics behavior. This is an implementation handoff for StoryBuilder composition, not a claim of live StoryBuilder runtime integration.
+
+
+## Exact-head implementation evidence — 2026-12-13
+
+The raWWar-owned vehicle-inspection contract is present on `development` and its exact-head build completed successfully: [run #49142402060](https://github.com/TrentBest/raWWar/actions/runs/49142402060), with 563/563 executable contracts passing. This is source-domain evidence only. It does not mean the fleet/vehicle index, 3D viewport, or a live hangar inspection station has shipped to Pages.
+
+The current Pages artifact has not been redeployed for this increment because no site source changed. StoryBuilder should continue to treat the inspection station as a planned optional hangar beat until a real viewport/provider integration and a new Pages deployment are both verified. Keep the unavailable/awaiting-asset state visible rather than substituting a fabricated starfighter model.
