@@ -6,6 +6,7 @@ using TheSingularityWorkshop.raWWar;
 using TheSingularityWorkshop.raWWar.ContractTests;
 using TheSingularityWorkshop.raWWar.History;
 using TheSingularityWorkshop.raWWar.Spatiotemporal;
+using TheSingularityWorkshop.raWWar.Vehicles;
 
 // Child mode: commit one event and exit normally so the parent can verify recovery in a new process.
 if (args.Length == 2 && args[0] == "--journal-child-write")
@@ -1573,6 +1574,7 @@ GridNavigationPlannerChecks.Run(Check);
 ActorLocomotionStateChecks.Run(Check);
 StarbaseArrivalSequenceChecks.Run(Check);
 FormationCoordinatorChecks.Run(Check);
+VehicleInspectionCatalogueChecks.Run(Check);
 CandidateFileEventJournalChecks.Run(Check);
 ContractTrxWriterChecks.Run(Check);
 
