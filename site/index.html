@@ -123,7 +123,23 @@
    <div class="hangar-lights"></div><div class="hangar-particles" aria-hidden="true"></div>
   </div>
  </div>
- <div class="hangar-hud"><div class="hangar-hud-top"><span><i class="led"></i> STATION // HANGAR BAY 01</span><span id="hangarPosition">POSITION 000 / 000</span></div><div class="hangar-intro"><span class="eyebrow">ORBITAL TRANSFER / ARRIVAL DECK</span><h2>Welcome aboard.</h2><p>Your shuttle is waiting in the hangar. Other vessels are being serviced around you. The containment field holds the station atmosphere while the bay opens to space.</p></div><div class="hangar-controls"><b>WASD</b> WALK <span>·</span> <b>CLICK SCENE</b> CAPTURE MOUSE <span>·</span> <b>ESC</b> RELEASE <span>·</span> <b>CLICK</b> INTERACT</div><div class="hangar-hud-bottom"><span>ATMOSPHERE CONTAINMENT FIELD // NOMINAL</span><span>SHUTTLE 07 / FLIGHT CREW STANDING BY</span></div></div>
+ <div class="hangar-hud"><div class="hangar-hud-top"><span><i class="led"></i> STATION // HANGAR BAY 01</span><span id="hangarPosition">POSITION 000 / 000</span></div><div class="hangar-intro"><span class="eyebrow">ORBITAL TRANSFER / ARRIVAL DECK</span><h2>Welcome aboard.</h2><p>Your shuttle is waiting in the hangar. Other vessels are being serviced around you. The containment field holds the station atmosphere while the bay opens to space.</p></div><div class="hangar-controls"><b>WASD</b> WALK <span>·</span> <b>CLICK SCENE</b> CAPTURE MOUSE <span>·</span> <b>ESC</b> RELEASE <span>·</span> <b>CLICK</b> INTERACT</div><div class="hangar-hud-bottom"><span>ATMOSPHERE CONTAINMENT FIELD // NOMINAL</span><span>SHUTTLE 07 / FLIGHT CREW STANDING BY</span></div><div class="registry-access">
+ <button type="button" class="registry-open" id="vehicleRegistryToggle" aria-expanded="false" aria-controls="vehicleRegistry">OPEN HANGAR REGISTRY <span>↗</span></button>
+ <small>10 AUTHORED VEHICLE RECORDS / READ ONLY</small>
+</div>
+</div>
+<section class="vehicle-registry" id="vehicleRegistry" hidden aria-labelledby="vehicleRegistryTitle">
+ <header class="registry-header">
+  <div><div class="eyebrow">STARBASE 01 / HANGAR SYSTEMS</div><h2 id="vehicleRegistryTitle">Vehicle registry</h2><p>Authored specifications · not fleet status</p></div>
+  <button type="button" class="registry-close" id="vehicleRegistryClose" aria-label="Close vehicle registry">×</button>
+ </header>
+ <div class="registry-state" id="vehicleRegistryStatus" role="status" aria-live="polite">CONNECTING TO CATALOGUE…</div>
+ <div class="registry-layout">
+  <nav class="registry-list" id="vehicleRegistryList" aria-label="Authored vehicle catalogue"></nav>
+  <article class="registry-detail" id="vehicleRegistryDetail" aria-live="polite"><p class="registry-placeholder">Select a vehicle record to inspect its authored configuration and chassis profile.</p></article>
+ </div>
+ <footer class="registry-footer"><span>CATALOGUE VIEW / NO LIVE FLEET STATE</span><span>NO MODEL URI OR VERIFIED PREVIEW FRAME IS LINKED IN THIS CATALOGUE</span></footer>
+</section>
 </div>
 <div class="ship-interior" id="shipInterior" hidden aria-label="Shuttle 07 interior">
  <div class="ship-world" id="shipWorld" data-userio-world="ship.shuttle-07.interior" data-userio-look="ship.shuttle-07.camera" tabindex="0">
