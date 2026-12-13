@@ -4,20 +4,24 @@ namespace TheSingularityWorkshop.raWWar.Vehicles;
 
 /// <summary>
 /// Read-only, validated inspection projection over raWWar's authored vehicle and chassis catalogues.
-/// This describes catalogue subjects; it does not assert that any subject is owned, built, present,
+/// It describes catalogue subjects; it does not assert that a subject is owned, built, present,
 /// operational, or assigned to a particular hangar.
 /// </summary>
 public sealed class VehicleInspectionCatalogue
 {
     private readonly IReadOnlyDictionary<string, VehicleInspectionSubject> _byId;
 
-    private VehicleInspectionCatalogue(IReadOnlyList<VehicleInspectionSubject> subjects)
+    private VehicleInspectionCatalogue(IReadOnlyList<VehicleInspectionSubject> subjects, JsonElement unitPolicy)
     {
         Subjects = subjects;
+        UnitPolicy = unitPolicy;
         _byId = subjects.ToDictionary(x => x.VehicleId, StringComparer.Ordinal);
     }
 
     public IReadOnlyList<VehicleInspectionSubject> Subjects { get; }
+
+    /// <summary>Authored catalogue-wide measurement policy, preserved without unit reinterpretation.</summary>
+    public JsonElement UnitPolicy { get; }
 
     public bool TryGetSubject(string vehicleId, out VehicleInspectionSubject? subject)
     {
@@ -44,16 +48,26 @@ public sealed class VehicleInspectionCatalogue
         foreach (var item in chassisRoot.GetProperty("chassis").EnumerateArray())
         {
             var id = RequiredString(item, "id");
-            var dimensions = item.GetProperty("dimensionsM");
-            var hardpoints = ReadUniqueStrings(item, "hardpoints", id);
+            var dimensions = RequiredObject(item, "dimensionsM", id);
             var definition = new ChassisInspectionDefinition(
                 id,
                 RequiredString(item, "name"),
                 RequiredString(item, "environment"),
+                ReadPositiveFinite(item, "dryMassT", id),
+                ReadPositiveFinite(item, "payloadKg", id),
+                ReadNonNegativeInteger(item, "crewSeats", id),
+                ReadNonNegativeInteger(item, "passengerSeats", id),
                 ReadPositiveFinite(dimensions, "length", id),
                 ReadPositiveFinite(dimensions, "width", id),
                 ReadPositiveFinite(dimensions, "height", id),
-                hardpoints);
+                ReadUniqueStrings(item, "hardpoints", id),
+                RequiredObject(item, "powerBus", id).Clone(),
+                RequiredObject(item, "thermal", id).Clone(),
+                RequiredObject(item, "mobility", id).Clone(),
+                RequiredObject(item, "protection", id).Clone(),
+                RequiredObject(item, "service", id).Clone(),
+                ReadUniqueStrings(item, "dependencies", id),
+                ReadUniqueStrings(item, "compatibleFamilies", id));
             if (!chassisById.TryAdd(id, definition))
                 throw new InvalidDataException($"Duplicate chassis identity '{id}'.");
         }
@@ -66,7 +80,7 @@ public sealed class VehicleInspectionCatalogue
             if (!vehicleIds.Add(id))
                 throw new InvalidDataException($"Duplicate vehicle identity '{id}'.");
 
-            var nestedChassisId = RequiredString(item.GetProperty("chassis"), "id");
+            var nestedChassisId = RequiredString(RequiredObject(item, "chassis", id), "id");
             var referencedChassisId = RequiredString(item, "chassisDefinition");
             if (!StringComparer.Ordinal.Equals(nestedChassisId, referencedChassisId))
                 throw new InvalidDataException($"Vehicle '{id}' has conflicting nested and canonical chassis identities.");
@@ -81,24 +95,42 @@ public sealed class VehicleInspectionCatalogue
                 id,
                 RequiredString(item, "name"),
                 environment,
+                RequiredString(item, "family"),
                 RequiredString(item, "role"),
+                RequiredObject(item, "configuration", id).Clone(),
+                ReadUniqueStrings(item, "crew", id),
+                RequiredObject(item, "capacity", id).Clone(),
+                ReadUniqueStrings(item, "readinessDependencies", id),
+                RequiredObject(item, "commanderConsequences", id).Clone(),
+                ReadUniqueStrings(item, "electronicSystems", id),
+                RequiredObject(item, "integrationModel", id).Clone(),
+                OptionalString(item, "cutSheet"),
                 chassis));
         }
 
         if (subjects.Count == 0)
             throw new InvalidDataException("The vehicle catalogue contains no inspection subjects.");
 
-        return new VehicleInspectionCatalogue(subjects.AsReadOnly());
+        return new VehicleInspectionCatalogue(subjects.AsReadOnly(),
+            RequiredObject(chassisRoot, "unitPolicy", "chassis catalogue").Clone());
     }
 
     private static void RequireSchema(JsonElement root, string expected, string collection)
     {
         if (root.ValueKind != JsonValueKind.Object ||
             !root.TryGetProperty("schema", out var schema) ||
+            schema.ValueKind != JsonValueKind.String ||
             schema.GetString() != expected ||
             !root.TryGetProperty(collection, out var entries) ||
             entries.ValueKind != JsonValueKind.Array)
             throw new InvalidDataException($"Expected schema '{expected}' with an array '{collection}' collection.");
+    }
+
+    private static JsonElement RequiredObject(JsonElement parent, string property, string ownerId)
+    {
+        if (!parent.TryGetProperty(property, out var value) || value.ValueKind != JsonValueKind.Object)
+            throw new InvalidDataException($"'{ownerId}' requires an object '{property}'.");
+        return value;
     }
 
     private static string RequiredString(JsonElement parent, string property)
@@ -108,6 +140,15 @@ public sealed class VehicleInspectionCatalogue
             string.IsNullOrWhiteSpace(value.GetString()))
             throw new InvalidDataException($"Required non-empty string '{property}' is missing.");
         return value.GetString()!;
+    }
+
+    private static string? OptionalString(JsonElement parent, string property)
+    {
+        if (!parent.TryGetProperty(property, out var value))
+            return null;
+        if (value.ValueKind != JsonValueKind.String || string.IsNullOrWhiteSpace(value.GetString()))
+            throw new InvalidDataException($"Optional string '{property}' must be non-empty when supplied.");
+        return value.GetString();
     }
 
     private static IReadOnlyList<string> ReadUniqueStrings(JsonElement parent, string property, string ownerId)
@@ -134,7 +175,16 @@ public sealed class VehicleInspectionCatalogue
             !value.TryGetDouble(out var number) ||
             !double.IsFinite(number) ||
             number <= 0)
-            throw new InvalidDataException($"'{ownerId}' requires a positive finite '{property}' dimension.");
+            throw new InvalidDataException($"'{ownerId}' requires a positive finite '{property}'.");
+        return number;
+    }
+
+    private static int ReadNonNegativeInteger(JsonElement parent, string property, string ownerId)
+    {
+        if (!parent.TryGetProperty(property, out var value) ||
+            !value.TryGetInt32(out var number) ||
+            number < 0)
+            throw new InvalidDataException($"'{ownerId}' requires a non-negative integer '{property}'.");
         return number;
     }
 }
@@ -144,17 +194,38 @@ public sealed record VehicleInspectionSubject(
     string VehicleId,
     string Name,
     string Environment,
+    string Family,
     string Role,
+    JsonElement Configuration,
+    IReadOnlyList<string> Crew,
+    JsonElement Capacity,
+    IReadOnlyList<string> ReadinessDependencies,
+    JsonElement CommanderConsequences,
+    IReadOnlyList<string> ElectronicSystems,
+    JsonElement IntegrationModel,
+    string? CutSheet,
     ChassisInspectionDefinition Chassis);
 
+/// <summary>Authored chassis envelope and engineering profile; nested profiles retain their JSON types.</summary>
 public sealed record ChassisInspectionDefinition(
     string ChassisId,
     string Name,
     string Environment,
+    double DryMassTonnes,
+    double PayloadKilograms,
+    int CrewSeats,
+    int PassengerSeats,
     double LengthMetres,
     double WidthMetres,
     double HeightMetres,
-    IReadOnlyList<string> Hardpoints);
+    IReadOnlyList<string> Hardpoints,
+    JsonElement PowerBus,
+    JsonElement Thermal,
+    JsonElement Mobility,
+    JsonElement Protection,
+    JsonElement Service,
+    IReadOnlyList<string> Dependencies,
+    IReadOnlyList<string> CompatibleFamilies);
 
 /// <summary>
 /// Immutable selection state for an inspection surface. Selection is not fleet assignment,
