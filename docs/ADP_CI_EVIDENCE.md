@@ -3,15 +3,13 @@
 **Status:** The raWWar provider evidence artifacts and exact-source observer path are implemented on `development`. Exact-source observation succeeded for a historical approved workflow revision; the current development head is fail-closed because its workflow bytes no longer match the approved baseline. This is a read-only evidence lane; it does not authorize repository writes or release operations.
 
 
-## Current exact-head status — 2026-12-12
+## Latest verified code-bearing status — 2026-12-12
 
 | Evidence | Exact result |
 |---|---|
 | Latest code-bearing source head | `6ddfd2b80cc8930bcec3f66ec2d8b29e707c52bc` (subsequent checkpoint commits are documentation-only) |
 | Last verified provider build/contract run | [#49080130896](https://github.com/TrentBest/raWWar/actions/runs/49080130896) — **success**, 555/555 contracts passed on the code-bearing head |
-
 | Last completed CiAi exact-source observer | [#49080130875](https://github.com/TrentBest/raWWar/actions/runs/49080130875) — **fail-closed** on the code-bearing head |
-
 | Observer reason | `workflow-definition.content-mismatch`; observed content SHA `71a23ce2edb2de697fe4c80e37a296d6485b46243017b809f82b84ff5183a195`, approved content SHA `97f53e96f2afad6c758f758204304e6e197fe4a26bd84d5c85e56113fe751c4c` |
 | Approved workflow revision | `4abb6b403a2cda30f0cfc47a8e8ce793e50ba843` |
 | Sith Policy | [#49080501270](https://github.com/TrentBest/raWWar/actions/runs/49080501270) — **non-compliant**, five branches present |
