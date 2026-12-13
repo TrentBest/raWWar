@@ -1,6 +1,21 @@
 # raWWar ADP build evidence
 
-**Status:** The provider evidence and exact-source CiAi observation are implemented on `development`. This is a read-only evidence lane; it does not authorize repository writes or release operations.
+**Status:** The raWWar provider evidence artifacts and exact-source observer path are implemented on `development`. Exact-source observation succeeded for a historical approved workflow revision; the current development head is fail-closed because its workflow bytes no longer match the approved baseline. This is a read-only evidence lane; it does not authorize repository writes or release operations.
+
+
+## Current exact-head status — 2026-12-12
+
+| Evidence | Exact result |
+|---|---|
+| raWWar development head | `33ffeb0a0b13822fb11ea34dc11ddaef372be111` |
+| Provider build/contract run | [#49015540017](https://github.com/TrentBest/raWWar/actions/runs/49015540017) — **success** |
+| CiAi exact-source observer | [#49015540019](https://github.com/TrentBest/raWWar/actions/runs/49015540019) — **fail-closed** |
+| Observer reason | `workflow-definition.content-mismatch` against approved workflow SHA `4abb6b403a2cda30f0cfc47a8e8ce793e50ba843` |
+| Sith Policy | [#49015540027](https://github.com/TrentBest/raWWar/actions/runs/49015540027) — **non-compliant**, five branches present |
+
+The current provider build passed. The observer resolved the source run and artifacts and built its pinned observer, but rejected the current workflow definition as untrusted. This is a protected workflow-approval mismatch, not a raWWar source-build failure. Keep the observer fail-closed and do not change `CIAI_APPROVED_WORKFLOW_SHA` without explicit creator approval. The five-branch policy failure is independent: the three noncanonical branches correspond to open draft PRs #10, #14, and #15. No branch was deleted and no PR was merged.
+
+The historical first independently reconciled run below remains valid evidence for its exact source commit and then-approved workflow bytes; it must not be generalized into a claim that the current development head has a trusted CiAi verdict.
 
 ## What the provider emits
 
