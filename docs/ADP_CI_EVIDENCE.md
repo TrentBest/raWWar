@@ -7,16 +7,16 @@
 
 | Evidence | Exact result |
 |---|---|
-| raWWar development head | `2121dd73a1ab18fbb749fb590efb816c7237d99b` (documentation-only tip; last code-bearing head `6ddfd2b80cc8930bcec3f66ec2d8b29e707c52bc`) |
+| Latest code-bearing source head | `6ddfd2b80cc8930bcec3f66ec2d8b29e707c52bc` (subsequent checkpoint commits are documentation-only) |
 | Last verified provider build/contract run | [#49080130896](https://github.com/TrentBest/raWWar/actions/runs/49080130896) — **success**, 555/555 contracts passed on the code-bearing head |
-| Current documentation-tip build | [#49080501112](https://github.com/TrentBest/raWWar/actions/runs/49080501112) — in progress at last review |
+
 | Last completed CiAi exact-source observer | [#49080130875](https://github.com/TrentBest/raWWar/actions/runs/49080130875) — **fail-closed** on the code-bearing head |
-| Current documentation-tip observer | [#49080501106](https://github.com/TrentBest/raWWar/actions/runs/49080501106) — in progress at last review |
+
 | Observer reason | `workflow-definition.content-mismatch`; observed content SHA `71a23ce2edb2de697fe4c80e37a296d6485b46243017b809f82b84ff5183a195`, approved content SHA `97f53e96f2afad6c758f758204304e6e197fe4a26bd84d5c85e56113fe751c4c` |
 | Approved workflow revision | `4abb6b403a2cda30f0cfc47a8e8ce793e50ba843` |
 | Sith Policy | [#49080501270](https://github.com/TrentBest/raWWar/actions/runs/49080501270) — **non-compliant**, five branches present |
 
-The last code-bearing provider build passed, including the exact workflow provenance artifact, local package-content validation, executable contract suite, event-frame verification, and checked-in examples. The only commits after that verified code head update the work queue and this evidence document; the exact documentation-tip build and observer are recorded above. The CiAi observer resolved the exact build and verified provider provenance and required build evidence, but rejected the workflow definition as untrusted. Its report records `workflowProvenanceValid: true`, `requiredEvidenceComplete: true`, `workflowDefinitionTrust.trusted: false`, `testResultReport.valid: false`, and overall `complete: false`. This is a protected workflow-approval mismatch, not a raWWar source-build failure. Keep the observer fail-closed and do not change `CIAI_APPROVED_WORKFLOW_SHA` without explicit creator approval.
+The last code-bearing provider build passed, including the exact workflow provenance artifact, local package-content validation, executable contract suite, event-frame verification, and checked-in examples. Subsequent commits in this checkpoint update only the maintained work queue and ADP evidence documentation; they do not change the provider workflow definition or game source. The evidence table intentionally reports the last verified code-bearing source head rather than chasing documentation-only commit SHAs. The CiAi observer resolved the exact build and verified provider provenance and required build evidence, but rejected the workflow definition as untrusted. Its report records `workflowProvenanceValid: true`, `requiredEvidenceComplete: true`, `workflowDefinitionTrust.trusted: false`, `testResultReport.valid: false`, and overall `complete: false`. This is a protected workflow-approval mismatch, not a raWWar source-build failure. Keep the observer fail-closed and do not change `CIAI_APPROVED_WORKFLOW_SHA` without explicit creator approval.
 
 The five-branch Sith Policy failure is independent: the three noncanonical branches correspond to open draft PRs #10, #14, and #15. No branch was deleted and no PR was merged. The historical first independently reconciled run below remains valid evidence for its exact source commit and then-approved workflow bytes; it must not be generalized into a claim that the current development head has a trusted CiAi verdict.
 
