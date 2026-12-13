@@ -73,6 +73,10 @@ The first proof should reuse existing scene and observer contracts where possibl
 
 raWWar can supply a fighter catalogue and selection metadata when the subject assets and semantic identities are ready. Starbase 01 is the first useful existing fixture; a fighter/vehicle is the second proof that the abstraction is not secretly a starbase viewer.
 
+The current raWWar data already contains ten vehicle definitions joined to ten chassis definitions. The candidate second subject is `vehicle.starfighter_mk1` (Vanguard Starfighter), whose `chassis.starfighter_01` record declares a 14 × 9.5 × 4.2 m envelope in `data/vehicle-chassis.json`. The new executable contract check requires every vehicle's nested chassis identity, canonical chassis reference, environment, and positive finite dimensions to agree. These are authored simulation envelopes, not renderable geometry or a real-world engineering claim.
+
+**Important presentation gap:** the catalogue does not yet declare a renderer coordinate frame, axis orientation, assembly pivot, or source mesh for each vehicle. The dimensions are useful candidate framing inputs only; they must not be used to invent a pivot or silently establish a shared world frame. The starfighter becomes a valid second preview fixture only after its geometry and those presentation semantics are authored and verified.
+
 The visitor-facing Pages journey can later introduce the viewer as an in-world hangar or fleet-selection inspection station. The selector's narrative and diegetic framing belong to raWWar/StoryBuilder; the live 3D preview behavior remains Visualize-owned.
 
 ## Evidence boundary
