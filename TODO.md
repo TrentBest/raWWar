@@ -1,5 +1,15 @@
 # raWWar — Maintained Work Queue
 
+## Current checkpoint — 2026-12-13 (hangar registry review)
+
+- **Latest raWWar source head:** `a0fecf2cf1dd9a073429c53ab17685e7ad2fec19` — [Add diegetic hangar vehicle registry surface](https://github.com/TrentBest/raWWar/commit/a0fecf2cf1dd9a073429c53ab17685e7ad2fec19).
+- **Exact-head build and contract checks:** [run #49148919125](https://github.com/TrentBest/raWWar/actions/runs/49148919125) passed on that exact head. The source build is verified; this does not by itself verify Pages publication or browser interaction.
+- **Hangar registry:** `site/hangar.js` now loads the authored vehicle and chassis JSON catalogues, validates schema identifiers and the vehicle/chassis identity crosswalk, and renders ten selectable read-only vehicle dossiers. It exposes configuration, crew, capacity, readiness prerequisites, systems, chassis engineering profiles, service/integration data, and commander consequences. The panel pauses bounded hangar locomotion while open and clearly labels the data as authored catalogue content, not live fleet state.
+- **Preview limitation:** no authoritative vehicle model URI, coordinate frame, local origin, or inspection pivot exists in the catalogue. The registry correctly reports 3D preview unavailable. CSS hangar craft silhouettes are not catalogue-backed 3D subjects. Soldier Field is a separate procedural mesh experiment, not a verified starfighter asset. Do not fabricate model metadata or substitute simulation dimensions for render bounds.
+- **Documentation alignment:** `docs/VEHICLE_INSPECTION_CONTRACT.md` and `docs/STORYBUILDER_PAGES_COORDINATION.md` now document the implemented browser registry and its boundaries.
+- **Pages publication:** the Pages workflow for this head was cancelled during overlapping pushes; no deployment of `a0fecf2` is claimed. Re-run only after the source/documentation checkpoint settles, then verify the public route separately.
+- **Governance:** Sith Policy remains failed because the repository still has five branches instead of exactly `development` and `master`. CiAi exact-commit observation remains in progress at last check. No branch deletion, merge, trust-baseline change, master mutation, or release was performed.
+
 **Owner:** raWWar engineering assistant (raWWar repository only)  
 **Working branch:** `development`  
 **Open draft PRs:** [#10 — ADP integration](https://github.com/TrentBest/raWWar/pull/10), [#14 — exact-source TRX/provenance](https://github.com/TrentBest/raWWar/pull/14), [#15 — CiAi diagnostic bridge](https://github.com/TrentBest/raWWar/pull/15)  
