@@ -54,3 +54,14 @@ Those values are catalogue/simulation facts, not verified real-world engineering
 `VehicleInspectionCatalogueChecks` exercises all ten subjects, unit-policy preservation, the starfighter identity crosswalk and engineering envelope, numeric configuration preservation, mixed string/numeric capacity values, vehicle and chassis engineering profile exposure, successful selection, stale-input rejection, unknown-ID rejection, idempotence, clear semantics, and rejection of missing configuration or conflicting chassis identity.
 
 Run the repository's exact-source build/contract workflow to verify this implementation. A passing domain contract does not establish live AnyApp composition or Renderer/Visualize/Physics integration.
+
+
+## Browser hangar registry consumer
+
+The Pages hangar now exposes a read-only **Vehicle registry** panel implemented by `site/hangar.js`. It fetches the same checked-in `data/vehicles.json` and `data/vehicle-chassis.json` catalogues, checks the expected schema identifiers and vehicle-to-chassis identity crosswalk, and renders the authored records as selectable dossier entries. The panel exposes authored configuration, crew roles, capacity, readiness prerequisites, electronic-system identities, chassis envelope, hardpoints, power/thermal/mobility/protection profiles, integration/commissioning, service, resource dependencies, compatible families, and commander consequences.
+
+The registry is a browser-side catalogue projection. Its local button selection is not yet wired to the C# `VehicleInspectionSession` revision protocol, a persistent player selection, or a live fleet inventory. Opening the panel pauses the bounded hangar locomotion; closing it restores the hangar interaction. The registry does not issue FSM_UserIO world commands or Physics operations.
+
+The panel deliberately states that the record is an authored configuration, not a built or assigned vehicle. It also reports **3D preview unavailable** because the vehicle catalogue has no verified model URI, coordinate frame, origin, or inspection pivot. The nearby CSS hangar craft silhouettes and Shuttle 07 are presentation geometry, not generated from these catalogue records. The procedural Soldier Field mesh is a separate experiment and is not a substitute starfighter asset.
+
+**Current visual boundary:** the registry provides a real catalogue selector and detailed authored dossier, but it does not yet provide the requested large interactive 3D subject viewport. The next safe integration step is a provider-owned generic preview contract plus a verified subject asset and explicit model-space metadata. Until those exist, keep the preview unavailable rather than synthesizing a fighter from simulation dimensions.
