@@ -1,5 +1,8 @@
 # StoryBuilder Pages coordination — raWWar
 
+**Hangar registry implementation update — 2026-12-13:** the raWWar Pages hangar now contains a working, read-only vehicle registry. It loads the authored vehicle and chassis JSON catalogues, validates the schema identifiers and vehicle/chassis crosswalk, and presents selectable vehicle dossiers with configuration, crew, capacity, readiness prerequisites, systems, engineering profiles, service and commander-consequence information. This is implemented browser presentation, not live fleet inventory or the C# revisioned session protocol. It explicitly reports that a 3D preview is unavailable because no authoritative model URI, coordinate frame, origin, or inspection pivot is authored. The CSS hangar silhouettes are not generated from catalogue records. The requested large interactive LMPB viewport remains a future integration, not a current feature.
+
+
 
 **Status correction — 2026-12-13:** Visualize `development` revision `c1921dd26758ffd95aeae04ed9e98f5db997afc3` now has a verified and deployed Starbase-specific subject-turntable correction. Its exact-head build/tests, observer proof, Sith Policy, and Pages deployment passed. The sample applies turntable rotation to subject vertices independently of camera orientation, with a regression assertion and implementation-boundary documentation. This does **not** yet establish the reusable multi-subject LMPB contract, a fighter mesh, or a raWWar consumer integration. raWWar's published embed remains pinned to its previously recorded Visualize revision; it has not been advanced by this provider deployment.
 
