@@ -3,8 +3,20 @@
 **Owner:** raWWar engineering assistant (raWWar repository only)  
 **Working branch:** `development`  
 **Open draft PRs:** [#10 — ADP integration](https://github.com/TrentBest/raWWar/pull/10), [#14 — exact-source TRX/provenance](https://github.com/TrentBest/raWWar/pull/14), [#15 — CiAi diagnostic bridge](https://github.com/TrentBest/raWWar/pull/15)  
-**Last reviewed:** 2026-12-10  
+**Last reviewed:** 2026-12-12  
 **Purpose:** Durable handoff and execution queue. Update this file as work is completed, priorities change, or the conversation is reset. The repository—not chat history—is the source of truth.
+
+## Current checkpoint — 2026-12-12
+
+- **Canonical branch/head:** `development` at `33ffeb0a0b13822fb11ea34dc11ddaef372be111`. The published `master` baseline is unchanged.
+- **Exact-head provider build:** [raWWar build and contract run #49015540017](https://github.com/TrentBest/raWWar/actions/runs/49015540017) succeeded on this head. The build/contract result is green; it is not by itself a trusted CiAi verdict or proof of a playable Experience.
+- **CiAi observation:** [run #49015540019](https://github.com/TrentBest/raWWar/actions/runs/49015540019) resolved the source evidence and built the pinned observer, then failed closed with `workflow-definition.content-mismatch` against approved workflow SHA `4abb6b403a2cda30f0cfc47a8e8ce793e50ba843`. Do not change `CIAI_APPROVED_WORKFLOW_SHA` without explicit owner approval. Preserve the fail-closed result; do not relabel it as a source build failure.
+- **Sith Policy:** [run #49015540027](https://github.com/TrentBest/raWWar/actions/runs/49015540027) correctly reports non-compliance because five branches exist: `development`, `master`, `integration/autonomous-development-pipeline`, `adp/rawwar-diagnostic-evidence-bridge`, and `adp/rawwar-trusted-build-evidence`. The associated draft PRs #10, #14, and #15 remain open. Their unique work has not been reconciled here; no branch deletion, PR merge, or history rewrite is authorized.
+- **Pages:** [deployment run #48885537734](https://github.com/TrentBest/raWWar/actions/runs/48885537734) successfully deployed source `f00eb048d82b3c64fa37b6562de4bd775c54f980`. That source includes the mobile-safe Starbase survey fallback and current art-direction feedback. The three later commits through the current head are documentation/coordination changes; no newer site change is present. Public-route and physical mobile-device verification remain outstanding.
+- **StoryBuilder coordination:** `docs/STORYBUILDER_PAGES_COORDINATION.md` records the 2026-12-11 mobile/science-fiction feedback and 2026-12-12 Live Model Preview Builder (LMPB) direction. The LMPB is a raWWar consumer request, not an accepted provider capability. StoryBuilder may place a future fleet-inspection station inside the arrival → hangar → Shuttle 07 → planetary-operations story, but must not describe it as implemented.
+- **Domain/runtime truth:** raWWar already has bounded spatial, identity, event-history, replay, campaign, agency, inhabited-place, navigation, formation, pilot-station, and arrival-handoff slices. It is not a complete continuously running galaxy simulation. `RaWWarMicroBundle.Load` still composes no domain capability and `Arbitrate` still returns `false`; the manifests do not prove end-to-end AnyApp loading.
+- **Next implementation gate:** keep raWWar-side world/subject identity and semantic selection authoritative; obtain a provider-owned, reusable 3D inspection/interior path through Visualize and the agreed Renderer boundary before claiming a live 3D hangar. Do not duplicate a renderer or Physics solver, invent shared DTOs, or claim the current CSS hangar/cabin are true 3D. Record provider needs as raWWar-owned requests and continue independently executable domain work until the provider contract is verified.
+- **Safety:** no trust baseline change, privileged dispatch, merge, package publication, release, branch deletion, or master mutation occurred.
 
 ## Operating rules
 
