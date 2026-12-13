@@ -1,5 +1,18 @@
 # raWWar — Maintained Work Queue
 
+## Current checkpoint — 2026-12-13 (hangar registry and Pages)
+
+- **Latest reviewed development head:** `234ba586438c632e9e7861b2b997ccb1ff0bb615`. The browser registry source, Pages packaging, and StoryBuilder/contract documentation are committed on `development`; `master` remains untouched.
+- **Vehicle domain projection:** the C# inspection contract exposes all ten authored vehicle and chassis profiles, preserving JSON types, with immutable revisioned selection. Exact implementation build [#49148609324](https://github.com/TrentBest/raWWar/actions/runs/49148609324) passed **568/568** executable contracts; latest documentation-head build [#49149121526](https://github.com/TrentBest/raWWar/actions/runs/49149121526) also passed.
+- **Hangar browser registry:** `site/index.html`, `site/hangar.js`, and `site/styles.css` now provide an accessible, responsive, diegetic Vehicle Registry. It reads the original catalogue JSON copied by the Pages workflow, validates the chassis crosswalk, and renders ten selectable read-only dossiers. The panel pauses hangar locomotion and does not imply assigned crew, production, readiness, fleet inventory, or model availability.
+- **Pages artifact:** [run #49149090893](https://github.com/TrentBest/raWWar/actions/runs/49149090893) completed the site build, Visualize mapping checks, arrival trace verification, registry browser-contract test (**5/5 passed**), and artifact upload. The deployment job was still in progress at last check; **do not claim public deployment or public-route verification yet**.
+- **Preview boundary:** no authoritative vehicle model URI, coordinate frame, local origin, or inspection pivot is linked in the catalogue. The registry correctly reports 3D preview unavailable. The CSS hangar silhouettes are not verified model assets. Visualize's reusable multi-subject LMPB consumer integration remains outstanding.
+- **StoryBuilder handoff:** `docs/STORYBUILDER_PAGES_COORDINATION.md` now distinguishes the implemented read-only registry from the unimplemented 3D preview, Renderer/Physics integration, and StoryBuilder runtime connection. The optional hangar beat does not interrupt the orbital arrival → Shuttle 07 → planetary operations path.
+- **ADP / CiAi:** exact-source observer [#49149090948](https://github.com/TrentBest/raWWar/actions/runs/49149090948) failed closed on the existing workflow-definition content mismatch. Do not change `CIAI_APPROVED_WORKFLOW_SHA` or weaken trust checks.
+- **Sith Policy / branches:** policy remains failed because five branches remain instead of exactly `development` and `master`: `development`, `master`, `integration/autonomous-development-pipeline`, `adp/rawwar-diagnostic-evidence-bridge`, and `adp/rawwar-trusted-build-evidence`. PRs #10, #14, and #15 still contain unreconciled branch-only work. **None is ready for deletion.**
+- **Safety:** no merge, branch deletion, `master` mutation, package publication, release, trust-baseline change, or privileged workflow dispatch occurred.
+
+
 ## Current checkpoint — 2026-12-13 (hangar registry review)
 
 - **Latest raWWar source head:** `a0fecf2cf1dd9a073429c53ab17685e7ad2fec19` — [Add diegetic hangar vehicle registry surface](https://github.com/TrentBest/raWWar/commit/a0fecf2cf1dd9a073429c53ab17685e7ad2fec19).
