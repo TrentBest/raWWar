@@ -1,5 +1,13 @@
 # StoryBuilder Pages coordination — raWWar
 
+
+**Status correction — 2026-12-13:** Visualize `development` revision `c1921dd26758ffd95aeae04ed9e98f5db997afc3` now has a verified and deployed Starbase-specific subject-turntable correction. Its exact-head build/tests, observer proof, Sith Policy, and Pages deployment passed. The sample applies turntable rotation to subject vertices independently of camera orientation, with a regression assertion and implementation-boundary documentation. This does **not** yet establish the reusable multi-subject LMPB contract, a fighter mesh, or a raWWar consumer integration. raWWar's published embed remains pinned to its previously recorded Visualize revision; it has not been advanced by this provider deployment.
+
+The raWWar catalogue-backed inspection contract is implemented and tested: ten authored vehicle/chassis identities, immutable revisioned selection, and a Vanguard Starfighter candidate. It supplies semantic identity and authored simulation dimensions only. There is still no verified mesh URI, axis/coordinate frame, origin, or preview pivot for the starfighter, so the large inspection viewport must remain gated rather than fabricating geometry metadata.
+
+The future hangar beat remains optional within orbital arrival → Starbase 01 → hangar → Shuttle 07 → planetary operations. raWWar owns subject meaning and selection semantics; Visualize owns the reusable preview surface; GUI/host owns catalogue controls and input routing; StoryBuilder owns narrative continuity and destination registration. No StoryBuilder runtime integration or new raWWar Pages deployment is claimed.
+
+
 **Status:** Active coordination record; narrative authoring and runtime integration are separate work  
 **Owning repository:** raWWar  
 **Narrative coordinator:** StoryBuilder  
