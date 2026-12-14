@@ -1,3 +1,13 @@
+## Current checkpoint — 2026-12-14 (generated-feature identity text-boundary coverage)
+
+- **Domain regression increment:** the existing strict UTF-8 contract for `GeneratedFeatureId.CreateV1` now has independent malformed-UTF-16 checks for both `generatorVersion` and `featureDomain`. The implementation already used strict UTF-8; this closes a test-coverage gap without changing V1 bytes or identity semantics.
+- **Implementation/test commit:** [`4020b85`](https://github.com/TrentBest/raWWar/commit/4020b85d44e1dd617910188dc0e92d6a45a34fa2) updates the executable contract suite.
+- **Documentation commit:** [`0b920ca`](https://github.com/TrentBest/raWWar/commit/0b920ca47c79aa2bd6071b2e23bfa0393badda1a) states the two independently tested text boundaries in the generation architecture.
+- **Exact-source build:** run [#49223287137](https://github.com/TrentBest/raWWar/actions/runs/49223287137) was in progress when this checkpoint was written; no pass is claimed.
+- **CiAi observer:** run [#49223287153](https://github.com/TrentBest/raWWar/actions/runs/49223287153) was in progress; its independent workflow-definition trust check remains authoritative and fail-closed.
+- **Sith Policy:** run [#49223287136](https://github.com/TrentBest/raWWar/actions/runs/49223287136) failed because the repository still has five branches instead of exactly `development` and `master`. The three noncanonical branches remain owner-controlled and are not deletion-ready.
+- **Scope:** no identity format, generated-world behavior, StoryBuilder narrative IDs, Pages source, deployment, package, trust pin, branch topology, or `master` content changed.
+
 ## Current checkpoint — 2026-12-14 (strict world identity and branch audit)
 
 - **Development source head:** `93a9b5fd70b9a1a6b82824936ddb2decde3da177`. `WorldEntityId.Create` now encodes its text inputs with strict UTF-8, rejecting malformed UTF-16 instead of silently substituting replacement bytes. Contract checks cover malformed simulation-model version and entity-kind values. This aligns the canonical text boundary with `GeneratedFeatureId`.
