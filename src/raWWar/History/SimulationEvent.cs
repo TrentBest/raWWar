@@ -16,6 +16,7 @@ namespace TheSingularityWorkshop.raWWar.History;
 public readonly record struct SimulationEventId(string Value)
 {
     public const byte CurrentVersion = 1;
+    private static readonly UTF8Encoding StrictUtf8 = new(false, true);
 
     public static SimulationEventId Create(
         ulong worldSeed,
@@ -28,6 +29,9 @@ public readonly record struct SimulationEventId(string Value)
         ArgumentException.ThrowIfNullOrWhiteSpace(simulationModelVersion);
         ArgumentException.ThrowIfNullOrWhiteSpace(eventDomain);
         ArgumentNullException.ThrowIfNull(logicalTimeKey);
+        ValidateUtf8(simulationModelVersion, nameof(simulationModelVersion));
+        ValidateUtf8(eventDomain, nameof(eventDomain));
+        ValidateUtf8(logicalTimeKey, nameof(logicalTimeKey));
         if (canonicalAddress.IsEmpty)
             throw new ArgumentException("A canonical entity or region address is required.", nameof(canonicalAddress));
 
@@ -44,7 +48,16 @@ public readonly record struct SimulationEventId(string Value)
         return new SimulationEventId(Convert.ToHexString(SHA256.HashData(stream.ToArray())));
     }
 
-    private static void WriteUtf8(Stream stream, string value) => WriteBytes(stream, Encoding.UTF8.GetBytes(value));
+    private static void ValidateUtf8(string value, string parameterName)
+    {
+        try { _ = StrictUtf8.GetByteCount(value); }
+        catch (EncoderFallbackException exception)
+        {
+            throw new ArgumentException("Text identity fields must contain valid Unicode scalar values.", parameterName, exception);
+        }
+    }
+
+    private static void WriteUtf8(Stream stream, string value) => WriteBytes(stream, StrictUtf8.GetBytes(value));
 
     private static void WriteBytes(Stream stream, ReadOnlySpan<byte> value)
     {
@@ -100,6 +113,9 @@ public sealed class SimulationEvent
         ArgumentException.ThrowIfNullOrWhiteSpace(simulationModelVersion);
         ArgumentException.ThrowIfNullOrWhiteSpace(eventDomain);
         ArgumentNullException.ThrowIfNull(logicalTimeKey);
+        ValidateUtf8(simulationModelVersion, nameof(simulationModelVersion));
+        ValidateUtf8(eventDomain, nameof(eventDomain));
+        ValidateUtf8(logicalTimeKey, nameof(logicalTimeKey));
         if (canonicalAddress.IsEmpty)
             throw new ArgumentException("A canonical entity or region address is required.", nameof(canonicalAddress));
         return new SimulationEvent(worldSeed, simulationModelVersion, canonicalAddress,
