@@ -1,3 +1,18 @@
+## Current exact-head checkpoint — 2026-12-14 (strict world identity)
+
+| Evidence | Exact result at checkpoint |
+|---|---|
+| Development source head | `93a9b5fd70b9a1a6b82824936ddb2decde3da177` |
+| Identity change | `WorldEntityId.Create` now uses strict UTF-8 for simulation-model version and entity-kind inputs; malformed UTF-16 is rejected rather than replacement-encoded. |
+| Regression coverage | Contract checks reject malformed UTF-16 in both text inputs. |
+| Exact-head provider build/contracts | [run #49217238350](https://github.com/TrentBest/raWWar/actions/runs/49217238350) — queued when this checkpoint was written; no pass claimed. |
+| CiAi exact-source observer | [run #49217238307](https://github.com/TrentBest/raWWar/actions/runs/49217238307) — queued; no verdict claimed. |
+| Sith Policy | [run #49217238518](https://github.com/TrentBest/raWWar/actions/runs/49217238518) — pending; current observed inventory contains five branches. |
+
+The source change closes a canonicalization ambiguity: the default UTF-8 encoder can replace unpaired UTF-16 surrogates, potentially collapsing malformed caller input onto replacement bytes. Strict encoding rejects malformed text before identity bytes are hashed. This is a deterministic identity-input validation improvement; it does not change the V1 byte layout for valid Unicode inputs.
+
+Branch reconciliation remains a separate owner-controlled gate. The current audit finds the old integration branch's core world-entity, agency, and inhabited-place source contracts already represented on development, with stronger committed-history validation in the current `InhabitedPlaceActivity`. Its unique design documents, GUI/WebPage requests, and observation tooling remain unadopted and require an explicit disposition. PR #14's TRX writer/test code is present on development; PR #14 and #15 workflow deltas still require focused review. No branch is deletion-ready.
+
 # raWWar ADP build evidence
 
 ## Current development checkpoint — 2026-12-14 (semantic world-feature identity)
