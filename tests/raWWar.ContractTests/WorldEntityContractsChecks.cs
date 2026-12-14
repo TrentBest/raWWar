@@ -20,6 +20,18 @@ internal static class WorldEntityContractsChecks
         catch (ArgumentException) { rejectedEmptyAddress = true; }
         check(rejectedEmptyAddress, "World entity identity rejects a missing canonical origin address");
 
+        var rejectedMalformedModelVersion = false;
+        try { _ = WorldEntityId.Create(42, "\uD800", "inhabited-place", address, 7); }
+        catch (ArgumentException) { rejectedMalformedModelVersion = true; }
+        check(rejectedMalformedModelVersion,
+            "World entity identity rejects malformed UTF-16 in the simulation-model version");
+
+        var rejectedMalformedEntityKind = false;
+        try { _ = WorldEntityId.Create(42, "universe-model", "\uD800", address, 7); }
+        catch (ArgumentException) { rejectedMalformedEntityKind = true; }
+        check(rejectedMalformedEntityKind,
+            "World entity identity rejects malformed UTF-16 in the entity kind");
+
         var organization = new WorldEntityPrincipalId("organization:imperial-garrison");
         var directOperator = new WorldEntityPrincipalId("person:commander");
         var delegatedOperator = new WorldEntityPrincipalId("person:quartermaster");
