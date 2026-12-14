@@ -260,7 +260,7 @@ try { _ = GeneratedFeatureId.CreateV1(123, "v1", encodedSpatialAddress, " ", 7);
 catch (ArgumentException) { emptyFeatureDomainRejected = true; }
 Check(emptyFeatureDomainRejected, "Generated feature identity rejects an empty feature domain");
 var invalidFeatureDomainUtf8Rejected = false;
-try { _ = GeneratedFeatureId.CreateV1(123, "v1", encodedSpatialAddress, "\\uD800", 7); }
+try { _ = GeneratedFeatureId.CreateV1(123, "v1", encodedSpatialAddress, "\uD800", 7); }
 catch (EncoderFallbackException) { invalidFeatureDomainUtf8Rejected = true; }
 Check(invalidFeatureDomainUtf8Rejected, "Generated feature identity rejects malformed UTF-16 instead of lossy UTF-8 replacement");
 
