@@ -1,9 +1,28 @@
 # raWWar ADP build evidence
 
+## Current development checkpoint — 2026-12-14 (semantic world-feature identity)
+
+| Evidence | Exact result |
+|---|---|
+| Development source head | `16aaddf92e4755da66ae15e9aac637a6e2f25d6c` |
+| Exact-source provider build | [run #49212802302](https://github.com/TrentBest/raWWar/actions/runs/49212802302) — **success** |
+| Build/contract workflow | Solution build, local package-content verification, executable contract checks, exact provenance/TRX packaging, event-frame reference verification, and checked-in usage examples all passed on the exact source head. |
+| CiAi exact-source observer | [run #49212802298](https://github.com/TrentBest/raWWar/actions/runs/49212802298) — **fail-closed** |
+| Observer reason | `workflow-definition.content-mismatch`; observed workflow content SHA-256 `71a23ce2edb2de697fe4c80e37a296d6485b46243017b809f82b84ff5183a195`; approved content SHA-256 `97f53e96f2afad6c758f758204304e6e197fe4a26bd84d5c85e56113fe751c4c`. |
+| Sith Policy | [run #49212802323](https://github.com/TrentBest/raWWar/actions/runs/49212802323) — **non-compliant**, five branches present rather than the exact `development` + `master` pair. |
+
+The latest source increment implements `GeneratedFeatureId.CreateV1`: a deterministic semantic identity derived from the world seed, generator version, canonical spatial-address V1 bytes, exact feature-domain text, and feature ordinal. Its binary contract, SHA-256 reference vector, boundary tests, and runnable hierarchical-address example are documented in [Galaxy Generation and Spatial Refinement](GALAXY_GENERATION_AND_SPATIAL_REFINEMENT.md). This is a raWWar procedural-world identity, not a StoryBuilder place/scene/beat ID, a simulation-event identity, or a Physics locator.
+
+The provider build is green on the exact source head. The CiAi observer independently retrieved the exact source evidence and built its pinned observer, but rejected the workflow definition because its bytes differ from the approved baseline. This is a trust-policy mismatch, not a raWWar build or contract failure. Preserve the fail-closed behavior; do not change `CIAI_APPROVED_WORKFLOW_SHA`, the approved digest, or the trust policy without explicit owner approval and reviewed provenance.
+
+Sith Policy independently sees these five branches: `development`, `master`, `integration/autonomous-development-pipeline`, `adp/rawwar-diagnostic-evidence-bridge`, and `adp/rawwar-trusted-build-evidence`. The noncanonical branches contain unreconciled work. Do not delete, rewrite, or merge them autonomously. Draft PR [#15](https://github.com/TrentBest/raWWar/pull/15) remains an evidence-bridge candidate; its unique changes must be selectively reconciled rather than merged wholesale.
+
+The exact-source StoryBuilder handoff is recorded in [issue #26 comment](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7687568318). It explicitly keeps generated world-feature identity separate from canonical narrative identities. No Pages source, artifact, or deployment was changed by this increment; the existing orbital arrival → Starbase 01 → hangar → Shuttle 07 → planetary-operations story remains the current narrative.
+
 **Status:** The raWWar provider evidence artifacts and exact-source observer path are implemented on `development`. Exact-source observation succeeded for a historical approved workflow revision; the current development head is fail-closed because its workflow bytes no longer match the approved baseline. This is a read-only evidence lane; it does not authorize repository writes or release operations.
 
 
-## Latest verified code-bearing status — 2026-12-12
+## Historical verified code-bearing status — 2026-12-12
 
 | Evidence | Exact result |
 |---|---|
