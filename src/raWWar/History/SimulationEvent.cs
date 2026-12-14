@@ -113,9 +113,6 @@ public sealed class SimulationEvent
         ArgumentException.ThrowIfNullOrWhiteSpace(simulationModelVersion);
         ArgumentException.ThrowIfNullOrWhiteSpace(eventDomain);
         ArgumentNullException.ThrowIfNull(logicalTimeKey);
-        ValidateUtf8(simulationModelVersion, nameof(simulationModelVersion));
-        ValidateUtf8(eventDomain, nameof(eventDomain));
-        ValidateUtf8(logicalTimeKey, nameof(logicalTimeKey));
         if (canonicalAddress.IsEmpty)
             throw new ArgumentException("A canonical entity or region address is required.", nameof(canonicalAddress));
         return new SimulationEvent(worldSeed, simulationModelVersion, canonicalAddress,
