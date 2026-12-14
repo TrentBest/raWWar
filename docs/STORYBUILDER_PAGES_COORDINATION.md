@@ -1,3 +1,12 @@
+## Exact-source domain / StoryBuilder handoff — 2026-12-14 UTC
+
+- **Domain increment:** `WorldEntityId.Create` now strictly encodes the simulation-model version and entity-kind text inputs as UTF-8. Malformed UTF-16 is rejected before hashing. The regression checks cover both fields. This keeps valid-Unicode V1 identity bytes stable while preventing replacement-fallback ambiguity.
+- **Source commit:** [`93a9b5f`](https://github.com/TrentBest/raWWar/commit/93a9b5fd70b9a1a6b82824936ddb2decde3da177).
+- **Exact-head provider build:** [run #49217238350](https://github.com/TrentBest/raWWar/actions/runs/49217238350) was queued at the time of the handoff; no pass is claimed.
+- **Current documentation head:** `ba88f9c9a621d84a14fa0c9f07cb390108c4bed4`; exact-head build [#49217480239](https://github.com/TrentBest/raWWar/actions/runs/49217480239) and CiAi observer [#49217480227](https://github.com/TrentBest/raWWar/actions/runs/49217480227) were queued at the time of this update.
+- **StoryBuilder ownership:** retain the existing orbital arrival → Starbase 01 → hangar → Shuttle 07 → planetary operations sequence. StoryBuilder assigns canonical destination/place/scene/beat records and visitor continuity; `WorldEntityId` remains raWWar's domain identity and must not be used to mint or infer narrative IDs.
+- **Pages truth:** no Pages source, artifact, or deployment changed. The current hangar is still a bounded catalogue/prototype; no live Renderer/Visualize/Physics interior or complete playable 3D handoff is claimed.
+
 # StoryBuilder Pages coordination — raWWar
 
 **Shipyard/design-room collaboration — 2026-12-13:** cross-repository coordination is now tracked in [SingularityShipBuilder issue #5](https://github.com/TrentBest/SingularityShipBuilder/issues/5) and [raWWar issue #20](https://github.com/TrentBest/raWWar/issues/20). Ship Builder is being asked to own the source-backed revisioned Starbase engineering definition, module composition, attachment/frame contracts, readiness and build planning. raWWar retains world identity, operational/gameplay state and construction FSM orchestration. The Pages story can eventually let visitors inspect the engineering plan and construction dependencies before returning to the Starbase world. This is a planned narrative beat, not an implemented Ship Builder runtime integration or a current Pages feature. Unknown dimensions/materials/geometry/quantities remain unknown; current Visualize blockout geometry is not construction truth.
