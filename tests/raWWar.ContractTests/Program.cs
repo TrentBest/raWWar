@@ -107,6 +107,35 @@ Check(Convert.ToHexString(HierarchicalSpatialAddressCodec.Encode(
         HierarchicalSpatialAddress.At(GalaxyCellAddress.FromOrdinal(1)))) == "5257534101000100000000",
     "Top-level address V1 encoding has an explicit zero-depth representation");
 
+var rootAddress = HierarchicalSpatialAddress.At(GalaxyCellAddress.FromOrdinal(42));
+var firstLevelAddress = rootAddress.Child(3, 4, 5);
+var secondLevelAddress = firstLevelAddress.Child(9, 0, 1);
+Check(rootAddress.Parent is null,
+    "A top-level galaxy cell has no spatial parent");
+Check(secondLevelAddress.Parent?.Equals(firstLevelAddress) == true,
+    "A refined spatial address resolves its immediate parent");
+Check(secondLevelAddress.AtDepth(0).Equals(rootAddress) &&
+      secondLevelAddress.AtDepth(1).Equals(firstLevelAddress) &&
+      secondLevelAddress.AtDepth(2).Equals(secondLevelAddress),
+    "Spatial address depth selection returns the exact root-to-leaf prefix");
+Check(rootAddress.IsAncestorOf(secondLevelAddress) &&
+      firstLevelAddress.IsAncestorOf(secondLevelAddress) &&
+      !secondLevelAddress.IsAncestorOf(firstLevelAddress),
+    "Spatial ancestry is directional and follows the complete ordered child path");
+Check(rootAddress.Contains(rootAddress) &&
+      rootAddress.Contains(secondLevelAddress) &&
+      !firstLevelAddress.Contains(rootAddress),
+    "Spatial containment includes self and descendants but excludes ancestors");
+Check(!firstLevelAddress.Contains(rootAddress.Child(3, 4, 6)) &&
+      !rootAddress.Contains(HierarchicalSpatialAddress.At(GalaxyCellAddress.FromOrdinal(43))),
+    "Sibling cells and different root cells are not mistaken for descendants");
+var rejectedSpatialDepth = false;
+try { _ = secondLevelAddress.AtDepth(3); }
+catch (ArgumentOutOfRangeException) { rejectedSpatialDepth = true; }
+Check(rejectedSpatialDepth,
+    "Spatial address depth selection rejects a level beyond the current address");
+
+
 // Stable event identity uses canonical binary fields rather than delimiter-based strings.
 var resourceEventId = SimulationEventId.Create(
     123, "v1", encodedSpatialBytes, "resource.depleted", 7, "tick:000042");
