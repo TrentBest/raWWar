@@ -117,6 +117,32 @@ internal static class WorldEntityContractsChecks
               activity.ResidentActivityId == residentActivity.Id,
             "Resident activity binds to the exact committed background occurrence declared by its place");
 
+        var mismatchedSeedActivity = SimulationEvent.Create(43, "universe-model", eventAddress,
+            "resident.activity", 2, "tick:000012", new byte[] { 0x05 });
+        eventHistory.Commit(mismatchedSeedActivity);
+        var rejectedCrossWorldActivity = false;
+        try
+        {
+            _ = InhabitedPlaceActivity.Create(eventPlace, resident,
+                background, mismatchedSeedActivity, eventHistory, eventAddress);
+        }
+        catch (ArgumentException) { rejectedCrossWorldActivity = true; }
+        check(rejectedCrossWorldActivity,
+            "Resident activity cannot combine committed events from different world seeds");
+
+        var mismatchedModelActivity = SimulationEvent.Create(42, "other-model", eventAddress,
+            "resident.activity", 3, "tick:000013", new byte[] { 0x06 });
+        eventHistory.Commit(mismatchedModelActivity);
+        var rejectedCrossModelActivity = false;
+        try
+        {
+            _ = InhabitedPlaceActivity.Create(eventPlace, resident,
+                background, mismatchedModelActivity, eventHistory, eventAddress);
+        }
+        catch (ArgumentException) { rejectedCrossModelActivity = true; }
+        check(rejectedCrossModelActivity,
+            "Resident activity cannot combine committed events from different simulation-model versions");
+
         var rejectedUndeclaredOccurrence = false;
         var otherBackground = SimulationEvent.Create(42, "universe-model", eventAddress,
             "place.background", 2, "tick:000012", new byte[] { 0x03 });
