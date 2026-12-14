@@ -1,3 +1,14 @@
+## Exact-source identity guard / StoryBuilder handoff — 2026-12-14 UTC
+
+- **Domain regression increment:** `GeneratedFeatureId.CreateV1` already used strict UTF-8; the executable contract suite now independently verifies malformed UTF-16 rejection for both `generatorVersion` and `featureDomain`. This is test coverage only: no V1 identity bytes or semantics changed.
+- **Source/test commit:** [`4020b85`](https://github.com/TrentBest/raWWar/commit/4020b85d44e1dd617910188dc0e92d6a45a34fa2).
+- **Exact-source build:** [run #49223287137](https://github.com/TrentBest/raWWar/actions/runs/49223287137) passed on the source/test commit. [Run #49223379691](https://github.com/TrentBest/raWWar/actions/runs/49223379691) also passed on the subsequent documentation checkpoint `94e86c3`.
+- **CiAi observer:** [run #49223379569](https://github.com/TrentBest/raWWar/actions/runs/49223379569) failed closed at `workflow-definition.content-mismatch`. Exact source-run binding and provenance were valid; observed workflow digest `71a23ce2edb2de697fe4c80e37a296d6485b46243017b809f82b84ff5183a195` differs from the approved digest `97f53e96f2afad6c758f758204304e6e197fe4a26bd84d5c85e56113fe751c4c`. This is not a source build failure. No trust pin or fail-closed behavior was changed.
+- **Sith Policy:** [run #49223379560](https://github.com/TrentBest/raWWar/actions/runs/49223379560) failed because five branches remain instead of exactly `development` and `master`. The three noncanonical branches contain unreconciled work and remain owner-controlled.
+- **StoryBuilder ownership:** retain the existing orbital arrival → Starbase 01 → hangar → Shuttle 07 → planetary operations journey. StoryBuilder assigns canonical destination/place/scene/beat records and visitor continuity; neither `GeneratedFeatureId` nor `WorldEntityId` is a narrative identifier.
+- **Pages truth:** no Pages source, artifact, or deployment changed. The hangar remains a read-only authored vehicle catalogue/prototype, not live fleet inventory or a verified 3D vehicle preview. No new narrative scene or playable 3D handoff is claimed.
+- **Next coordination seam:** incorporate the existing raWWar-owned spatial-address traversal into the existing StoryBuilder destination only after StoryBuilder assigns canonical destination/scene/beat identities. Do not infer Physics icosphere/voxel mappings from raWWar address identity.
+
 ## Exact-source domain / StoryBuilder handoff — 2026-12-14 UTC
 
 - **Domain increment:** `WorldEntityId.Create` now strictly encodes the simulation-model version and entity-kind text inputs as UTF-8. Malformed UTF-16 is rejected before hashing. The regression checks cover both fields. This keeps valid-Unicode V1 identity bytes stable while preventing replacement-fallback ambiguity.
