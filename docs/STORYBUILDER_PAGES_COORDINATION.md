@@ -1,5 +1,3 @@
-**Generated world-feature identity handoff — 2026-12-14:** raWWar now implements `GeneratedFeatureId.CreateV1`, a deterministic semantic identity composed from world seed, generator version, canonical spatial-address V1 bytes, exact feature-domain text, and feature ordinal. Its binary contract, SHA-256 reference vector, executable boundary tests, and runnable spatial-address example are documented in [Galaxy Generation and Spatial Refinement](GALAXY_GENERATION_AND_SPATIAL_REFINEMENT.md). This identity belongs to raWWar's procedural world domain; it is **not** a StoryBuilder PlaceRecord, scene ID, beat ID, narrative event ID, or destination key. A handoff was posted to [StoryBuilder issue #26](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7687568318). It creates no new Pages scene or canonical narrative record. The exact-source build/contract workflow is queued; no pass or Pages deployment is claimed.
-
 # StoryBuilder Pages coordination — raWWar
 
 **Shipyard/design-room collaboration — 2026-12-13:** cross-repository coordination is now tracked in [SingularityShipBuilder issue #5](https://github.com/TrentBest/SingularityShipBuilder/issues/5) and [raWWar issue #20](https://github.com/TrentBest/raWWar/issues/20). Ship Builder is being asked to own the source-backed revisioned Starbase engineering definition, module composition, attachment/frame contracts, readiness and build planning. raWWar retains world identity, operational/gameplay state and construction FSM orchestration. The Pages story can eventually let visitors inspect the engineering plan and construction dependencies before returning to the Starbase world. This is a planned narrative beat, not an implemented Ship Builder runtime integration or a current Pages feature. Unknown dimensions/materials/geometry/quantities remain unknown; current Visualize blockout geometry is not construction truth.
@@ -21,6 +19,9 @@ The future hangar beat remains optional within orbital arrival → Starbase 01 �
 **Narrative coordinator:** StoryBuilder  
 **Implementation branch:** `development`  
 **Last reviewed:** 2026-12-13; see `TODO.md` for the exact current source head and verification runs
+
+**Generated world-feature identity handoff — 2026-12-14:** raWWar now implements `GeneratedFeatureId.CreateV1`, a deterministic semantic identity composed from world seed, generator version, canonical spatial-address V1 bytes, exact feature-domain text, and feature ordinal. Its binary contract, SHA-256 reference vector, executable boundary tests, and runnable spatial-address example are documented in [Galaxy Generation and Spatial Refinement](GALAXY_GENERATION_AND_SPATIAL_REFINEMENT.md). This identity belongs to raWWar's procedural world domain; it is **not** a StoryBuilder PlaceRecord, scene ID, beat ID, narrative event ID, or destination key. A handoff was posted to [StoryBuilder issue #26](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7687568318). It creates no new Pages scene or canonical narrative record. The exact-source build/contract workflow is queued; no pass or Pages deployment is claimed.
+
 
 ## One-sentence role in the Workshop
 
