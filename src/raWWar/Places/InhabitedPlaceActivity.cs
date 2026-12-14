@@ -38,6 +38,9 @@ public sealed record InhabitedPlaceActivity(
         if (!StringComparer.Ordinal.Equals(backgroundOccurrence.EventDomain, "place.background") ||
             !StringComparer.Ordinal.Equals(residentActivity.EventDomain, "resident.activity"))
             throw new ArgumentException("The events must represent a place background occurrence and resident activity.");
+        if (backgroundOccurrence.WorldSeed != residentActivity.WorldSeed ||
+            !StringComparer.Ordinal.Equals(backgroundOccurrence.SimulationModelVersion, residentActivity.SimulationModelVersion))
+            throw new ArgumentException("Both events must belong to the same world seed and simulation-model version.");
         if (!place.BackgroundEventIds.Contains(backgroundOccurrence.Id.Value, StringComparer.Ordinal))
             throw new ArgumentException("The background occurrence must be declared by the authoritative place snapshot.", nameof(backgroundOccurrence));
 
