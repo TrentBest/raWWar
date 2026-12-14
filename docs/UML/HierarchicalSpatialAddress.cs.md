@@ -21,6 +21,10 @@ classDiagram
       +GalaxyCellAddress Root
       +int Depth
       +IReadOnlyList~ChildCellCoordinate~ Children
+      +HierarchicalSpatialAddress Parent
+      +AtDepth(depth) HierarchicalSpatialAddress
+      +IsAncestorOf(other) bool
+      +Contains(other) bool
       +At(root) HierarchicalSpatialAddress
       +Child(x,y,z) HierarchicalSpatialAddress
       +Equals(other) bool
@@ -35,6 +39,8 @@ classDiagram
 
 - Each child coordinate validates each axis against the dimension constants on `GalaxyCellAddress`.
 - `At(root)` creates a depth-zero address; `Child(x,y,z)` returns a new address and does not mutate the parent.
+- `Parent` returns the immediate prefix or `null` at the root; `AtDepth(n)` returns a root-to-leaf prefix and rejects depths outside the current path.
+- `IsAncestorOf(other)` is strict (self is not an ancestor); `Contains(other)` is inclusive (self and descendants).
 - The child sequence is exposed through a read-only wrapper around the private array.
 - Equality compares root, depth, and ordered child coordinates.
 - `GetHashCode()` is process-local hash behavior only; the source explicitly warns not to use it as persistent or cross-process identity.
@@ -42,4 +48,4 @@ classDiagram
 
 ## Open contract boundary
 
-The wire encoding, byte order, canonical address serialization, stable hashing, and physical-coordinate mapping are separate concerns and are not defined by this type.
+The wire encoding, byte order, canonical address serialization, stable hashing, and physical-coordinate mapping are separate concerns and are not defined by this type. Parent/child traversal is now implemented and covered by executable positive and negative contract checks; no Physics surface-cell or voxel mapping is implied.
