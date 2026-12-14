@@ -1,50 +1,90 @@
 using TheSingularityWorkshop.raWWar.Spatiotemporal;
 
-// The root is a top-level galaxy-cell ordinal. Each Child call appends one
-// coordinate in that parent's 10x10x10 subdivision; it does not replace prior levels.
-var address = HierarchicalSpatialAddress.At(GalaxyCellAddress.FromOrdinal(42))
-    .Child(3, 4, 5)
-    .Child(9, 0, 1);
+// One root galaxy cell, then two nested 10x10x10 child coordinates.
+var root = HierarchicalSpatialAddress.At(GalaxyCellAddress.FromOrdinal(42));
+var region = root.Child(3, 4, 5);
+var localCell = region.Child(9, 0, 1);
 
-var encoded = HierarchicalSpatialAddressCodec.EncodeV1(address);
+Console.WriteLine($"Root:      {root}");
+Console.WriteLine($"Region:    {region}");
+Console.WriteLine($"Local cell:{localCell}");
+Console.WriteLine($"Depth:     {localCell.Depth}");
+Console.WriteLine($"Parent:    {localCell.Parent}");
+
+if (localCell.Parent is not { } parent || !parent.Equals(region))
+    return Fail("Immediate parent lookup failed.");
+
+if (!localCell.AtDepth(0).Equals(root)
+    || !localCell.AtDepth(1).Equals(region)
+    || !localCell.AtDepth(localCell.Depth).Equals(localCell))
+    return Fail("Root-to-leaf prefix selection failed.");
+
+if (!root.IsAncestorOf(localCell)
+    || !region.IsAncestorOf(localCell)
+    || localCell.IsAncestorOf(region)
+    || localCell.IsAncestorOf(localCell))
+    return Fail("Strict ancestor semantics failed.");
+
+if (!root.Contains(localCell)
+    || !region.Contains(localCell)
+    || !localCell.Contains(localCell)
+    || localCell.Contains(region))
+    return Fail("Inclusive containment semantics failed.");
+
+var sibling = region.Child(9, 0, 2);
+if (localCell.IsAncestorOf(sibling)
+    || localCell.Contains(sibling)
+    || sibling.Contains(localCell))
+    return Fail("Sibling addresses must remain separate.");
+
+var encoded = HierarchicalSpatialAddressCodec.EncodeV1(localCell);
 var decoded = HierarchicalSpatialAddressCodec.Decode(encoded);
-var stableDigest = HierarchicalSpatialAddressHasher.ComputeV1(address);
+var stableDigest = HierarchicalSpatialAddressHasher.ComputeV1(localCell);
 
-Console.WriteLine($"Address: {address}");
-Console.WriteLine($"Canonical V1 bytes: {Convert.ToHexString(encoded)}");
-Console.WriteLine($"SHA-256 V1: {Convert.ToHexString(stableDigest)}");
-
-if (!decoded.Equals(address)
+if (!decoded.Equals(localCell)
     || !HierarchicalSpatialAddressHasher.ComputeV1(decoded).SequenceEqual(stableDigest))
-{
-    Console.Error.WriteLine("Spatial-address round-trip or digest check failed.");
-    return 1;
-}
+    return Fail("Canonical V1 round-trip or stable digest check failed.");
+
+Console.WriteLine($"Canonical V1 bytes: {Convert.ToHexString(encoded)}");
+Console.WriteLine($"SHA-256 V1:         {Convert.ToHexString(stableDigest)}");
 
 // Diagnostic ToString/GetHashCode are not the wire format or cross-process identity.
-// The explicit codec and versioned SHA-256 definition provide those contracts.
 var malformed = encoded.Concat(new byte[] { 0xFF }).ToArray();
 try
 {
     _ = HierarchicalSpatialAddressCodec.Decode(malformed);
-    Console.Error.WriteLine("Expected trailing bytes to be rejected.");
-    return 1;
+    return Fail("Expected trailing bytes to be rejected.");
 }
 catch (FormatException)
 {
-    Console.WriteLine("Boundary check passed: trailing bytes are rejected.");
+    Console.WriteLine("Boundary passed: trailing bytes rejected.");
 }
 
 try
 {
-    _ = address.Child(10, 0, 0);
-    Console.Error.WriteLine("Expected child coordinate 10 to be rejected.");
-    return 1;
+    _ = localCell.AtDepth(localCell.Depth + 1);
+    return Fail("Expected an out-of-range depth to be rejected.");
 }
 catch (ArgumentOutOfRangeException)
 {
-    Console.WriteLine("Boundary check passed: child coordinates must be in [0, 9].");
+    Console.WriteLine("Boundary passed: invalid depth rejected.");
+}
+
+try
+{
+    _ = localCell.Child(10, 0, 0);
+    return Fail("Expected child coordinate 10 to be rejected.");
+}
+catch (ArgumentOutOfRangeException)
+{
+    Console.WriteLine("Boundary passed: child coordinates constrained to [0, 9].");
 }
 
 Console.WriteLine("Hierarchical spatial-address example passed.");
 return 0;
+
+static int Fail(string message)
+{
+    Console.Error.WriteLine(message);
+    return 1;
+}
