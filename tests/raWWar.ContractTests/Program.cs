@@ -264,6 +264,11 @@ var invalidFeatureDomainUtf8Rejected = false;
 try { _ = GeneratedFeatureId.CreateV1(123, "v1", encodedSpatialAddress, "\uD800", 7); }
 catch (EncoderFallbackException) { invalidFeatureDomainUtf8Rejected = true; }
 Check(invalidFeatureDomainUtf8Rejected, "Generated feature identity rejects malformed UTF-16 instead of lossy UTF-8 replacement");
+var invalidGeneratorVersionUtf8Rejected = false;
+try { _ = GeneratedFeatureId.CreateV1(123, "\uD800", encodedSpatialAddress, "star.system", 7); }
+catch (EncoderFallbackException) { invalidGeneratorVersionUtf8Rejected = true; }
+Check(invalidGeneratorVersionUtf8Rejected,
+    "Generated feature identity rejects malformed UTF-16 in the generator version instead of lossy UTF-8 replacement");
 
 var eventPayload = new byte[] { 0x10, 0x20, 0x30 };
 var firstEvent = SimulationEvent.Create(123, "v1", encodedSpatialBytes,
