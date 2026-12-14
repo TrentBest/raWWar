@@ -222,6 +222,48 @@ Check(SimulationEventId.Create(123, "v1", encodedSpatialBytes, "resource.deplete
         != resourceEventId,
     "Changing domain logical-time key changes event identity");
 
+// Generated feature identity composes all five semantic inputs without using call order.
+var generatedFeatureId = GeneratedFeatureId.CreateV1(
+    123, "v1", encodedSpatialAddress, "star.system", 7);
+Check(generatedFeatureId.Value ==
+        "3EE368ECA9D603996F33DACCB9F206278EF569BAE5747ED55FB3D91EBE071730",
+    "Generated feature identity V1 matches its fixed SHA-256 reference vector");
+Check(GeneratedFeatureId.CreateV1(123, "v1",
+        HierarchicalSpatialAddressCodec.Decode(encodedSpatialBytes), "star.system", 7)
+        == generatedFeatureId,
+    "Equivalent decoded canonical addresses produce the same generated feature identity");
+Check(GeneratedFeatureId.CreateV1(124, "v1", encodedSpatialAddress, "star.system", 7)
+        != generatedFeatureId,
+    "Changing world seed changes generated feature identity");
+Check(GeneratedFeatureId.CreateV1(123, "v2", encodedSpatialAddress, "star.system", 7)
+        != generatedFeatureId,
+    "Changing generator version changes generated feature identity");
+Check(GeneratedFeatureId.CreateV1(123, "v1", encodedSpatialAddress, "planet.orbit", 7)
+        != generatedFeatureId,
+    "Changing feature domain changes generated feature identity");
+Check(GeneratedFeatureId.CreateV1(123, "v1", encodedSpatialAddress, "star.system", 8)
+        != generatedFeatureId,
+    "Changing feature ordinal changes generated feature identity");
+Check(GeneratedFeatureId.CreateV1(123, "v1",
+        HierarchicalSpatialAddress.At(GalaxyCellAddress.FromOrdinal(43)), "star.system", 7)
+        != generatedFeatureId,
+    "Changing canonical spatial address changes generated feature identity");
+Check(GeneratedFeatureId.CreateV1(123, "v1", encodedSpatialAddress, "star.system", 7)
+        != GeneratedFeatureId.CreateV1(123, "v1", encodedSpatialAddress, "Star.System", 7),
+    "Feature domains use exact ordinal UTF-8 identity and remain independently keyed");
+var emptyGeneratorVersionRejected = false;
+try { _ = GeneratedFeatureId.CreateV1(123, " ", encodedSpatialAddress, "star.system", 7); }
+catch (ArgumentException) { emptyGeneratorVersionRejected = true; }
+Check(emptyGeneratorVersionRejected, "Generated feature identity rejects an empty generator version");
+var emptyFeatureDomainRejected = false;
+try { _ = GeneratedFeatureId.CreateV1(123, "v1", encodedSpatialAddress, " ", 7); }
+catch (ArgumentException) { emptyFeatureDomainRejected = true; }
+Check(emptyFeatureDomainRejected, "Generated feature identity rejects an empty feature domain");
+var invalidFeatureDomainUtf8Rejected = false;
+try { _ = GeneratedFeatureId.CreateV1(123, "v1", encodedSpatialAddress, "\\uD800", 7); }
+catch (EncoderFallbackException) { invalidFeatureDomainUtf8Rejected = true; }
+Check(invalidFeatureDomainUtf8Rejected, "Generated feature identity rejects malformed UTF-16 instead of lossy UTF-8 replacement");
+
 var eventPayload = new byte[] { 0x10, 0x20, 0x30 };
 var firstEvent = SimulationEvent.Create(123, "v1", encodedSpatialBytes,
     "resource.depleted", 7, "tick:000042", eventPayload);
