@@ -53,6 +53,17 @@ if (featureId.Value != "3EE368ECA9D603996F33DACCB9F206278EF569BAE5747ED55FB3D91E
     return Fail("Generated feature identity V1 reference vector failed.");
 Console.WriteLine($"Feature identity V1: {featureId.Value}");
 
+var firstSample = GeneratedFeatureSampler.SampleUInt32V1(featureId, 0);
+var nextSample = GeneratedFeatureSampler.SampleUInt32V1(featureId, 1);
+var unitSample = GeneratedFeatureSampler.SampleUnitIntervalV1(featureId, 0);
+if (firstSample != 0x439A60E4 || nextSample != 0xF4B00FDA
+    || unitSample < 0d || unitSample >= 1d)
+    return Fail("Generated feature sampler V1 reference vectors failed.");
+Console.WriteLine($"Feature sample V1 [0]: 0x{firstSample:X8}");
+Console.WriteLine($"Feature sample V1 [1]: 0x{nextSample:X8}");
+Console.WriteLine($"Unit sample V1 [0]:    {unitSample:R}");
+
+
 // Diagnostic ToString/GetHashCode are not the wire format or cross-process identity.
 var malformed = encoded.Concat(new byte[] { 0xFF }).ToArray();
 try
