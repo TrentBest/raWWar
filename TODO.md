@@ -1,3 +1,9 @@
+## Current checkpoint — 2026-12-14 (multi-scale GPU world architecture exploration)
+
+- **Architecture discovery:** reviewed raWWar's canonical galaxy/hierarchical address implementation and the Physics `development` foundations: `UniverseGrid`, `DeterministicCellGenerator`, `IcosphereSurfaceMesh3d`, and sparse occupancy/material voxel volumes. Added [Multi-Scale GPU Cell World Architecture](docs/MULTISCALE_GPU_CELL_WORLD_ARCHITECTURE.md), linked it from the galaxy-generation design and docs index, and explicitly marked GPU/adaptive-world capabilities as proposals rather than implemented features.
+- **Architecture direction:** one canonical world address spine; Physics geodesic surface cells and sparse local volumes; entity-specific physical footprints and interaction-resolution budgets; separate address, physical, cadence, and presentation resolutions; GPU-friendly field pages with semantic identity/history retained outside textures. First proof is one planetary patch with soldier, tank, and VTOL coverage, CPU reference validation before any GPU backend.
+- **Cross-repository boundary:** Physics was inspected read-only. No Physics source or branch was changed. The raWWar document defines consumer requirements and handoff boundaries; Physics remains the owner of its own physical primitives and GPU readiness work.
+
 ## Current checkpoint — 2026-12-14 (browser inspection contract parity)
 
 - **Implementation:** added `site/vehicle-catalogue-contract.js` and routed the hangar registry through it. The browser now rejects duplicate vehicle/chassis identities, malformed required records, invalid chassis envelopes, conflicting nested/canonical chassis IDs, unknown chassis references, and environment mismatches, matching the C# inspection loader's relevant required-shape and identity checks.
