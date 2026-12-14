@@ -146,7 +146,7 @@ The identity deliberately composes existing contracts rather than replacing them
 - `GeneratedFeatureId` owns semantic identity for one generated feature.
 - `SimulationEventId` owns identity for a logical event occurrence over time.
 
-The executable contract suite fixes a SHA-256 reference vector and verifies that each of the five inputs independently changes the identity, that decoded-equivalent addresses preserve it, that feature domains remain distinct, and that invalid text is rejected. This is the first implemented semantic feature-key composition; it does not claim that galaxy content generation, physical feature placement, or GPU generation is complete.
+The executable contract suite fixes a SHA-256 reference vector and verifies that each of the five inputs independently changes the identity, that decoded-equivalent addresses preserve it, that feature domains remain distinct, and that malformed UTF-16 is rejected independently in both the generator-version and feature-domain inputs. This is the first implemented semantic feature-key composition; it does not claim that galaxy content generation, physical feature placement, or GPU generation is complete.
 
 ## 7. Deterministic generation is not a substitute for physics
 
