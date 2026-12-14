@@ -103,3 +103,41 @@ test("browser validator rejects duplicate identities and invalid vehicle/chassis
   unknownChassis.vehicles[0].chassis.id = "chassis.missing";
   assert.throws(() => validateCatalogue(unknownChassis, clone(validChassis)), /references unknown chassis/);
 });
+
+test("browser validator rejects malformed top-level catalogue documents", () => {
+  const clone = value => JSON.parse(JSON.stringify(value));
+  assert.throws(() => validateCatalogue(null, clone(chassisDocument)), /Expected raWWar\.vehicle\.v1/);
+  assert.throws(() => validateCatalogue({ schema: "raWWar.vehicle.v1", vehicles: {} }, clone(chassisDocument)), /vehicles array/);
+  assert.throws(() => validateCatalogue(clone(vehiclesDocument), { schema: "wrong", chassis: [] }), /Expected raWWar\.chassis-catalogue\.v1/);
+  assert.throws(() => validateCatalogue({ schema: "raWWar.vehicle.v1", vehicles: [] }, clone(chassisDocument)), /no inspection subjects/);
+});
+
+test("browser validator rejects missing required vehicle and chassis records", () => {
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const missingVehicleConfiguration = clone(vehiclesDocument);
+  delete missingVehicleConfiguration.vehicles[0].configuration;
+  assert.throws(() => validateCatalogue(missingVehicleConfiguration, clone(chassisDocument)), /requires an object configuration/);
+
+  const missingChassisThermal = clone(chassisDocument);
+  delete missingChassisThermal.chassis[0].thermal;
+  assert.throws(() => validateCatalogue(clone(vehiclesDocument), missingChassisThermal), /requires an object thermal/);
+});
+
+test("browser validator rejects invalid chassis envelopes and duplicate authored lists", () => {
+  const clone = value => JSON.parse(JSON.stringify(value));
+  const invalidMass = clone(chassisDocument);
+  invalidMass.chassis[0].dryMassT = Number.POSITIVE_INFINITY;
+  assert.throws(() => validateCatalogue(clone(vehiclesDocument), invalidMass), /positive finite dryMassT/);
+
+  const invalidDimension = clone(chassisDocument);
+  invalidDimension.chassis[0].dimensionsM.width = 0;
+  assert.throws(() => validateCatalogue(clone(vehiclesDocument), invalidDimension), /positive finite width/);
+
+  const duplicateHardpoint = clone(chassisDocument);
+  duplicateHardpoint.chassis[0].hardpoints.push(duplicateHardpoint.chassis[0].hardpoints[0]);
+  assert.throws(() => validateCatalogue(clone(vehiclesDocument), duplicateHardpoint), /invalid or duplicate hardpoints entry/);
+
+  const duplicateCrewRole = clone(vehiclesDocument);
+  duplicateCrewRole.vehicles[0].crew.push(duplicateCrewRole.vehicles[0].crew[0]);
+  assert.throws(() => validateCatalogue(duplicateCrewRole, clone(chassisDocument)), /invalid or duplicate crew entry/);
+});
