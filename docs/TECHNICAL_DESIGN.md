@@ -139,6 +139,14 @@ The Experience will require explicit schemas for:
 
 These are domain concerns. Reusable serialization, execution, composition, hosting, and rendering machinery should remain in the Workshop where it can serve other Experiences.
 
+## Event-history stream boundaries
+
+The current in-memory reference ledger and the internal candidate file journal both support deterministic reads scoped by **world seed, simulation-model version, event domain, and canonical address**. That four-part selection is the replay boundary: events from another seed or model version are not members of the selected stream even when they share an address and event-domain label.
+
+The in-memory ledger also exposes an unscoped domain/address read for diagnostics that intentionally inspect multiple world/model streams. Replay-oriented domain code should use the scoped overload. The resident/place activity contract now uses each event's own world/model coordinates when checking committed membership, in addition to requiring the events to agree with each other.
+
+This is still an in-process reference ledger plus an internal, single-process file-journal experiment. Scoped reads do not make the journal a multi-process event store, establish an atomic world-state transaction, define causal ordering across domains, or reconstruct the complete Experience state. Logical-time keys remain domain-defined lexical keys; each reducer must validate that its ordering semantics match its own contract.
+
 ## Determinism and reconstruction
 
 Persistent systems should be designed so state can be reconstructed or resumed without relying on a rendered scene as the source of truth.
