@@ -145,6 +145,8 @@ The current in-memory reference ledger and the internal candidate file journal b
 
 The in-memory ledger also exposes an unscoped domain/address read for diagnostics that intentionally inspect multiple world/model streams. Replay-oriented domain code should use the scoped overload. The resident/place activity contract now uses each event's own world/model coordinates when checking committed membership, in addition to requiring the events to agree with each other.
 
+Event identity text fields (model version, event domain, and logical-time key) are validated as well-formed Unicode before UTF-8 encoding. This avoids replacement-character normalization of malformed UTF-16 during identity hashing; malformed text is rejected at construction rather than being assigned an ambiguous encoded identity.
+
 This is still an in-process reference ledger plus an internal, single-process file-journal experiment. Scoped reads do not make the journal a multi-process event store, establish an atomic world-state transaction, define causal ordering across domains, or reconstruct the complete Experience state. Logical-time keys remain domain-defined lexical keys; each reducer must validate that its ordering semantics match its own contract.
 
 ## Determinism and reconstruction
