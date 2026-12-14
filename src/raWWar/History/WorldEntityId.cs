@@ -11,11 +11,13 @@ namespace TheSingularityWorkshop.raWWar.History;
 /// <remarks>
 /// Identity is derived from immutable creation coordinates. The origin address is an identity
 /// input, not a claim about current location. This primitive does not create, persist, own,
-/// or authorize an entity.
+/// or authorize an entity. Text inputs use strict UTF-8 so malformed UTF-16 cannot collapse
+/// distinct caller values onto the same replacement-character byte sequence.
 /// </remarks>
 public readonly record struct WorldEntityId(string Value)
 {
     public const byte CurrentVersion = 1;
+    private static readonly UTF8Encoding StrictUtf8 = new(false, true);
 
     public static WorldEntityId Create(
         ulong worldSeed,
@@ -42,7 +44,7 @@ public readonly record struct WorldEntityId(string Value)
     }
 
     private static void WriteUtf8(Stream stream, string value) =>
-        WriteBytes(stream, Encoding.UTF8.GetBytes(value));
+        WriteBytes(stream, StrictUtf8.GetBytes(value));
 
     private static void WriteBytes(Stream stream, ReadOnlySpan<byte> value)
     {
