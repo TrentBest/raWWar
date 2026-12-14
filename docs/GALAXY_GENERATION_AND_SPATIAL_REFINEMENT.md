@@ -126,6 +126,28 @@ Executable positive and negative checks cover root behavior, parent lookup, dept
 
 Run the [hierarchical spatial-address example](../examples/HierarchicalSpatialAddress/Program.cs) to see these operations in a complete executable path alongside canonical V1 encoding/decoding and stable digest verification. Its project targets .NET 8 and references the repository's actual raWWar project. The example proves address traversal and identity contracts; it does not create physical positions or map addresses to external topology.
 
+### Implemented semantic generated-feature identity
+
+The raWWar domain now composes the five required generation inputs into a stable feature identity through `GeneratedFeatureId.CreateV1`:
+
+1. unsigned 64-bit world seed;
+2. exact generator-version string;
+3. canonical hierarchical spatial address encoded with the immutable `RWSA` V1 codec;
+4. exact, case-sensitive feature-domain string;
+5. unsigned 64-bit feature ordinal within that domain and address.
+
+The V1 identity preimage is an explicit binary record: ASCII `RWFI`, version byte `1`, the world seed as unsigned 64-bit big-endian, then length-prefixed UTF-8 generator version, length-prefixed canonical address bytes, length-prefixed UTF-8 feature domain, and unsigned 64-bit big-endian feature ordinal. SHA-256 of those bytes is the uppercase hexadecimal identity. UTF-8 encoding is strict; malformed UTF-16 is rejected rather than silently replaced.
+
+This makes the semantic key independent of generation request order, global random-call order, discovery order, camera state, and presentation. Different feature domains are independently keyed: adding or changing a star-system feature does not renumber an unrelated planetary-orbit feature. A caller may use the resulting identity to key derived generation streams, but this type itself is an identity—not a random sample, physical coordinate, topology locator, or authentication mechanism.
+
+The identity deliberately composes existing contracts rather than replacing them:
+- `HierarchicalSpatialAddressCodec` owns canonical spatial-address bytes.
+- `SquirrelNoise3` owns the versioned stateless 32-bit pseudo-random primitive.
+- `GeneratedFeatureId` owns semantic identity for one generated feature.
+- `SimulationEventId` owns identity for a logical event occurrence over time.
+
+The executable contract suite fixes a SHA-256 reference vector and verifies that each of the five inputs independently changes the identity, that decoded-equivalent addresses preserve it, that feature domains remain distinct, and that invalid text is rejected. This is the first implemented semantic feature-key composition; it does not claim that galaxy content generation, physical feature placement, or GPU generation is complete.
+
 ## 7. Deterministic generation is not a substitute for physics
 
 The seed supplies reproducible initial variation. It does not make every random arrangement physically plausible.
