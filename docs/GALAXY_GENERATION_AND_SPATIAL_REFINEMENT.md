@@ -64,6 +64,8 @@ Generation version is part of the reproducibility contract. If the algorithm cha
 
 Use a faithful, locally implemented Squirrel3-style integer hash/random function as a deterministic building block. The implementation must be tested against known reference vectors and documented as a versioned part of the content-generation contract. Do not silently substitute `System.Random` or depend on call order.
 
+The executable contract suite consumes the machine-readable vector list directly. Its nine fixed outputs include negative and signed-boundary positions plus the maximum unsigned seed, so the V3 primitive's two's-complement position conversion and modulo-2^32 arithmetic are checked at the edges as well as ordinary inputs. These vectors validate the primitive only; they do not implement the semantic feature-key composition described by `generationIdentity.requiredInputs`.
+
 A generated feature should derive its random stream from its **semantic address**, for example:
 
 ```text
