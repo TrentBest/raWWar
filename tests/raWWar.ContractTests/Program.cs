@@ -270,6 +270,30 @@ catch (EncoderFallbackException) { invalidGeneratorVersionUtf8Rejected = true; }
 Check(invalidGeneratorVersionUtf8Rejected,
     "Generated feature identity rejects malformed UTF-16 in the generator version instead of lossy UTF-8 replacement");
 
+var featureSampleZero = GeneratedFeatureSampler.SampleUInt32V1(generatedFeatureId, 0);
+Check(featureSampleZero == 0x439A60E4,
+    "Generated feature sampler V1 matches its fixed UInt32 reference vector");
+Check(GeneratedFeatureSampler.SampleUInt32V1(generatedFeatureId, 1) == 0xF4B00FDA,
+    "Generated feature sampler V1 advances deterministically by sample ordinal");
+Check(GeneratedFeatureSampler.SampleUInt32V1(generatedFeatureId, 0x0000000100000000UL) == 0x7F389AA9,
+    "Generated feature sampler V1 incorporates the high 32 bits of a UInt64 sample ordinal");
+Check(GeneratedFeatureSampler.SampleUInt32V1(generatedFeatureId, 0) == featureSampleZero,
+    "Generated feature samples are stateless and independent of request order");
+var featureSampleUnit = GeneratedFeatureSampler.SampleUnitIntervalV1(generatedFeatureId, 0);
+Check(featureSampleUnit >= 0d && featureSampleUnit < 1d &&
+      featureSampleUnit == featureSampleZero / 4_294_967_296d,
+    "Generated feature unit-interval samples map UInt32 exactly into [0, 1)");
+var invalidFeatureIdentityRejected = false;
+try { _ = GeneratedFeatureSampler.SampleUInt32V1(new GeneratedFeatureId(new string('G', 64)), 0); }
+catch (ArgumentException) { invalidFeatureIdentityRejected = true; }
+Check(invalidFeatureIdentityRejected,
+    "Generated feature sampler rejects a malformed hexadecimal feature identity");
+var missingFeatureIdentityRejected = false;
+try { _ = GeneratedFeatureSampler.SampleUInt32V1(default, 0); }
+catch (ArgumentException) { missingFeatureIdentityRejected = true; }
+Check(missingFeatureIdentityRejected,
+    "Generated feature sampler rejects a default or missing feature identity");
+
 var eventPayload = new byte[] { 0x10, 0x20, 0x30 };
 var firstEvent = SimulationEvent.Create(123, "v1", encodedSpatialBytes,
     "resource.depleted", 7, "tick:000042", eventPayload);
