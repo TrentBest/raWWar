@@ -44,9 +44,9 @@ public sealed record InhabitedPlaceActivity(
         if (!place.BackgroundEventIds.Contains(backgroundOccurrence.Id.Value, StringComparer.Ordinal))
             throw new ArgumentException("The background occurrence must be declared by the authoritative place snapshot.", nameof(backgroundOccurrence));
 
-        var committedBackground = history.ReadOrdered("place.background", canonicalPlaceAddress)
+        var committedBackground = history.ReadOrdered(backgroundOccurrence.WorldSeed, backgroundOccurrence.SimulationModelVersion, "place.background", canonicalPlaceAddress)
             .Any(x => x.Id == backgroundOccurrence.Id);
-        var committedActivity = history.ReadOrdered("resident.activity", canonicalPlaceAddress)
+        var committedActivity = history.ReadOrdered(residentActivity.WorldSeed, residentActivity.SimulationModelVersion, "resident.activity", canonicalPlaceAddress)
             .Any(x => x.Id == residentActivity.Id);
         if (!committedBackground || !committedActivity)
             throw new InvalidOperationException("Both referenced events must already be committed to the authoritative event history.");
