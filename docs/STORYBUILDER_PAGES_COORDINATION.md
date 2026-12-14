@@ -1,3 +1,13 @@
+## Exact-head validation — identity guard and StoryBuilder refresh (2026-12-14 UTC)
+
+- **Validated development head:** `2786cbfcc61f897e59ef19cfcb4910be78b6d71d`.
+- **Exact-head build/contracts:** [run #49223925583](https://github.com/TrentBest/raWWar/actions/runs/49223925583) passed. This includes Release solution build, executable contract checks (including malformed UTF-16 in both generated-feature text inputs), exact provenance/TRX packaging, event-frame verification, and checked-in examples.
+- **CiAi exact-source observer:** [run #49223925599](https://github.com/TrentBest/raWWar/actions/runs/49223925599) failed closed at `workflow-definition.content-mismatch`. Exact source-run binding and provenance were valid; observed workflow digest `71a23ce2edb2de697fe4c80e37a296d6485b46243017b809f82b84ff5183a195` differs from approved digest `97f53e96f2afad6c758f758204304e6e197fe4a26bd84d5c85e56113fe751c4c`. No trust pin or fail-closed behavior changed.
+- **Sith Policy:** [run #49223925641](https://github.com/TrentBest/raWWar/actions/runs/49223925641) remains non-compliant because five branches exist instead of exactly `development` and `master`. The three noncanonical branches remain owner-controlled and untouched.
+- **StoryBuilder:** the latest handoff is recorded on [issue #26 comment #7689314225](https://github.com/TrentBest/StoryBuilder/issues/26#issuecomment-7689314225). It requests continuation of the existing raWWar destination and preserves StoryBuilder ownership of canonical destination/place/scene/beat identities.
+- **Pages:** no source, artifact, or deployment changed. Existing orbital arrival → Starbase 01 → hangar → Shuttle 07 → planetary operations narrative remains intact; no new playable 3D integration is claimed.
+- **Governance:** no branch deletion/rewrite, merge, release, package publication, privileged dispatch, trust-pin change, or `master` update occurred.
+
 ## Exact-source identity guard / StoryBuilder handoff — 2026-12-14 UTC
 
 - **Domain regression increment:** `GeneratedFeatureId.CreateV1` already used strict UTF-8; the executable contract suite now independently verifies malformed UTF-16 rejection for both `generatorVersion` and `featureDomain`. This is test coverage only: no V1 identity bytes or semantics changed.
