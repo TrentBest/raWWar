@@ -148,6 +148,21 @@ The identity deliberately composes existing contracts rather than replacing them
 
 The executable contract suite fixes a SHA-256 reference vector and verifies that each of the five inputs independently changes the identity, that decoded-equivalent addresses preserve it, that feature domains remain distinct, and that malformed UTF-16 is rejected independently in both the generator-version and feature-domain inputs. This is the first implemented semantic feature-key composition; it does not claim that galaxy content generation, physical feature placement, or GPU generation is complete.
 
+
+### Implemented deterministic generated-feature sampling
+
+The semantic identity now feeds a separate stateless sampling API: `GeneratedFeatureSampler`. This keeps identity and variation distinct:
+
+- `GeneratedFeatureId.CreateV1` determines which generated feature is being described.
+- `GeneratedFeatureSampler.SampleUInt32V1` derives one reproducible 32-bit sample from that feature identity and a caller-supplied 64-bit sample ordinal.
+- `GeneratedFeatureSampler.SampleUnitIntervalV1` maps that exact UInt32 value to the half-open interval `[0, 1)` by dividing by `2^32`.
+
+The V1 sample mapping decodes the 32-byte feature digest, XOR-folds its eight big-endian UInt32 words into the SquirrelNoise3 seed, reinterprets the low 32 bits of the sample ordinal as the signed position, and XORs the high 32 bits into the folded seed. It is stateless: requesting sample 100 before sample 2 does not alter either result, and no mutable global random stream exists.
+
+The output is a 32-bit deterministic sample, not a unique identity, cryptographic value, physical law, or statistical-quality guarantee. Different feature identities can collide in a 32-bit sample space; use the full `GeneratedFeatureId` whenever identity is required. The algorithm, digest folding, ordinal mapping, and unit conversion are recorded in [the machine-readable generation contract](../data/galaxy-generation-contract.json). Changing any V1 rule requires a separately versioned sampler rather than silently changing existing worlds.
+
+The executable contract suite fixes sample vectors for ordinal 0, ordinal 1, and ordinal 2^32, verifies request-order independence and the unit-interval boundary, and rejects malformed or missing feature identities. The [hierarchical spatial-address example](../examples/HierarchicalSpatialAddress/Program.cs) prints the feature identity and first samples. This is a reusable deterministic generation primitive; it does not yet generate star systems, choose physical placements, or claim GPU/CPU cross-platform execution parity.
+
 ## 7. Deterministic generation is not a substitute for physics
 
 The seed supplies reproducible initial variation. It does not make every random arrangement physically plausible.
