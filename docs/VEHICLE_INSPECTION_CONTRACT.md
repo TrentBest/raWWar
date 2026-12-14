@@ -81,3 +81,10 @@ The panel:
 This is a browser-side read-only catalogue view. It is not a network-backed fleet service, does not call the C# `VehicleInspectionSession` at runtime, and does not create persistent selection state. A displayed crew role is not an assigned crew; a readiness prerequisite list is not a readiness verdict; a configuration is not proof of production or assembly. The panel explicitly reports that no verified model URI, coordinate frame, origin, or inspection pivot is linked in the catalogue, so it does not fabricate a 3D preview.
 
 The Pages workflow runs `tools/vehicle-inspection-browser-contract.test.mjs` before assembling the artifact. That test checks the source catalogues, identity crosswalks, native JSON value types, registry markup/semantics, safe DOM rendering, and the Pages data-copy contract. Passing this contract is structural browser-data evidence; a public deployment and real-device interaction must still be verified separately.
+
+
+## Browser validator parity
+
+The Pages registry now delegates catalogue loading to `site/vehicle-catalogue-contract.js`. This shared browser contract rejects duplicate vehicle and chassis identities, malformed required records, duplicate string-list entries, invalid physical envelope values, conflicting nested/canonical chassis identities, unknown chassis references, and vehicle/chassis environment mismatches. These checks mirror the identity and required-shape guarantees of the C# `VehicleInspectionCatalogue.Load` path for the fields consumed by the inspection surface.
+
+The Node browser-contract suite executes the same validator against the authored JSON and negative fixtures for duplicate chassis IDs, duplicate vehicle IDs, environment mismatch, conflicting chassis identity, and unknown chassis. The hangar remains a browser-side read-only catalogue projection; it does not invoke the C# revisioned selection session or establish live fleet state.
