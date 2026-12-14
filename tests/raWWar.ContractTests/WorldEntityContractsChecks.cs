@@ -26,6 +26,31 @@ internal static class WorldEntityContractsChecks
         check(rejectedMalformedModelVersion,
             "World entity identity rejects malformed UTF-16 in the simulation-model version");
 
+        var rejectedMalformedEventModelVersion = false;
+        try
+        {
+            _ = SimulationEventId.Create(42, "\\uD800", address, "probe", 1, "tick:1");
+        }
+        catch (ArgumentException) { rejectedMalformedEventModelVersion = true; }
+        check(rejectedMalformedEventModelVersion,
+            "Event identity rejects malformed UTF-16 instead of hashing replacement-character bytes");
+
+        var rejectedMalformedEventDomain = false;
+        try
+        {
+            _ = SimulationEvent.Create(42, "universe-model", address, "probe-\\uD800", 1, "tick:1", ReadOnlySpan<byte>.Empty);
+        }
+        catch (ArgumentException) { rejectedMalformedEventDomain = true; }
+        check(rejectedMalformedEventDomain, "Simulation events reject malformed UTF-16 in event domains");
+
+        var rejectedMalformedLogicalTime = false;
+        try
+        {
+            _ = SimulationEvent.Create(42, "universe-model", address, "probe", 1, "tick-\\uD800", ReadOnlySpan<byte>.Empty);
+        }
+        catch (ArgumentException) { rejectedMalformedLogicalTime = true; }
+        check(rejectedMalformedLogicalTime, "Simulation events reject malformed UTF-16 in logical-time keys");
+
         var rejectedMalformedEntityKind = false;
         try { _ = WorldEntityId.Create(42, "universe-model", "\uD800", address, 7); }
         catch (ArgumentException) { rejectedMalformedEntityKind = true; }
