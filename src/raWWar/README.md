@@ -15,7 +15,7 @@ The manifests are packaged as content files. Their presence does **not** by itse
 
 The current source contains bounded, executable domain and mathematical slices:
 
-- **Spatiotemporal identity:** galaxy-cell and hierarchical spatial addresses, canonical address encoding, stable address hashing, Cartesian frame transforms, and explicit-time elliptic Kepler orbits.
+- **Spatiotemporal identity:** galaxy-cell and hierarchical spatial addresses, canonical address encoding and stable address hashing, deterministic semantic generated-feature identities keyed by world seed/generator version/address/domain/ordinal, Cartesian frame transforms, and explicit-time elliptic Kepler orbits.
 - **World identity and history:** stable world-entity identifiers, versioned deterministic event identities, immutable event records, an internal experimental single-process append-only file journal with recovery checks, and narrow resource-balance replay.
 - **People and places:** entity agency policy inputs, inhabited-place snapshots and observer projections, and explicit activity records.
 - **Organization and movement:** grid path planning, bounded one-cell locomotion advancement with current-grid revalidation, formation slot planning and coordination from host-supplied observations.
