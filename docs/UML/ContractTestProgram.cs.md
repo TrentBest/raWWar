@@ -40,3 +40,8 @@ Run the contract-test project as a single executable verification pass. Fixed by
 ## Evidence boundary
 
 This harness is not a formal proof, exhaustive fuzzing campaign, distributed-systems test, or hardware durability test. Passing results apply to the checked-in assertions and environment of the executed workflow.
+
+
+## Spatial hierarchy navigation contracts
+
+The executable program now checks the address-navigation surface in addition to V1 serialization and hashing: root parent absence, immediate parent lookup, prefix selection at every tested depth, strict ancestry, inclusive containment, sibling/root isolation, and invalid-depth rejection. These tests validate raWWar's integer address hierarchy only; they do not assert a Physics icosphere or voxel crosswalk.
