@@ -4,7 +4,7 @@
  */
 (()=>{"use strict";
  const world=document.getElementById("hangarWorld"),scene=document.getElementById("hangarScene"),stage=document.getElementById("entryStage");
- if(!world||!scene||!stage||!window.raWWarUserIO)return;
+ if(!world||!scene||!stage||!window.raWWarUserIO||!window.raWWarVehicleCatalogueContract)return;
  const state={x:0,z:0,yaw:0,pitch:0,keys:new Set(),last:0,raf:0};
  const registryPanel=document.getElementById("vehicleRegistry");
  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -78,17 +78,7 @@
     fetch("data/vehicles.json",{cache:"no-cache"}).then(response=>{if(!response.ok)throw new Error("Vehicle catalogue request failed ("+response.status+").");return response.json();}),
     fetch("data/vehicle-chassis.json",{cache:"no-cache"}).then(response=>{if(!response.ok)throw new Error("Chassis catalogue request failed ("+response.status+").");return response.json();})
    ]).then(([vehicles,chassis])=>{
-    if(vehicles.schema!=="raWWar.vehicle.v1"||!Array.isArray(vehicles.vehicles)||
-       chassis.schema!=="raWWar.chassis-catalogue.v1"||!Array.isArray(chassis.chassis))
-     throw new Error("The authored catalogue schema is not recognized.");
-    const chassisById=new Map(chassis.chassis.map(item=>[item.id,item]));
-    for(const vehicle of vehicles.vehicles){
-     if(!vehicle.id||!vehicle.name||!vehicle.chassis||
-        vehicle.chassis.id!==vehicle.chassisDefinition||
-        !chassisById.has(vehicle.chassisDefinition))
-      throw new Error("Vehicle-to-chassis identity validation failed for "+(vehicle.id||"unknown subject")+".");
-    }
-    return {vehicles:vehicles.vehicles,chassisById};
+    return window.raWWarVehicleCatalogueContract.validate(vehicles,chassis);
    });
   }
   return cataloguePromise;
