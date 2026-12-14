@@ -13,11 +13,11 @@
 ![raWWar — The war is alive](docs/images/rawwar-hero.svg)
 
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/raWWar/actions/workflows/sith-policy.yml)
-**Live Experience:** [Enter raWWar — Starbase 01 orbital survey](https://trentbest.github.io/raWWar/) · [Latest Pages deployment evidence](https://github.com/TrentBest/raWWar/actions/runs/48253794651)
+**Live Experience:** [Enter raWWar — Starbase 01 orbital survey](https://trentbest.github.io/raWWar/) · [Latest Pages deployment evidence](https://github.com/TrentBest/raWWar/actions/runs/49183171281)
 
 **Explore:** [Gallery](docs/GALLERY.md) · [Operation Sith branch reconciliation](docs/OPERATION_SITH_BRANCH_RECONCILIATION.md)
 
-**Choose your depth:** [Command headquarters and living base](docs/COMMANDER_HEADQUARTERS_AND_LIVING_BASE.md) · [Galactic history on screen and in the archives](docs/GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md) · [Enter the world](docs/FLAGSHIP_EXPERIENCE_STORY.md#1-enter-a-world-that-does-not-wait-for-you) · [Meet the soldier](docs/FLAGSHIP_EXPERIENCE_STORY.md#2-the-soldier-is-the-star) · [Understand the machinery](docs/FLAGSHIP_EXPERIENCE_STORY.md#3-make-the-world-legible-as-a-system) · [Inspect the evidence](docs/FLAGSHIP_EXPERIENCE_STORY.md#4-let-the-visuals-point-to-real-experiments) · [ADP CI evidence](docs/ADP_CI_EVIDENCE.md) · [First-person reality and platform contract](docs/FIRST_PERSON_REALITY_AND_PLATFORM_CONTRACT.md) · [StoryBuilder Pages coordination](docs/STORYBUILDER_PAGES_COORDINATION.md)
+**Choose your depth:** [Command headquarters and living base](docs/COMMANDER_HEADQUARTERS_AND_LIVING_BASE.md) · [Galactic history on screen and in the archives](docs/GALACTIC_HISTORY_ON_SCREEN_AND_IN_THE_ARCHIVES.md) · [Enter the world](docs/FLAGSHIP_EXPERIENCE_STORY.md#1-enter-a-world-that-does-not-wait-for-you) · [Meet the soldier](docs/FLAGSHIP_EXPERIENCE_STORY.md#2-the-soldier-is-the-star) · [Understand the machinery](docs/FLAGSHIP_EXPERIENCE_STORY.md#3-make-the-world-legible-as-a-system) · [Inspect the evidence](docs/FLAGSHIP_EXPERIENCE_STORY.md#4-let-the-visuals-point-to-real-experiments) · [ADP CI evidence](docs/ADP_CI_EVIDENCE.md) · [First-person reality and platform contract](docs/FIRST_PERSON_REALITY_AND_PLATFORM_CONTRACT.md) · [Galaxy generation and spatial refinement](docs/GALAXY_GENERATION_AND_SPATIAL_REFINEMENT.md) · [StoryBuilder Pages coordination](docs/STORYBUILDER_PAGES_COORDINATION.md)
 
 > **The flagship Experience for the Workshop.** raWWar is intended to be the recognizable, ambitious Experience shipped with the AnyApp system—the platform's Mario Brothers / Duck Hunt moment: not just a framework demo, but a world people can understand, enter, and care about.
 
@@ -174,6 +174,7 @@ For developers with the .NET 10 SDK installed, from the repository root:
 ```bash
 dotnet build raWWar.sln --configuration Release
 dotnet run --project examples/KeplerOrbit/raWWar.KeplerOrbitExample.csproj
+dotnet run --project examples/HierarchicalSpatialAddress/raWWar.HierarchicalSpatialAddressExample.csproj
 ```
 
 These commands build the solution and run the checked-in explicit-time Kepler-orbit example. They do **not** launch a playable game or prove end-to-end AnyApp composition.
@@ -190,6 +191,7 @@ The soldier shown here comes from raWWar's 38-part procedural exoskeleton blocko
 
 - [Examples index](examples/README.md) — checked-in usage examples and verification scope.
 - [KeplerOrbit example](examples/KeplerOrbit/Program.cs) — explicit-time orbit queries, repeatability, periodicity, and invalid-boundary behavior.
+- [Hierarchical spatial address and generated-feature example](examples/HierarchicalSpatialAddress/Program.cs) — canonical multi-scale address traversal, stable semantic feature identity, and stateless deterministic feature samples.
 - [Contract checks](tests/raWWar.ContractTests/Program.cs) — executable manifest, data, and architectural contract assertions.
 
 Each example must say whether it is verified, source-shaped, or conceptual; name the version or commit it targets; cover meaningful boundaries; and state what it does not prove. An example is not automatically an integration test, playable feature, or release-readiness claim.
