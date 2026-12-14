@@ -109,6 +109,19 @@ Each level must define:
 
 Avoid using floating-point world position as the only identity. Stable integer paths or equivalent exact address keys prevent precision loss and make distant objects reproducible. Convert to observer-relative floating-point coordinates for simulation and rendering when appropriate.
 
+### Implemented address navigation semantics
+
+The current raWWar address type now exposes hierarchy navigation directly:
+
+- `Parent` returns the immediate parent address, or `null` for a depth-zero galaxy cell.
+- `AtDepth(n)` returns the exact root-to-depth prefix, including the root at depth zero and the current address at its own depth.
+- `IsAncestorOf(other)` is strict: an address is not its own ancestor.
+- `Contains(other)` is inclusive: it accepts the same address and every descendant, but not an ancestor or sibling.
+
+These operations use the ordered integer child path and do not convert it into floating-point coordinates, flatten it into an ambiguous ordinal, or alter the immutable V1 wire encoding. They establish the raWWar-owned parent/child traversal contract needed by future address-to-domain mapping. They do **not** define a mapping to Physics icosphere triangles, voxel chunks, physical footprints, or GPU pages; those remain separate versioned integration contracts.
+
+Executable positive and negative checks cover root behavior, parent lookup, depth-prefix selection, strict ancestry, inclusive containment, sibling/root separation, and invalid depth rejection.
+
 ## 7. Deterministic generation is not a substitute for physics
 
 The seed supplies reproducible initial variation. It does not make every random arrangement physically plausible.
