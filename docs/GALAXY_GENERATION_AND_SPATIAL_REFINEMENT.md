@@ -2,6 +2,8 @@
 
 Status: Living world-generation architecture.
 
+**Multi-scale GPU follow-on:** see [Multi-Scale GPU Cell World Architecture](MULTISCALE_GPU_CELL_WORLD_ARCHITECTURE.md) for the proposed composition of raWWar's canonical addresses with Physics icosphere cells, sparse voxel regions, entity-specific footprints, and a measured GPU execution boundary. It is an architecture proposal; it does not claim an implemented GPU world simulator.
+
 > **The universe is the address space. The seed determines what occupies it. Physics constrains what can happen. The simulation reveals detail only where it is needed.**
 
 ## 1. The anchor: universe cell 42
