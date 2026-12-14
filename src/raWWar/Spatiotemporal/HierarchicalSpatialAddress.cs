@@ -67,6 +67,38 @@ public sealed class HierarchicalSpatialAddress : IEquatable<HierarchicalSpatialA
         return new HierarchicalSpatialAddress(Root, next);
     }
 
+    /// <summary>Returns the immediate parent address, or null for a top-level galaxy cell.</summary>
+    public HierarchicalSpatialAddress? Parent =>
+        Depth == 0 ? null : new HierarchicalSpatialAddress(Root, _children[..^1]);
+
+    /// <summary>
+    /// Returns the prefix address at the requested depth. Depth zero is the root cell;
+    /// the current address depth returns this address.
+    /// </summary>
+    public HierarchicalSpatialAddress AtDepth(int depth)
+    {
+        if (depth < 0 || depth > Depth)
+            throw new ArgumentOutOfRangeException(nameof(depth), depth,
+                $"Depth must be in [0, {Depth}].");
+
+        return depth == Depth
+            ? this
+            : new HierarchicalSpatialAddress(Root, _children[..depth]);
+    }
+
+    /// <summary>True when this address is a strict ancestor of <paramref name="other"/>.</summary>
+    public bool IsAncestorOf(HierarchicalSpatialAddress? other)
+    {
+        if (other is null || Root != other.Root || Depth >= other.Depth)
+            return false;
+
+        return _children.AsSpan().SequenceEqual(other._children.AsSpan(0, Depth));
+    }
+
+    /// <summary>True when this address is equal to, or an ancestor of, <paramref name="other"/>.</summary>
+    public bool Contains(HierarchicalSpatialAddress? other) =>
+        Equals(other) || IsAncestorOf(other);
+
     public bool Equals(HierarchicalSpatialAddress? other)
     {
         if (ReferenceEquals(this, other)) return true;
