@@ -170,6 +170,38 @@ public sealed class InMemoryEventHistory
         }
     }
 
+    /// <summary>Returns a deterministic snapshot for one world, model version, domain, and canonical address.</summary>
+    /// <remarks>
+    /// This is the preferred read for replay: it isolates one immutable world/model stream
+    /// before applying a domain reducer. The unscoped overload remains available for
+    /// diagnostics that intentionally inspect all matching streams.
+    /// </remarks>
+    public IReadOnlyList<SimulationEvent> ReadOrdered(
+        ulong worldSeed,
+        string simulationModelVersion,
+        string eventDomain,
+        ReadOnlySpan<byte> canonicalAddress)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(simulationModelVersion);
+        ArgumentException.ThrowIfNullOrWhiteSpace(eventDomain);
+        if (canonicalAddress.IsEmpty)
+            throw new ArgumentException("A canonical entity or region address is required.", nameof(canonicalAddress));
+
+        var streamKey = Convert.ToHexString(canonicalAddress);
+        lock (_gate)
+        {
+            return _events.Values
+                .Where(e => e.WorldSeed == worldSeed
+                    && StringComparer.Ordinal.Equals(e.SimulationModelVersion, simulationModelVersion)
+                    && StringComparer.Ordinal.Equals(e.EventDomain, eventDomain)
+                    && StringComparer.Ordinal.Equals(e.StreamKey, streamKey))
+                .OrderBy(e => e.LogicalTimeKey, StringComparer.Ordinal)
+                .ThenBy(e => e.EventOrdinal)
+                .ThenBy(e => e.Id.Value, StringComparer.Ordinal)
+                .ToArray();
+        }
+    }
+
     /// <summary>Returns a deterministic snapshot for one domain and canonical entity/region address.</summary>
     public IReadOnlyList<SimulationEvent> ReadOrdered(string eventDomain, ReadOnlySpan<byte> canonicalAddress)
     {
