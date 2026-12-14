@@ -294,6 +294,30 @@ catch (ArgumentException) { missingFeatureIdentityRejected = true; }
 Check(missingFeatureIdentityRejected,
     "Generated feature sampler rejects a default or missing feature identity");
 
+var featureSamplingContract = generationRoot.GetProperty("generationIdentity")
+    .GetProperty("featureSamplingV1");
+var featureSamplingVectors = featureSamplingContract.GetProperty("referenceVectors")
+    .EnumerateArray().ToArray();
+Check(featureSamplingContract.GetProperty("status").GetString() ==
+      "implemented-and-executable-contract-tested" && featureSamplingVectors.Length >= 3,
+    "Machine-readable generated-feature sampling contract includes its fixed vectors");
+var allFeatureSamplingVectorsMatch = featureSamplingVectors.All(vector =>
+{
+    var addressBytes = Convert.FromHexString(vector.GetProperty("canonicalSpatialAddressHex").GetString()!);
+    var address = HierarchicalSpatialAddressCodec.Decode(addressBytes);
+    var identity = GeneratedFeatureId.CreateV1(
+        vector.GetProperty("worldSeed").GetUInt64(),
+        vector.GetProperty("generatorVersion").GetString()!,
+        address,
+        vector.GetProperty("featureDomain").GetString()!,
+        vector.GetProperty("featureOrdinal").GetUInt64());
+    var sampleOrdinal = ulong.Parse(vector.GetProperty("sampleOrdinal").GetString()!);
+    var expected = Convert.ToUInt32(vector.GetProperty("expectedUInt32Hex").GetString()![2..], 16);
+    return GeneratedFeatureSampler.SampleUInt32V1(identity, sampleOrdinal) == expected;
+});
+Check(allFeatureSamplingVectorsMatch,
+    "Generated feature sampler matches every machine-readable UInt32 reference vector");
+
 var eventPayload = new byte[] { 0x10, 0x20, 0x30 };
 var firstEvent = SimulationEvent.Create(123, "v1", encodedSpatialBytes,
     "resource.depleted", 7, "tick:000042", eventPayload);
