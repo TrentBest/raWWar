@@ -58,7 +58,7 @@ test("hangar exposes an accessible, honest read-only registry surface", () => {
 test("browser registry validates catalogue identities and uses safe DOM text APIs", () => {
   assert.match(script, /fetch\("data\/vehicles\.json"/);
   assert.match(script, /fetch\("data\/vehicle-chassis\.json"/);
-  assert.match(script, /vehicle\.chassis\.id!==vehicle\.chassisDefinition/);
+  assert.match(script, /raWWarVehicleCatalogueContract\.validate/);
   assert.match(script, /document\.createElement/);
   assert.match(script, /textContent/);
   assert.doesNotMatch(script, /innerHTML/);
@@ -100,5 +100,6 @@ test("browser validator rejects duplicate identities and invalid vehicle/chassis
 
   const unknownChassis = clone(validVehicles);
   unknownChassis.vehicles[0].chassisDefinition = "chassis.missing";
+  unknownChassis.vehicles[0].chassis.id = "chassis.missing";
   assert.throws(() => validateCatalogue(unknownChassis, clone(validChassis)), /references unknown chassis/);
 });
