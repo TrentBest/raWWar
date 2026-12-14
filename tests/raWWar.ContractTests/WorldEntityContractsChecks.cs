@@ -143,6 +143,16 @@ internal static class WorldEntityContractsChecks
         check(rejectedCrossModelActivity,
             "Resident activity cannot combine committed events from different simulation-model versions");
 
+        check(eventHistory.ReadOrdered(42, "universe-model", "resident.activity", eventAddress)
+                .Select(x => x.Id).SequenceEqual(new[] { residentActivity.Id })
+            && eventHistory.ReadOrdered(43, "universe-model", "resident.activity", eventAddress)
+                .Select(x => x.Id).SequenceEqual(new[] { mismatchedSeedActivity.Id })
+            && eventHistory.ReadOrdered(42, "other-model", "resident.activity", eventAddress)
+                .Select(x => x.Id).SequenceEqual(new[] { mismatchedModelActivity.Id }),
+            "World-scoped event-history reads isolate seed and model-version streams at the same domain and address");
+        check(eventHistory.ReadOrdered("resident.activity", eventAddress).Count == 3,
+            "The diagnostic unscoped event-history read can still inspect all matching world/model streams");
+
         var rejectedUndeclaredOccurrence = false;
         var otherBackground = SimulationEvent.Create(42, "universe-model", eventAddress,
             "place.background", 2, "tick:000012", new byte[] { 0x03 });
