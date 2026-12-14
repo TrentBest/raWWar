@@ -55,6 +55,31 @@
       "modelVersion",
       "parentFeatureAddress"
     ],
+    "featureIdentityV1": {
+      "status": "implemented-and-executable-contract-tested",
+      "magic": "RWFI",
+      "version": 1,
+      "digest": "SHA-256",
+      "encoding": "ASCII magic and version byte; unsigned 64-bit big-endian integers; length-prefixed strict UTF-8 strings and canonical byte fields",
+      "fieldOrder": [
+        "worldSeed",
+        "generatorVersion",
+        "canonicalSpatialAddressV1",
+        "featureDomain",
+        "featureOrdinal"
+      ],
+      "featureDomainComparison": "exact-case-sensitive-UTF8",
+      "identityHex": "uppercase",
+      "purpose": "stable semantic generated-feature identity; not a random sample, physical coordinate, topology locator, or authenticator",
+      "referenceVector": {
+        "worldSeed": 123,
+        "generatorVersion": "v1",
+        "canonicalSpatialAddressHex": "5257534101002A00000002030405090001",
+        "featureDomain": "star.system",
+        "featureOrdinal": 7,
+        "expectedSha256Hex": "3EE368ECA9D603996F33DACCB9F206278EF569BAE5747ED55FB3D91EBE071730"
+      }
+    },
     "rule": "Every generated feature has a semantic address. Never derive identity from global random-call order or discovery order.",
     "featureDomainsMustBeIndependent": true,
     "randomPrimitive": {
