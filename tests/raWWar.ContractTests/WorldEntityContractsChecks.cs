@@ -29,7 +29,7 @@ internal static class WorldEntityContractsChecks
         var rejectedMalformedEventModelVersion = false;
         try
         {
-            _ = SimulationEventId.Create(42, "\\uD800", address, "probe", 1, "tick:1");
+            _ = SimulationEventId.Create(42, "\uD800", address, "probe", 1, "tick:1");
         }
         catch (ArgumentException) { rejectedMalformedEventModelVersion = true; }
         check(rejectedMalformedEventModelVersion,
@@ -38,7 +38,7 @@ internal static class WorldEntityContractsChecks
         var rejectedMalformedEventDomain = false;
         try
         {
-            _ = SimulationEvent.Create(42, "universe-model", address, "probe-\\uD800", 1, "tick:1", ReadOnlySpan<byte>.Empty);
+            _ = SimulationEvent.Create(42, "universe-model", address, "probe-\uD800", 1, "tick:1", ReadOnlySpan<byte>.Empty);
         }
         catch (ArgumentException) { rejectedMalformedEventDomain = true; }
         check(rejectedMalformedEventDomain, "Simulation events reject malformed UTF-16 in event domains");
@@ -46,7 +46,7 @@ internal static class WorldEntityContractsChecks
         var rejectedMalformedLogicalTime = false;
         try
         {
-            _ = SimulationEvent.Create(42, "universe-model", address, "probe", 1, "tick-\\uD800", ReadOnlySpan<byte>.Empty);
+            _ = SimulationEvent.Create(42, "universe-model", address, "probe", 1, "tick-\uD800", ReadOnlySpan<byte>.Empty);
         }
         catch (ArgumentException) { rejectedMalformedLogicalTime = true; }
         check(rejectedMalformedLogicalTime, "Simulation events reject malformed UTF-16 in logical-time keys");
