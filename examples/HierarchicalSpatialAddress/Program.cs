@@ -48,6 +48,11 @@ if (!decoded.Equals(localCell)
 Console.WriteLine($"Canonical V1 bytes: {Convert.ToHexString(encoded)}");
 Console.WriteLine($"SHA-256 V1:         {Convert.ToHexString(stableDigest)}");
 
+var featureId = GeneratedFeatureId.CreateV1(123, "v1", localCell, "star.system", 7);
+if (featureId.Value != "3EE368ECA9D603996F33DACCB9F206278EF569BAE5747ED55FB3D91EBE071730")
+    return Fail("Generated feature identity V1 reference vector failed.");
+Console.WriteLine($"Feature identity V1: {featureId.Value}");
+
 // Diagnostic ToString/GetHashCode are not the wire format or cross-process identity.
 var malformed = encoded.Concat(new byte[] { 0xFF }).ToArray();
 try
