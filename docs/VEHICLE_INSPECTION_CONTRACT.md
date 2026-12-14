@@ -88,3 +88,7 @@ The Pages workflow runs `tools/vehicle-inspection-browser-contract.test.mjs` bef
 The Pages registry now delegates catalogue loading to `site/vehicle-catalogue-contract.js`. This shared browser contract rejects duplicate vehicle and chassis identities, malformed required records, duplicate string-list entries, invalid physical envelope values, conflicting nested/canonical chassis identities, unknown chassis references, and vehicle/chassis environment mismatches. These checks mirror the identity and required-shape guarantees of the C# `VehicleInspectionCatalogue.Load` path for the fields consumed by the inspection surface.
 
 The Node browser-contract suite executes the same validator against the authored JSON and negative fixtures for duplicate chassis IDs, duplicate vehicle IDs, environment mismatch, conflicting chassis identity, and unknown chassis. The hangar remains a browser-side read-only catalogue projection; it does not invoke the C# revisioned selection session or establish live fleet state.
+
+## Additional browser rejection coverage — 2026-12-13
+
+The browser contract suite now also exercises malformed top-level documents, an empty vehicle catalogue, missing required vehicle/chassis objects, non-finite or non-positive chassis envelope values, and duplicate authored hardpoint/crew entries. These fixtures execute the same `site/vehicle-catalogue-contract.js` validator used by the hangar registry. They strengthen negative-path coverage without changing catalogue facts or claiming live fleet state.
