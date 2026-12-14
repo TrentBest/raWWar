@@ -17,7 +17,7 @@ The current source contains bounded, executable domain and mathematical slices:
 
 - **Spatiotemporal identity:** galaxy-cell and hierarchical spatial addresses, canonical address encoding and stable address hashing, deterministic semantic generated-feature identities keyed by world seed/generator version/address/domain/ordinal, Cartesian frame transforms, and explicit-time elliptic Kepler orbits.
 - **World identity and history:** stable world-entity identifiers, versioned deterministic event identities, immutable event records, an internal experimental single-process append-only file journal with recovery checks, and narrow resource-balance replay.
-- **People and places:** entity agency policy inputs, inhabited-place snapshots and observer projections, and explicit activity records.
+- **People and places:** entity agency policy inputs, inhabited-place snapshots and observer projections, and explicit activity records. A resident activity may bind only to a committed background occurrence at the same canonical place address, world seed, and simulation-model version.
 - **Organization and movement:** grid path planning, bounded one-cell locomotion advancement with current-grid revalidation, formation slot planning and coordination from host-supplied observations.
 - **Campaign and interaction:** validated authored campaign-opening sequences that preserve unresolved canon, plus a fighter-pilot station contract for occupancy, qualification, restraints, interface readiness, bounded control requests, and emergency release.
 
