@@ -61,7 +61,7 @@
       "family": "Squirrel3-style integer hash / deterministic pseudo-random primitive",
       "implementationMustBeVersioned": true,
       "mustUseVerifiedReferenceVectors": true,
-      "referenceVectorsStatus": "included-and-executable-contract-tests-added",
+      "referenceVectorsStatus": "nine-fixed-vectors-including-signed-position-and-maximum-seed-boundaries-are-included-and-executable-contract-tests-added",
       "cryptographic": false,
       "isPhysicalLaw": false,
       "referenceResearch": {
@@ -136,6 +136,21 @@
           "position": 123456789,
           "seed": 987654321,
           "expectedUInt32Hex": "0x65CE2196"
+        },
+        {
+          "position": -1,
+          "seed": 0,
+          "expectedUInt32Hex": "0x1C512502"
+        },
+        {
+          "position": -2147483648,
+          "seed": 0,
+          "expectedUInt32Hex": "0xBC2C16C2"
+        },
+        {
+          "position": 2147483647,
+          "seed": 4294967295,
+          "expectedUInt32Hex": "0xEB02FF45"
         }
       ],
       "acceptanceRule": "Vectors are fixed outputs cross-checked against independent implementations of the GDC 2017 SquirrelNoise3 operation sequence using uint32 wraparound. The third-party C gist that multiplies by BIT_NOISE2 is treated as a transcription error; do not substitute that variant or SquirrelNoise5."
