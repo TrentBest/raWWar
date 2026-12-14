@@ -183,3 +183,21 @@ Nested configuration and engineering profiles retain their original JSON value k
 The hangar now includes a diegetic, data-backed Vehicle Registry panel in `site/index.html` / `site/hangar.js`. It loads the same authored vehicle and chassis catalogues that power the C# inspection projection, validates the canonical crosswalk, and presents selectable read-only dossiers for all ten vehicles. The panel shows configuration, crew, capacity, readiness prerequisites, electronic systems, chassis envelope and engineering profiles, and commander consequences. It pauses the bounded hangar locomotion while open and remains explicitly labelled as catalogue data—not live fleet status.
 
 This completes a first browser-side inspection surface, not the reusable 3D preview. The panel reports that no verified model URI, coordinate frame, origin, or inspection pivot is linked in the catalogue; no Visualize consumer session, Renderer frame, Physics simulation, or StoryBuilder runtime integration is claimed. The Pages workflow now copies the source catalogues into its artifact and runs a dedicated browser-contract test before deployment. The optional beat must not block the established Shuttle 07 path. Public deployment and real-device interaction still require exact-run verification.
+
+
+## Multi-scale world reveal handoff — 2026-12-14
+
+**Status:** Proposed raWWar-owned experience beat; awaiting StoryBuilder's canonical place/scene/beat assignment. This is not a deployed Pages feature or a StoryBuilder runtime integration.
+
+The new [Multi-Scale GPU Cell World Architecture](MULTISCALE_GPU_CELL_WORLD_ARCHITECTURE.md) creates a strong visual reveal for the flagship Pages experience:
+
+1. Establish the galaxy as a field of stable, addressable regions.
+2. Descend into a planet and reveal its geodesic icosphere surface cells.
+3. Select one surface region and expose its local terrain/material volume.
+4. Place a soldier, tank, and VTOL in the same region; reveal their different physical footprints and interaction-resolution envelopes.
+5. Inspect the selected cell's canonical address, topology/volume revision, and sourced physical fields.
+6. Transition back out to show that these are different scales of one persistent world, not separate maps.
+
+**Ownership:** raWWar supplies the world identities, archetypes, physical-footprint semantics, and verified data. Physics supplies its own geodesic/voxel primitives and physical evidence. Renderer chooses observer-relative representation/work. Visualize presents the selected geometry/fields. StoryBuilder owns narrative order, canonical destinations, scene/beat IDs, and continuity.
+
+**Required StoryBuilder handoff:** assign the canonical place and scene/beat IDs for this reveal and identify the expected authored-scene-beat v1 payload fields. Do not invent destination IDs or imply that GPU execution exists. The first visual may be an explicitly labelled CPU/reference visualization until an actual GPU backend is implemented and verified.
