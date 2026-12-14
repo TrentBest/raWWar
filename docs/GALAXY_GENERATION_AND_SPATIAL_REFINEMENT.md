@@ -122,6 +122,8 @@ These operations use the ordered integer child path and do not convert it into f
 
 Executable positive and negative checks cover root behavior, parent lookup, depth-prefix selection, strict ancestry, inclusive containment, sibling/root separation, and invalid depth rejection.
 
+Run the [hierarchical spatial-address example](../examples/HierarchicalSpatialAddress/Program.cs) to see these operations in a complete executable path alongside canonical V1 encoding/decoding and stable digest verification. Its project targets .NET 8 and references the repository's actual raWWar project. The example proves address traversal and identity contracts; it does not create physical positions or map addresses to external topology.
+
 ## 7. Deterministic generation is not a substitute for physics
 
 The seed supplies reproducible initial variation. It does not make every random arrangement physically plausible.
