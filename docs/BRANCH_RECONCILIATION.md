@@ -1,5 +1,55 @@
 # raWWar branch reconciliation
 
+**Latest audit:** 2026-12-14 UTC  
+**Canonical working branch:** `development`  
+**Required permanent branches:** exactly `development` and `master`  
+**Authority:** this inventory is evidence for human reconciliation. It does not authorize merges or branch deletion.
+
+## Latest exact comparison and disposition
+
+The latest development source checkpoint at the start of this audit was `93a9b5fd70b9a1a6b82824936ddb2decde3da177`. GitHub's exact branch comparisons reported:
+
+| Branch | Tip | Ahead of development | Behind development | Current disposition |
+|---|---|---:|---:|---|
+| `integration/autonomous-development-pipeline` | `f3ef96c5f8ea80761145497991a44788aed6e9d9` | 104 | 822 | Unique docs, requests, and old observation tooling remain unreviewed; not deletion-ready. |
+| `adp/rawwar-diagnostic-evidence-bridge` | `b361f674549588a5db012cf02e1d7aa58423ce97` | 41 | 434 | Workflow-only delta remains for focused comparison; not deletion-ready. |
+| `adp/rawwar-trusted-build-evidence` | `6c16d8ea15ec79bc7035b0b2c851babd97693469` | 8 | 525 | TRX writer/tests are present on development; build-workflow delta remains for focused comparison. |
+
+### PR #10 — integration/autonomous-development-pipeline
+
+The current tree comparison identifies ten paths that exist only on this branch:
+
+- `.github/workflows/ciai-repository.yml`
+- `docs/AUTONOMOUS_DEVELOPMENT_INTEGRATION.md`
+- `docs/CROSS_DOMAIN_CONTRACT_AND_EVENT_LIFECYCLE.md`
+- `docs/SHARED_EXPERIENCE_ARCHITECTURE.md`
+- `docs/SOCIETY_GOVERNANCE_AND_CIVIL_INSTITUTIONS.md`
+- `docs/requests/REQUEST-FROM-raWWar-GUI-LLM-ComposedDecisionSurface.md`
+- `docs/requests/REQUEST-FROM-raWWar-WebPage-AuthenticatedDecisionInboxAndNotifications.md`
+- `global.json`
+- `tools/write_build_observation.py`
+- `tools/test_write_build_observation.py`
+
+The core source additions from this branch are already represented on development: `WorldEntityId`, `WorldEntityAgencyPolicy`, `InhabitedPlaceSnapshot`, `InhabitedPlaceActivity`, and `WorldEntityContractsChecks`. The current `InhabitedPlaceActivity.Create` is stricter than the branch copy: it requires the exact background occurrence to be declared by the place and verifies both events are committed to event history. Do not reintroduce the older copies.
+
+The ten branch-only paths are not automatically safe to discard. The architecture documents and receiving-repository requests need review for current relevance and updated source baselines. The old observation script/schema and workflow need comparison with the current CiAi evidence producer/observer before being classified as superseded.
+
+### PR #14 — adp/rawwar-trusted-build-evidence
+
+The branch diff is limited to `.github/workflows/build.yml` plus the TRX writer, writer checks, and contract harness integration. The TRX writer and tests are present on development; only the workflow delta remains a focused reconciliation item. Do not merge the old branch wholesale.
+
+### PR #15 — adp/rawwar-diagnostic-evidence-bridge
+
+The branch diff is limited to `.github/workflows/build.yml` and `.github/workflows/ciai-evidence.yml`. These workflow changes need exact semantic comparison with the current provider/observer contract and the approved workflow provenance. The trust mismatch must remain fail-closed; do not alter approval pins to make the branch pass.
+
+### Owner action still required
+
+No branch is deletion-ready. Preserve all three noncanonical refs until every unique document, request, script, and workflow behavior has been explicitly adopted, superseded, or rejected with evidence. Once that review is complete, report exact deletion-ready refs for the owner to remove manually.
+
+---
+
+# raWWar branch reconciliation
+
 **Snapshot:** 2026-12-06  
 **Canonical working branch:** `development`  
 **Required permanent branches:** exactly `development` and `master`  
