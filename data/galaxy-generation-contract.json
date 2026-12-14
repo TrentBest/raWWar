@@ -179,6 +179,49 @@
         }
       ],
       "acceptanceRule": "Vectors are fixed outputs cross-checked against independent implementations of the GDC 2017 SquirrelNoise3 operation sequence using uint32 wraparound. The third-party C gist that multiplies by BIT_NOISE2 is treated as a transcription error; do not substitute that variant or SquirrelNoise5."
+    },
+    "featureSamplingV1": {
+      "status": "implemented-and-executable-contract-tested",
+      "api": "GeneratedFeatureSampler.SampleUInt32V1",
+      "unitIntervalApi": "GeneratedFeatureSampler.SampleUnitIntervalV1",
+      "identityInput": "The 32-byte SHA-256 digest represented by GeneratedFeatureId.Value",
+      "seedDerivation": "XOR-fold the eight big-endian UInt32 words of the feature identity digest",
+      "sampleOrdinal": "UInt64; low UInt32 is reinterpreted as the signed SquirrelNoise3 position; high UInt32 is XORed into the folded seed",
+      "primitive": "SquirrelNoise3.Hash",
+      "output": "UInt32 deterministic sample; not a unique identity, cryptographic value, physical law, or statistical-quality guarantee",
+      "unitIntervalMapping": "UInt32 divided by 2^32 as a double in the half-open interval [0, 1)",
+      "stateless": true,
+      "requestOrderIndependent": true,
+      "referenceVectors": [
+        {
+          "worldSeed": 123,
+          "generatorVersion": "v1",
+          "canonicalSpatialAddressHex": "5257534101002A00000002030405090001",
+          "featureDomain": "star.system",
+          "featureOrdinal": 7,
+          "sampleOrdinal": "0",
+          "expectedUInt32Hex": "0x439A60E4"
+        },
+        {
+          "worldSeed": 123,
+          "generatorVersion": "v1",
+          "canonicalSpatialAddressHex": "5257534101002A00000002030405090001",
+          "featureDomain": "star.system",
+          "featureOrdinal": 7,
+          "sampleOrdinal": "1",
+          "expectedUInt32Hex": "0xF4B00FDA"
+        },
+        {
+          "worldSeed": 123,
+          "generatorVersion": "v1",
+          "canonicalSpatialAddressHex": "5257534101002A00000002030405090001",
+          "featureDomain": "star.system",
+          "featureOrdinal": 7,
+          "sampleOrdinal": "4294967296",
+          "expectedUInt32Hex": "0x7F389AA9"
+        }
+      ],
+      "contractRule": "V1 mapping is immutable. Any change to digest folding, ordinal mapping, primitive, or unit-interval conversion requires a new explicit sampler version."
     }
   },
   "temporalSimulation": {
