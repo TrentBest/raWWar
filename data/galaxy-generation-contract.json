@@ -222,7 +222,8 @@
         }
       ],
       "contractRule": "V1 mapping is immutable. Any change to digest folding, ordinal mapping, primitive, or unit-interval conversion requires a new explicit sampler version."
-    }
+    },
+    "optionalInputPolicy": "modelVersion and parentFeatureAddress are deferred context, not inputs to GeneratedFeatureId.CreateV1; including either in a future identity preimage requires a separately versioned identity contract."
   },
   "temporalSimulation": {
     "initialStateRule": "Initial state is a deterministic function of seed, generator version, and stable semantic address.",
@@ -244,7 +245,45 @@
       "load/unload order"
     ],
     "commitRule": "A committed logical event must not apply its consequences twice merely because it is reevaluated or replayed.",
-    "timeValidityRule": "Each model declares its supported time domain. A finite horizon is required when its assumptions impose one; a mathematical analytical model may explicitly support all finite query times. Unsupported times are rejected or handled by a declared domain policy."
+    "timeValidityRule": "Each model declares its supported time domain. A finite horizon is required when its assumptions impose one; a mathematical analytical model may explicitly support all finite query times. Unsupported times are rejected or handled by a declared domain policy.",
+    "eventSamplingV1": {
+      "status": "implemented-and-executable-contract-tested",
+      "api": "SimulationEventSampler.SampleUInt32V1",
+      "unitIntervalApi": "SimulationEventSampler.SampleUnitIntervalV1",
+      "identityInput": "The 32-byte SHA-256 digest represented by SimulationEventId.Value",
+      "eventIdentityFields": "SimulationEventId.Create binds worldSeed, simulationModelVersion, canonicalAddress, eventDomain, eventOrdinal, and logicalTimeKey",
+      "seedDerivation": "XOR-fold the eight big-endian UInt32 words of the event identity digest",
+      "sampleOrdinal": "UInt64; low UInt32 is reinterpreted as the signed SquirrelNoise3 position; high UInt32 is XORed into the folded seed",
+      "primitive": "SquirrelNoise3.Hash",
+      "output": "UInt32 deterministic sample; not a unique identity, cryptographic value, physical law, or statistical-quality guarantee",
+      "unitIntervalMapping": "UInt32 divided by 2^32 as a double in the half-open interval [0, 1)",
+      "stateless": true,
+      "requestOrderIndependent": true,
+      "referenceEvent": {
+        "worldSeed": 123,
+        "simulationModelVersion": "v1",
+        "canonicalAddressHex": "5257534101002A00000002030405090001",
+        "eventDomain": "resource.depleted",
+        "eventOrdinal": 7,
+        "logicalTimeKey": "tick:000042",
+        "expectedEventIdHex": "F223794D5176C58304EF88BF2E2C0721B4BFFC5F9C4CC1433C80D701D244A1D1"
+      },
+      "referenceVectors": [
+        {
+          "sampleOrdinal": "0",
+          "expectedUInt32Hex": "0x5D036CFA"
+        },
+        {
+          "sampleOrdinal": "1",
+          "expectedUInt32Hex": "0x516CDE34"
+        },
+        {
+          "sampleOrdinal": "4294967296",
+          "expectedUInt32Hex": "0x21D1FEBF"
+        }
+      ],
+      "contractRule": "V1 mapping is immutable. Any change to digest folding, ordinal mapping, primitive, or unit-interval conversion requires a new explicit sampler version."
+    }
   },
   "persistence": {
     "regenerate": [
