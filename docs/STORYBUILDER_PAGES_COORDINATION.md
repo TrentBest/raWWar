@@ -243,3 +243,9 @@ The new [Multi-Scale GPU Cell World Architecture](MULTISCALE_GPU_CELL_WORLD_ARCH
 **Ownership:** raWWar supplies the world identities, archetypes, physical-footprint semantics, and verified data. Physics supplies its own geodesic/voxel primitives and physical evidence. Renderer chooses observer-relative representation/work. Visualize presents the selected geometry/fields. StoryBuilder owns narrative order, canonical destinations, scene/beat IDs, and continuity.
 
 **Required StoryBuilder handoff:** assign the canonical place and scene/beat IDs for this reveal and identify the expected authored-scene-beat v1 payload fields. Do not invent destination IDs or imply that GPU execution exists. The first visual may be an explicitly labelled CPU/reference visualization until an actual GPU backend is implemented and verified.
+
+## Exact-head sampler build repair — 2026-12-14
+
+The latest exact-head build exposed a C# declaration-order error in the new machine-readable sampler-vector test: generationRoot was read before the JSON document root was assigned. The assertion block now follows that initialization in raWWar development commit [3f425611f5c0163fe9a772e84c6aad5651830099](https://github.com/TrentBest/raWWar/commit/3f425611f5c0163fe9a772e84c6aad5651830099). The sampler mapping, fixed vectors, and StoryBuilder ownership boundary are unchanged.
+
+No exact-head workflow run or combined status is visible for the repair SHA, so it is not yet validated. The previous Pages deployment remains run [#49183171281](https://github.com/TrentBest/raWWar/actions/runs/49183171281); no new artifact or deployment was produced. StoryBuilder's canonical destination/scene/beat assignment and exact authored-scene-beat manifest remain outstanding. The current candidate route remains orbital arrival → Starbase 01 → optional hangar/Vehicle Registry → Shuttle 07 cockpit → planetary operations.
