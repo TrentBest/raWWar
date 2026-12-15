@@ -13,7 +13,7 @@
 ![raWWar — The war is alive](docs/images/rawwar-hero.svg)
 
 [![Sith Policy](assets/sith-policy.svg)](https://github.com/TrentBest/raWWar/actions/workflows/sith-policy.yml)
-**Live Experience:** [Enter raWWar — Starbase 01 orbital survey](https://trentbest.github.io/raWWar/) · [Latest Pages deployment evidence](https://github.com/TrentBest/raWWar/actions/runs/49183171281)
+**Live Experience:** [Enter raWWar — Starbase 01 orbital survey](https://trentbest.github.io/raWWar/) · [Latest Pages deployment evidence](https://github.com/TrentBest/raWWar/actions/runs/49469109424)
 
 **Explore:** [Gallery](docs/GALLERY.md) · [Operation Sith branch reconciliation](docs/OPERATION_SITH_BRANCH_RECONCILIATION.md)
 
