@@ -2,10 +2,10 @@
 
 > **A query observes the world. A committed event changes it. A checkpoint accelerates reconstruction; it does not replace the history that explains the state.**
 
-**Status:** Partial reference implementation; stable event identity, an in-memory ledger, one narrow resource-balance replay reducer, and an in-memory resource-balance checkpoint experiment are implemented. Durable storage, durable/general checkpoints, and general authoritative world-state reconstruction are not implemented.  
+**Status:** Partial reference implementation; stable event identity, an in-memory ledger, one narrow resource-balance replay reducer, an in-memory resource-balance checkpoint experiment, and an internal single-process candidate file journal/frame codec are implemented. The candidate journal has restart/recovery and append/idempotency tests, but remains provisional and is not an approved production store. Power-loss guarantees, multi-process/multi-host authority, durable/general checkpoints, and general authoritative world-state reconstruction are not implemented.  
 **Owner:** raWWar world-model implementation.  
 **Audience:** Simulation, persistence, networking, testing, and content-tooling contributors.  
-**Evidence rule:** The repository implements stable V1 event identity, a thread-safe in-memory reference ledger, and a narrow resource-balance checkpoint/replay-equivalence example. This is not durable storage, a general world-state reducer, a durable or general checkpoint system, or proof of cross-platform deterministic simulation.
+**Evidence rule:** The repository implements stable V1 event identity, a thread-safe in-memory reference ledger, a narrow resource-balance checkpoint/replay-equivalence example, and an internal candidate append-only file journal. The candidate journal is experimental single-process code with tested clean-restart recovery; it is not an approved production storage provider, a power-loss guarantee, a general world-state reducer, a durable/general checkpoint system, or proof of cross-platform deterministic simulation.
 
 ## 1. Separate identity, ordering, and consequences
 
@@ -94,7 +94,7 @@ The core now contains `SimulationEventId`, `SimulationEvent`, and `InMemoryEvent
 - Reads can filter by both domain and canonical address, then sort by ordinal string comparison of the logical-time key, event ordinal, and stable ID. A domain-wide read remains available for diagnostics. Lexical ordering is only appropriate when the domain explicitly chooses that key policy; the type does not infer numeric time.
 - Executable contract checks cover a fixed event-ID vector, repeatability, changed identity inputs, payload isolation, idempotent retry, payload conflict, deterministic domain ordering, domain isolation, and concurrent duplicate commits.
 
-**Known boundary:** the ledger is process-local and volatile. It neither persists events nor applies their payloads to authoritative world state. Its lock is not a persistence transaction. Restart-safe idempotency, causal prerequisite policy, durable ordering, state reduction, checkpoint boundaries, and replay equivalence remain future implementation work. Do not use this reference ledger as a multiplayer or production persistence guarantee.
+**Known boundary:** `InMemoryEventHistory` remains process-local and volatile. The separate internal `CandidateFileEventJournal` persists framed events to one local file, rebuilds its identity index on open, serializes one process's writer, and flushes each append before returning `Committed`. Its prototype tests cover clean process restart, retries, identity conflicts, corruption/truncation rejection, and same-process concurrency. They do not simulate OS crash or power loss, prove filesystem/device durability across platforms, coordinate multiple writer processes, or provide atomic world-state transactions. Neither component applies event payloads to authoritative world state. Causal prerequisite policy, general state reduction, durable/general checkpoints, and broad replay equivalence remain future work. Do not treat the candidate journal as multiplayer or production persistence.
 
 
 ### Narrow executable replay example: resource balance
@@ -112,7 +112,7 @@ The copyable walkthrough is [`examples/EventHistoryReplay/Program.cs`](../exampl
 
 ## 8. Durable commit boundary
 
-The current in-memory ledger is not a persistence guarantee. The minimum crash, retry, identity-conflict, recovery, and durability requirements for a future adapter are specified in [Durable Event Commit Contract](DURABLE_EVENT_COMMIT_CONTRACT.md). That document is a design contract only: it does not select a storage technology or claim that a durable adapter exists. A narrow [durable event store implementation proposal](DURABLE_EVENT_STORE_IMPLEMENTATION_PROPOSAL.md) now sketches a single-process append-only journal candidate, recovery posture, and acceptance suite. It is explicitly Candidate and must not be mistaken for an approved deployment choice or implemented capability.
+The current in-memory ledger is not a persistence guarantee. The minimum crash, retry, identity-conflict, recovery, and durability requirements for a future adapter are specified in [Durable Event Commit Contract](DURABLE_EVENT_COMMIT_CONTRACT.md). That document is a design contract only: it does not select a storage technology or claim that a durable adapter exists. A narrow [durable event store implementation proposal](DURABLE_EVENT_STORE_IMPLEMENTATION_PROPOSAL.md) describes the existing internal single-process append-only journal prototype, its candidate frame format, recovery posture, and acceptance suite. The prototype is implemented and executable-tested, but its format/provider remain Candidate and must not be mistaken for an approved deployment choice or production durability guarantee.
 
 ## 9. Minimum acceptance tests
 
