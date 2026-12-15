@@ -593,7 +593,7 @@
     ]
   },
   "eventHistoryAndReplay": {
-    "status": "stable-event-identity-v1-in-memory-ledger-and-resource-balance-replay-slice-implemented; durable-store-general-replay-and-checkpoints-not-implemented",
+    "status": "stable-event-identity-v1-in-memory-ledger-resource-balance-replay-and-internal-single-process-candidate-file-journal-implemented; production-durable-store-general-replay-and-checkpoints-not-approved-or-implemented",
     "purpose": "Reconstruct authoritative world state from compatible initial conditions or checkpoints plus committed history without duplicating event consequences.",
     "eventIdentityInputs": [
       "worldSeed",
@@ -635,11 +635,12 @@
       "observation does not append events or mutate authoritative state",
       "event identity V1 matches a fixed canonical binary reference vector",
       "in-memory duplicate commits are idempotent under concurrent retries",
-      "same identity with a different payload is reported as a conflict"
+      "same identity with a different payload is reported as a conflict",
+      "candidate local journal clean-restart recovery and idempotent retry are exercised; OS-crash/power-loss durability remains unproven"
     ],
     "unresolvedImplementationDecisions": [
       "domain-specific logical-time representations and event order",
-      "durable atomic commit/deduplication mechanism",
+      "production storage-provider approval, multi-process coordination, and demonstrated OS-crash/power-loss durability boundary",
       "checkpoint format and migrations",
       "cross-platform determinism scope for numerical models",
       "authoritative state reducer and causal prerequisite policy"
@@ -687,7 +688,39 @@
       "reducerType": "ResourceBalanceReplay",
       "reducerDomain": "resource.balance.delta",
       "reducerPayloadV1": "exactly 8 bytes: signed Int64 two's-complement delta, big-endian",
-      "reducerBehavior": "caller supplies one address-scoped ordered event stream; checked Int64 accumulation from initial balance; rejects malformed payload, wrong domain, and overflow"
+      "reducerBehavior": "caller supplies one address-scoped ordered event stream; checked Int64 accumulation from initial balance; rejects malformed payload, wrong domain, and overflow",
+      "candidateJournal": {
+        "status": "internal-experimental-single-process-prototype; candidate-format-not-frozen",
+        "journalType": "CandidateFileEventJournal",
+        "codecType": "CandidateEventFrameCodec",
+        "frameFormat": "RWEJ V1; bounded length-prefixed fields; big-endian integers; stored SimulationEventId; SHA-256 frame checksum",
+        "commitBehavior": "exclusive file handle; append frame; Flush(true) before returning Committed; in-process lock; identical retry returns AlreadyCommitted; same-ID/different-content returns IdentityConflict",
+        "recoveryBehavior": "rebuilds private identity index on open; validates bounded frame lengths, magic/version/flags, strict UTF-8, checksum, stored identity, and duplicate IDs; fails closed on incomplete or corrupt frames; uncertain write failure blocks live instance until reopen",
+        "executableChecks": [
+          "append and reopen recovery",
+          "identical retry does not append duplicate",
+          "same-ID/different-payload conflict before and after reopen",
+          "32 concurrent identical commits produce one append",
+          "32 concurrent distinct commits remain indexed",
+          "world-seed/model stream isolation",
+          "logical-time and ordinal deterministic ordering",
+          "injected pre-flush exception blocks further operations and reopen resolves retry",
+          "clean child-process exit and fresh-process recovery",
+          "malformed magic/version/flags/length/checksum/UTF-8 and truncated-frame rejection"
+        ],
+        "limitations": [
+          "internal and provisional; not public API or approved production provider",
+          "single-process writer coordination only; no multi-process or multi-host authority",
+          "injected exception and clean child-process exit do not simulate OS crash or power loss",
+          "no atomic transaction coupling event commit with world-state mutation",
+          "no general state reducer, causal prerequisite engine, or durable/general checkpoint"
+        ],
+        "sourcePaths": [
+          "src/raWWar/History/CandidateFileEventJournal.cs",
+          "src/raWWar/History/CandidateEventFrameCodec.cs",
+          "tests/raWWar.ContractTests/CandidateFileEventJournalChecks.cs"
+        ]
+      }
     }
   },
   "coordinateFrameContract": {
