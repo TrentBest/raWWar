@@ -1,4 +1,24 @@
-# Current continuation checkpoint — 2026-12-15 (Experience composition boundary audit)
+# Current continuation checkpoint — 2026-12-15 (latest exact-head validation)
+
+- **Current development head:** `baa64e8ead37079a1b2d366ce3cd4f33a144a772` (documentation-only continuation; no runtime implementation change).
+- **PASS — exact-head build/contracts:** [run #49491029936](https://github.com/TrentBest/raWWar/actions/runs/49491029936) completed successfully. It verifies browser script syntax, generated Soldier Field preview consistency, research/data checks, .NET solution build, local package-content checks, and executable contract checks. It does not establish raWWar capability composition or a running world.
+- **BLOCKED — CiAi exact-commit observer:** [run #49491030067](https://github.com/TrentBest/raWWar/actions/runs/49491030067) completed with failure. Its retained observation artifact [16856421344](https://github.com/TrentBest/raWWar/actions/runs/49491030067/artifacts/16856421344) confirms source provenance and the required build workflow are valid and successful, but `workflowDefinitionTrust.trusted=false` with `workflow-definition.content-mismatch`: observed workflow-content SHA-256 `71a23ce2edb2de697fe4c80e37a296d6485b46243017b809f82b84ff5183a195`; approved SHA-256 `97f53e96f2afad6c758f758204304e6e197fe4a26bd84d5c85e56113fe751c4c`; approved workflow revision `4abb6b403a2cda30f0cfc47a8e8ce793e50ba843`. Keep this fail-closed. Do not update the trust pin or alter the workflow to force a pass.
+- **BLOCKED — Sith Policy:** [run #49491029975](https://github.com/TrentBest/raWWar/actions/runs/49491029975) rejects the current five-branch topology. The extra refs are `adp/rawwar-diagnostic-evidence-bridge`, `adp/rawwar-trusted-build-evidence`, and `integration/autonomous-development-pipeline`; the permanent policy remains exactly `development` + `master`. These refs are owner-controlled; no deletion, rewrite, merge, or retarget was performed.
+- **Implementation truth:** `src/raWWar/RaWWarMicroBundle.cs` remains a scaffold: `Load` composes no capability and `Arbitrate` returns `false`. The test harness uses FSM_COS `0.1.0-alpha.5` and a test-only one-entry in-memory catalog; it proves root resolution/runtime identity, not reusable capability composition, provider lookup, dependency materialization, or world advancement. The package manifest explicitly says the Experience root is a placeholder. No fake capability was added.
+- **Upstream coordination:** no provider response is present yet in StoryBuilder [#21](https://github.com/TrentBest/StoryBuilder/issues/21), MicroBundleDomain [#11](https://github.com/TrentBest/TheSingularityWorkshop.MicroBundleDomain/issues/11), or Visualize [#62](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/62). Preserve StoryBuilder destination `rawwar-starbase-01`; its canonical route/scene/beat/manifest/return-route handoff remains outstanding. Visualize's shared Renderer-frame/resource/provenance-to-browser backend remains the reusable 3D seam; the hangar and Shuttle 07 cabin are still CSS prototypes.
+- **Pages provenance:** latest confirmed deployment remains [run #49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), source SHA `71f7fedbaa7978d63145e2f8d0a22b4c0b971e73`. The current source/docs head has not been deployed; do not imply the live site reflects `baa64e8` or a navigable 3D hangar.
+- **Governance:** no package publication, release, merge, branch mutation, `master` update, secret/variable change, trust-pin change, or Pages deployment was performed.
+
+## Immediate continuation
+
+1. Obtain the provider-owned, package-compatible MicroBundleDomain/FSM_COS composition and configuration contract, including required/optional provider semantics and artifact/dependency closure.
+2. Implement one bounded raWWar capability through that supported contract and test its state transitions, events, and observable consequences.
+3. Continue the existing StoryBuilder and Visualize handoffs; do not mint canonical scene IDs or duplicate rendering/host/Physics systems.
+4. Revalidate exact-head Build/CiAi/Sith and separately record Pages artifact/deployment provenance.
+
+---
+
+# Historical continuation checkpoint — 2026-12-15 (Experience composition boundary audit)
 
 - **Source checkpoint:** `962fa171718eab13a766d85bb74315c16496d28b` passed exact-head build/contracts in [#49489585635](https://github.com/TrentBest/raWWar/actions/runs/49489585635).
 - **Important domain-completeness finding:** `src/raWWar/RaWWarMicroBundle.cs` remains an intentional scaffold: `Load` performs no capability composition and `Arbitrate` returns `false`. The current contract harness proves only that the published FSM_COS `0.1.0-alpha.5` package can resolve/load the root bundle from a test-only one-entry in-memory catalog and preserve the runtime ID/root list. It does not prove any raWWar capability is composed or that the world advances.
