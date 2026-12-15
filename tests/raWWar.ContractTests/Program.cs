@@ -1219,6 +1219,25 @@ Check(eventRandomKey.Contains("logicalTimeKey") &&
       forbiddenGenerationInputs.Contains("render frame rate") &&
       forbiddenGenerationInputs.Contains("cell request order"),
     "Event randomness is time/address keyed and independent of camera, frame rate, and request order");
+var eventSamplingContract = generationRoot.GetProperty("temporalSimulation").GetProperty("eventSamplingV1");
+var eventSamplingReference = eventSamplingContract.GetProperty("referenceEvent");
+var eventSamplingId = SimulationEventId.Create(
+    eventSamplingReference.GetProperty("worldSeed").GetUInt64(),
+    eventSamplingReference.GetProperty("simulationModelVersion").GetString()!,
+    Convert.FromHexString(eventSamplingReference.GetProperty("canonicalAddressHex").GetString()!),
+    eventSamplingReference.GetProperty("eventDomain").GetString()!,
+    eventSamplingReference.GetProperty("eventOrdinal").GetUInt64(),
+    eventSamplingReference.GetProperty("logicalTimeKey").GetString()!);
+Check(eventSamplingId.Value == eventSamplingReference.GetProperty("expectedEventIdHex").GetString(),
+    "Machine-readable event-sampling vector reconstructs its exact logical event identity");
+var eventSamplingVectors = eventSamplingContract.GetProperty("referenceVectors").EnumerateArray().ToArray();
+Check(eventSamplingVectors.Length >= 3 && eventSamplingVectors.All(vector =>
+{
+    var sampleOrdinal = ulong.Parse(vector.GetProperty("sampleOrdinal").GetString()!,
+        System.Globalization.CultureInfo.InvariantCulture);
+    var expected = Convert.ToUInt32(vector.GetProperty("expectedUInt32Hex").GetString()![2..], 16);
+    return SimulationEventSampler.SampleUInt32V1(eventSamplingId, sampleOrdinal) == expected;
+}), "Event-keyed sampler matches every machine-readable V1 reference vector");
 var persistenceContract = generationRoot.GetProperty("persistence");
 Check(persistenceContract.GetProperty("regenerate").EnumerateArray()
         .Any(x => x.GetString()!.Contains("immutable seed-derived", StringComparison.OrdinalIgnoreCase)) &&
