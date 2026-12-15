@@ -1,3 +1,23 @@
+# Current continuation checkpoint — 2026-12-15 (Experience composition boundary audit)
+
+- **Source checkpoint:** `962fa171718eab13a766d85bb74315c16496d28b` passed exact-head build/contracts in [#49489585635](https://github.com/TrentBest/raWWar/actions/runs/49489585635).
+- **Important domain-completeness finding:** `src/raWWar/RaWWarMicroBundle.cs` remains an intentional scaffold: `Load` performs no capability composition and `Arbitrate` returns `false`. The current contract harness proves only that the published FSM_COS `0.1.0-alpha.5` package can resolve/load the root bundle from a test-only one-entry in-memory catalog and preserve the runtime ID/root list. It does not prove any raWWar capability is composed or that the world advances.
+- **Documentation alignment:** `docs/EXPERIENCE_ARCHITECTURE.md` now distinguishes root-bundle resolution from domain-capability composition and explicitly records the no-op `Load` / false `Arbitrate` behavior. The package README already states this limitation. This is a documentation correction, not an implementation fix.
+- **Why no speculative implementation was added:** the existing [MicroBundleDomain configuration/provider request](docs/requests/REQUEST-FROM-raWWar-MicroBundleDomain-ExperienceConfiguration.md) records that the proposed typed preparation/provider APIs are development-only and are not present in the published package version currently consumed by raWWar; FSM_COS/AnyApp compatibility and configuration semantics remain unverified. Implementing against those unshipped contracts would create a false integration.
+- **StoryBuilder coordination:** refreshed the existing destination request in [StoryBuilder #21 comment #7727573090](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7727573090). Preserve `rawwar-starbase-01`; the current StoryBuilder register still reports `readiness: partial`, `canonicalRoute: null`, and stale destination `checkedRevision: 503e1f628dc2439d2cc7bcafa0941de350f953bd`. Await assignment or explicit deferral of canonical place/scene/revision/beat IDs, exact authored-scene-beat v1 manifest bytes/digest/retrieval revision, and return route. No StoryBuilder registry or canon was edited.
+- **Visualize coordination:** raWWar's concrete hangar/airlock/cabin/pilot-seat consumer request remains in [Visualize #62 comment #7727372156](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/62#issuecomment-7727372156). No provider response or accepted browser frame/resource/provenance backend contract has yet been observed.
+- **Governance and publication:** CiAi remains fail-closed on `workflow-definition.content-mismatch`; Sith remains blocked by the noncanonical branch refs. Latest confirmed Pages deployment remains [#49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), source SHA `71f7fedbaa7978d63145e2f8d0a22b4c0b971e73`. No new Pages deployment, release, package publication, merge, branch deletion, trust-pin change, or `master` update was performed.
+- **Next implementation gate:** reconcile a shipped, exact-version MicroBundleDomain/FSM_COS/AnyApp contract (including Experience configuration, required/optional providers, and dependency artifact closure), then implement and test the smallest real raWWar domain capability through that supported API. Do not label a catalog-only root resolution as a living simulation.
+
+## Immediate continuation
+
+1. Obtain the provider-owned supported MicroBundle composition/configuration contract and prove compatibility with the exact packages AnyApp consumes.
+2. Define one bounded raWWar capability slice with explicit inputs, state transitions, event consequences, and executable acceptance; compose it only through the supported Workshop contract.
+3. Continue StoryBuilder and Visualize handoffs without minting canon or duplicating presentation/runtime infrastructure.
+4. Recheck the current documentation-head Build/CiAi/Sith workflows before claiming validation.
+
+---
+
 # Current continuation checkpoint — 2026-12-15 (exact-head pass and StoryBuilder register audit)
 
 - **Current development head:** `962fa171718eab13a766d85bb74315c16496d28b`.
