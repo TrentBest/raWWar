@@ -174,7 +174,7 @@ Temporal event identity and deterministic sampling now compose without conflatin
 
 This gives one logical event a stable, stateless sequence of independently addressable samples. Re-evaluating the same event and sample ordinal returns the same value; changing the event's world, model, address, domain, ordinal, or logical-time key changes its identity and therefore its sample stream. The event identity is not a random value, and the sampler does not decide whether an event is eligible, define a probability distribution, commit consequences, or make the event history durable.
 
-The machine-readable contract fixes reference outputs for sample ordinals 0, 1, and 2^32. Executable checks reconstruct the event identity from the declared fields and recompute each sample. V1 is immutable: changing digest folding, ordinal mapping, primitive, or unit conversion requires a separately versioned sampler. The output remains a 32-bit deterministic sample—not a unique identifier, cryptographic value, physical law, or statistical-quality guarantee.
+The machine-readable contract fixes reference outputs for sample ordinals 0, 1, 2^32, and UInt64.MaxValue. Executable checks reconstruct the event identity from the declared fields and recompute each sample. Event identity is occurrence-based and excludes payload bytes; conflicting content does not silently create a second random stream. V1 is immutable: changing digest folding, ordinal mapping, primitive, or unit conversion requires a separately versioned sampler. The output remains a 32-bit deterministic sample—not a unique identifier, cryptographic value, physical law, or statistical-quality guarantee.
 
 
 ## 7. Deterministic generation is not a substitute for physics
