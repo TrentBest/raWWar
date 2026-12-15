@@ -1,3 +1,44 @@
+## Current continuation checkpoint — 2026-12-15 (domain integration and Pages handoff)
+
+### raWWar's role in the shared universe
+
+raWWar is the Workshop's persistent first-person military Experience: it owns the authoritative game-domain meaning and rules for soldiers, organizations, qualifications, equipment, vehicles, combat, research, construction, logistics, economy, social life, missions, and consequences across a living galaxy. It consumes Workshop composition, execution, host, input, rendering, visualization, and persistence machinery rather than implementing competing generic versions of those systems.
+
+### Exact implementation and evidence boundary
+
+- The current continuation checkpoint recorded in [TODO.md](../TODO.md) identifies source/build checkpoint `710df6b82f8da52c2e177fe9fcffc1573a9075e9`; exact-head Build/Contracts [#49492817555](https://github.com/TrentBest/raWWar/actions/runs/49492817555) passed.
+- This green provider build does **not** establish a composed raWWar domain capability or a running world. `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns `false`. The current consumer tests use FSM_COS `0.1.0-alpha.5` and a test-only one-entry in-memory catalog; they prove root resolution/runtime identity, not provider lookup, portable dependency materialization, or world advancement.
+- The newer portable source contracts exist in MicroBundleDomain development `fdd45a1ba460b246b673c18d43534aa5aa4dabb3`, FSM_COS development `53191ebb6fa9e83a55f8b6fd6d683242926a4202`, and MicroBundleRepository development `7fadef355044abdf3c84ed4462da6dfaf6e8e8b1`. raWWar's current build does not check out or consume that exact-revision Repository → FSM_COS source path. Keep the package-compatible build and source-integration proof distinct; do not claim the development-only portable API is available from the published packages.
+- CiAi exact-source observation remains fail-closed at `workflow-definition.content-mismatch` ([#49492817294](https://github.com/TrentBest/raWWar/actions/runs/49492817294)); Sith Policy remains blocked by the five-branch inventory ([#49492817333](https://github.com/TrentBest/raWWar/actions/runs/49492817333)). Neither is a source build failure. Do not change the approved workflow trust pin or alter/delete/merge the noncanonical branches.
+
+### Existing Pages destination and what visitors can actually see
+
+The existing public destination is [raWWar Pages](https://trentbest.github.io/raWWar/). Its latest confirmed deployment is Pages run [#49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), source SHA `71f7fedbaa7978d63145e2f8d0a22b4c0b971e73`. The artifact/deployment succeeded and contains the pinned Visualize-owned WebGPU Starbase 01 exterior survey, the raWWar-owned deterministic arrival trace, the vehicle registry, and the Soldier Field exhibit. The deployed source does not contain the latest development changes.
+
+The current visitor journey remains orbital arrival → Starbase 01 → optional hangar / Vehicle Registry → Shuttle 07 cockpit → planetary operations. The hangar and Shuttle 07 cabin are CSS presentation prototypes; a navigable 3D interior, live Renderer/Visualize scene-state integration, Physics-owned motion/contact, and end-to-end AnyApp launch are not established. The Pages deployment is a real assembled static Experience, not a claim that the complete game is playable.
+
+### StoryBuilder-owned continuity handoff — retain, do not duplicate
+
+Retain the existing StoryBuilder destination `rawwar-starbase-01` / “raWWar — Starbase 01 / Vehicle Inspection.” Its record remains partial with `canonicalRoute: null`. The outstanding StoryBuilder-owned response is to assign or explicitly defer:
+
+1. canonical narrative place identity;
+2. logical-scene identity and scene revision;
+3. ordered beat identities for orbital arrival, Starbase 01, optional hangar / Vehicle Registry, Shuttle 07 cockpit, and planetary operations;
+4. the exact `storybuilder.authored-scene-beat.v1` manifest snapshot bytes, digest, and retrieval revision; and
+5. the return route.
+
+The latest raWWar handoff is already recorded on [StoryBuilder issue #21, comment #7727573090](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7727573090). No newer StoryBuilder-authored assignment was present in the inspected issue timeline. raWWar consumes StoryBuilder's canonical narrative references; `WorldEntityId`, `GeneratedFeatureId`, and hierarchical spatial addresses remain domain identities and must not be repurposed as narrative IDs.
+
+### Next implementation seam
+
+The next raWWar-owned implementation gate is reproducible exact-revision source integration across MicroBundleDomain, FSM_COS, MicroBundleRepository, and raWWar, retaining a separate published-package compatibility lane. Only after that path compiles and is exercised should the Experience implement a real portable capability/preparation path, repository closure preload, verified binding validation, consumer-scoped provider allow/deny, and optional-provider absence behavior. The current no-op root must not be disguised as a living simulation.
+
+For the visitor story, continue the existing Starbase 01 destination. Once StoryBuilder supplies canonical place/scene/beat references, expose raWWar's existing hierarchical spatial-address traversal as a real survey path. Visualize owns the browser frame/resource/provenance-to-presentation backend; Renderer owns rendering; Physics owns supported authoritative motion/contact; the host owns composition and lifecycle. Do not invent a second renderer, physical topology, or narrative identity system.
+
+No merge, release, package publication, trust-pin change, branch deletion, `master` update, or Pages deployment is included in this checkpoint.
+
+---
+
 ## raWWar event-keyed simulation evidence — 2026-12-15
 
 raWWar now implements `SimulationEventSampler` as a deterministic domain primitive. It uses the full `SimulationEventId` SHA-256 identity—which already binds world seed, simulation-model version, canonical address, event domain, event ordinal, and logical-time key—plus an explicit UInt64 within-event sample ordinal to produce stateless SquirrelNoise3 samples. The machine-readable galaxy-generation contract contains fixed identity/sample vectors for ordinals 0, 1, 2^32, and UInt64.MaxValue; the executable contract harness reconstructs the event identity and verifies every declared sample. The [EventHistoryReplay example](../examples/EventHistoryReplay/Program.cs) demonstrates a sample alongside the existing commit/replay walkthrough.
