@@ -64,7 +64,7 @@ Generation version is part of the reproducibility contract. If the algorithm cha
 
 Use a faithful, locally implemented Squirrel3-style integer hash/random function as a deterministic building block. The implementation must be tested against known reference vectors and documented as a versioned part of the content-generation contract. Do not silently substitute `System.Random` or depend on call order.
 
-The executable contract suite consumes the machine-readable vector list directly. Its nine fixed outputs include negative and signed-boundary positions plus the maximum unsigned seed, so the V3 primitive's two's-complement position conversion and modulo-2^32 arithmetic are checked at the edges as well as ordinary inputs. These vectors validate the primitive only; they do not implement the semantic feature-key composition described by `generationIdentity.requiredInputs`.
+The executable contract suite consumes the machine-readable vector list directly. Its nine fixed outputs include negative and signed-boundary positions plus the maximum unsigned seed, so the V3 primitive's two's-complement position conversion and modulo-2^32 arithmetic are checked at the edges as well as ordinary inputs. These vectors validate the SquirrelNoise3 primitive itself. Separate fixed SHA-256 and sample vectors exercise the implemented semantic feature identity and feature-keyed sampling contracts below; temporal event-keyed sampling is a separate contract over `SimulationEventId`.
 
 A generated feature should derive its random stream from its **semantic address**, for example:
 
@@ -162,6 +162,20 @@ The V1 sample mapping decodes the 32-byte feature digest, XOR-folds its eight bi
 The output is a 32-bit deterministic sample, not a unique identity, cryptographic value, physical law, or statistical-quality guarantee. Different feature identities can collide in a 32-bit sample space; use the full `GeneratedFeatureId` whenever identity is required. The algorithm, digest folding, ordinal mapping, and unit conversion are recorded in [the machine-readable generation contract](../data/galaxy-generation-contract.json). Changing any V1 rule requires a separately versioned sampler rather than silently changing existing worlds.
 
 The executable contract suite fixes sample vectors for ordinal 0, ordinal 1, and ordinal 2^32, verifies request-order independence and the unit-interval boundary, and rejects malformed or missing feature identities. The [hierarchical spatial-address example](../examples/HierarchicalSpatialAddress/Program.cs) prints the feature identity and first samples. This is a reusable deterministic generation primitive; it does not yet generate star systems, choose physical placements, or claim GPU/CPU cross-platform execution parity.
+
+
+### Implemented event-keyed deterministic sampling
+
+Temporal event identity and deterministic sampling now compose without conflating their responsibilities:
+
+- `SimulationEventId.Create` owns the logical occurrence key: world seed, simulation-model version, canonical entity/region address bytes, exact event domain, event ordinal, and domain-defined logical-time key.
+- `SimulationEventSampler.SampleUInt32V1` folds the full 256-bit event identity digest into the SquirrelNoise3 seed and combines a caller-supplied UInt64 sample ordinal using the same explicit low-word position / high-word seed mapping as generated-feature sampling.
+- `SimulationEventSampler.SampleUnitIntervalV1` maps the UInt32 result to the half-open interval `[0, 1)` by dividing by `2^32`.
+
+This gives one logical event a stable, stateless sequence of independently addressable samples. Re-evaluating the same event and sample ordinal returns the same value; changing the event's world, model, address, domain, ordinal, or logical-time key changes its identity and therefore its sample stream. The event identity is not a random value, and the sampler does not decide whether an event is eligible, define a probability distribution, commit consequences, or make the event history durable.
+
+The machine-readable contract fixes reference outputs for sample ordinals 0, 1, and 2^32. Executable checks reconstruct the event identity from the declared fields and recompute each sample. V1 is immutable: changing digest folding, ordinal mapping, primitive, or unit conversion requires a separately versioned sampler. The output remains a 32-bit deterministic sample—not a unique identifier, cryptographic value, physical law, or statistical-quality guarantee.
+
 
 ## 7. Deterministic generation is not a substitute for physics
 
