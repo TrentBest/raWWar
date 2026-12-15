@@ -6,10 +6,10 @@ raWWar is the Workshop's persistent first-person military Experience: it owns th
 
 ### Exact implementation and evidence boundary
 
-- The latest exact-head Build/Contracts checkpoint is documentation commit `710df6b82f8da52c2e177fe9fcffc1573a9075e9`; [run #49492817555](https://github.com/TrentBest/raWWar/actions/runs/49492817555) passed. That commit is an evidence/documentation refresh, not a runtime implementation change; its preceding checkpoint `baa64e8ead37079a1b2d366ce3cd4f33a144a772` was also documentation-only.
+- The latest exact-head Build/Contracts checkpoint is documentation/evidence commit `ac841c3cb210a1936f48ec9c10fd7ad0ad41e534`; [run #49495526897](https://github.com/TrentBest/raWWar/actions/runs/49495526897) passed all browser syntax, Soldier Field generation/consistency, data/research, solution build, package-content, executable contract, event-frame, usage-example, and exact-evidence steps. This is not a runtime implementation change: `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns `false`.
 - This green provider build does **not** establish a composed raWWar domain capability or a running world. `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns `false`. The current consumer tests use FSM_COS `0.1.0-alpha.5` and a test-only one-entry in-memory catalog; they prove root resolution/runtime identity, not provider lookup, portable dependency materialization, or world advancement.
 - The newer portable source contracts exist in MicroBundleDomain development `fdd45a1ba460b246b673c18d43534aa5aa4dabb3`, FSM_COS development `53191ebb6fa9e83a55f8b6fd6d683242926a4202`, and MicroBundleRepository development `7fadef355044abdf3c84ed4462da6dfaf6e8e8b1`. raWWar's current build does not check out or consume that exact-revision Repository → FSM_COS source path. Keep the package-compatible build and source-integration proof distinct; do not claim the development-only portable API is available from the published packages.
-- CiAi exact-source observation remains fail-closed at `workflow-definition.content-mismatch` ([#49492817294](https://github.com/TrentBest/raWWar/actions/runs/49492817294)); Sith Policy remains blocked by the five-branch inventory ([#49492817333](https://github.com/TrentBest/raWWar/actions/runs/49492817333)). Neither is a source build failure. Do not change the approved workflow trust pin or alter/delete/merge the noncanonical branches.
+- CiAi exact-source observation remains fail-closed at `workflow-definition.content-mismatch` ([#49495526966](https://github.com/TrentBest/raWWar/actions/runs/49495526966)); Sith Policy remains blocked by the five-branch inventory ([#49495527042](https://github.com/TrentBest/raWWar/actions/runs/49495527042)). The current branch inventory is `development`, `master`, `adp/rawwar-diagnostic-evidence-bridge`, `adp/rawwar-trusted-build-evidence`, and `integration/autonomous-development-pipeline`. Neither gate is a source build failure. Do not change the approved workflow trust pin or alter/delete/merge the noncanonical branches.
 
 ### Existing Pages destination and what visitors can actually see
 
@@ -27,7 +27,7 @@ Retain the existing StoryBuilder destination `rawwar-starbase-01` / “raWWar �
 4. the exact `storybuilder.authored-scene-beat.v1` manifest snapshot bytes, digest, and retrieval revision; and
 5. the return route.
 
-The latest raWWar handoff is already recorded on [StoryBuilder issue #21, comment #7727573090](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7727573090). No newer StoryBuilder-authored assignment was present in the inspected issue timeline. raWWar consumes StoryBuilder's canonical narrative references; `WorldEntityId`, `GeneratedFeatureId`, and hierarchical spatial addresses remain domain identities and must not be repurposed as narrative IDs.
+The latest raWWar handoff is already recorded on [StoryBuilder issue #21, comment #7728246633](https://github.com/TrentBest/StoryBuilder/issues/21#issuecomment-7727573090). No newer StoryBuilder-authored assignment was present in the inspected issue timeline. raWWar consumes StoryBuilder's canonical narrative references; `WorldEntityId`, `GeneratedFeatureId`, and hierarchical spatial addresses remain domain identities and must not be repurposed as narrative IDs.
 
 ### Next implementation seam
 
