@@ -280,6 +280,10 @@
         {
           "sampleOrdinal": "4294967296",
           "expectedUInt32Hex": "0x21D1FEBF"
+        },
+        {
+          "sampleOrdinal": "18446744073709551615",
+          "expectedUInt32Hex": "0xF2CFDE34"
         }
       ],
       "contractRule": "V1 mapping is immutable. Any change to digest folding, ordinal mapping, primitive, or unit-interval conversion requires a new explicit sampler version."
