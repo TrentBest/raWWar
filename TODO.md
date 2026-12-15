@@ -1,3 +1,25 @@
+# Current continuation checkpoint — 2026-12-15 (exact-head evidence and 3D vertical-slice handoff)
+
+- **Current development head:** `b67d2179436a9b2daac743069fa911007ed0a85e`, a documentation-only branch-reconciliation refresh over source checkpoint `ac6f80ee093e3140def4f9f40371a66e5cc73712`.
+- **Exact-head build/contracts:** [run #49459244865](https://github.com/TrentBest/raWWar/actions/runs/49459244865) passed on `b67d217`. This validates the current solution/contracts at this exact head; it does not establish a playable 3D hangar, complete event persistence, or end-to-end host execution.
+- **CiAi exact-commit evidence:** [run #49459244968](https://github.com/TrentBest/raWWar/actions/runs/49459244968) resolved and downloaded the exact source provenance, built the pinned observer, then failed at the exact-source evidence validation step. Preserve fail-closed behavior; do not change the protected workflow trust pin or bypass the observer.
+- **Sith Policy:** [run #49459244915](https://github.com/TrentBest/raWWar/actions/runs/49459244915) failed because the repository still has five branches. The intended permanent topology remains exactly `development` + `master`; the three divergent refs remain owner-controlled and none is deletion-ready.
+- **Branch reconciliation:** refreshed in [`docs/BRANCH_RECONCILIATION.md`](docs/BRANCH_RECONCILIATION.md) at `b67d217`. The three branches remain 104/877, 41/487, and 8/578 ahead/behind respectively. Unique workflow and documentation work still requires patch-level adoption/supersession review.
+- **Product priority:** the next substantive milestone is a real 3D hangar vertical slice that preserves the existing hangar, Shuttle 07 airlock, cabin, and pilot-seat world/entity/interaction identities. Use Renderer → Visualize for presentation, Physics for supported authoritative motion/contact, and the host for composition/lifecycle. raWWar owns the world meaning, authored entities, and interactions; do not add a competing renderer, physics engine, coordinate convention, or speculative shared DTO.
+- **Current implementation truth:** the Starbase arrival handoff and fighter-pilot station remain bounded domain contracts; the hangar and Shuttle 07 cabin remain CSS presentation prototypes. The Soldier Field WebGPU lab is a separate experiment, not the starbase. Do not describe any of these as a completed playable 3D environment.
+- **StoryBuilder:** the orbital arrival → Starbase 01 → optional hangar/Vehicle Registry → Shuttle 07 cockpit → planetary operations journey remains the proposed visitor route. StoryBuilder canonical destination/place/logical-scene/revision/ordered-beat identities and the exact authored-scene-beat manifest snapshot/digest/retrieval revision remain outstanding. raWWar must consume those references, not mint narrative IDs.
+- **Pages:** raWWar Pages improvements/deployments from `development` are creator-authorized, but no new Pages artifact/deployment is claimed in this checkpoint. Do not deploy the next narrative refresh until the StoryBuilder handoff is grounded and the visitor path is browser-verified. Last confirmed deployment: [run #49183171281](https://github.com/TrentBest/raWWar/actions/runs/49183171281).
+- **No-governance changes:** no merge, branch deletion/rewriting, release, package publication, `master` update, trust-pin/secret/variable change, or privileged workflow dispatch.
+
+## Immediate continuation
+
+1. Build the raWWar-owned hangar vertical-slice domain seam around existing world/entity identities and observable interaction outcomes.
+2. Verify the current Renderer, Visualize, Physics, and host contracts before writing adapters; request provider-owned capabilities rather than duplicating them.
+3. Add executable acceptance evidence for the real end-to-end slice before updating Pages claims.
+4. Consume StoryBuilder's canonical scene/beat manifest when returned; keep the public route and source-backed technical evidence synchronized.
+
+---
+
 # Current continuation checkpoint — 2026-12-14
 
 - **Exact source repair:** build run [#49230280715](https://github.com/TrentBest/raWWar/actions/runs/49230280715) exposed CS0841 in tests/raWWar.ContractTests/Program.cs: the machine-readable sampler-vector assertions referenced generationRoot before its declaration. The assertion block has been moved below the JSON-root initialization in commit [3f42561](https://github.com/TrentBest/raWWar/commit/3f425611f5c0163fe9a772e84c6aad5651830099). This is a declaration-order repair; the sampler contract and vectors are unchanged.
