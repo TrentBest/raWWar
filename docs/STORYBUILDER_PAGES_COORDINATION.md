@@ -1,3 +1,12 @@
+## raWWar event-keyed simulation evidence — 2026-12-15
+
+raWWar now implements `SimulationEventSampler` as a deterministic domain primitive. It uses the full `SimulationEventId` SHA-256 identity—which already binds world seed, simulation-model version, canonical address, event domain, event ordinal, and logical-time key—plus an explicit UInt64 within-event sample ordinal to produce stateless SquirrelNoise3 samples. The machine-readable galaxy-generation contract contains fixed identity/sample vectors, and the executable contract harness reconstructs the event identity and verifies every declared sample.
+
+This is useful technical evidence for the future Starbase / simulation exhibit, but it is **not a new narrative beat or visitor-facing feature by itself**. It does not define a probability model, event eligibility, scheduling, state transition, event commit, persistence, or a production event store. Keep these facts in the engineering/evidence layer; StoryBuilder continues to own authored scene order, canonical destination/place/scene/beat identities, and visitor continuity.
+
+The prior exact-head build pass at `fa6eeeec` predates this implementation. The exact-head build/contracts, CiAi observer, and Sith Policy checks for the final implementation/documentation checkpoint must be observed separately before marking this evidence validated. No Pages source, artifact, deployment, or canonical destination record changed in this increment.
+
+---
 ## Exact-head governance and build checkpoint — 2026-12-15 04:36 UTC
 
 The raWWar source checkpoint immediately preceding this documentation refresh is `c66c554bb5e1b3b59703042712cf5153730bf639`.
