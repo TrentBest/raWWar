@@ -1,10 +1,10 @@
 # Durable Event Record Format — Candidate V1
 
-> **Status: Candidate for review. Not frozen, not implemented, and not a public compatibility promise.**
+> **Status: Implemented internal candidate. Not frozen, not a public compatibility promise, and not approved as a production storage contract.**
 
 **Owner:** raWWar engineering  
-**Scope:** A proposed byte-level format for the single-process local event journal described in [the durable-store proposal](DURABLE_EVENT_STORE_IMPLEMENTATION_PROPOSAL.md).  
-**Purpose:** Make the format review concrete enough to expose ambiguities before storage code makes them expensive to change.
+**Scope:** The byte-level format currently implemented by the internal `CandidateEventFrameCodec` and consumed by `CandidateFileEventJournal`, both described in [the durable-store proposal](DURABLE_EVENT_STORE_IMPLEMENTATION_PROPOSAL.md).  
+**Purpose:** Document the executable candidate precisely enough to review it without mistaking implementation evidence for format approval.
 
 ## 1. Design constraints from current code
 
@@ -12,7 +12,7 @@ The current SimulationEventId V1 algorithm hashes the ASCII domain tag RWEI, one
 
 Payload bytes are deliberately excluded from identity. A durable reader must therefore recompute the event ID from identity fields and separately compare payload and every other semantic field when deciding whether an ID is an identical retry or a conflict.
 
-This document does not redefine event identity or logical ordering. It only proposes how a journal stores an event.
+This document does not redefine event identity or logical ordering. It records the current candidate journal frame layout; implementation is deliberately internal while the compatibility and storage contract remain under review.
 
 ## 2. Candidate frame layout
 
@@ -53,7 +53,7 @@ These limits are proposed safety rails for a first reference implementation, not
 | Event payload bytes | 1 MiB |
 | Total encoded frame bytes | 1,100,000 bytes |
 
-The parser must check each field limit and checked arithmetic for cumulative length before allocating or slicing. It must reject zero-length required identity fields consistently with the current constructor contract; the canonical address must be non-empty. The logical-time key may be empty under the current API, so the durable codec must not silently tighten that contract without an explicit API decision.
+The current codec enforces these field bounds and validates bounded frame lengths before allocating the frame body. It rejects empty/whitespace model versions and event domains and an empty canonical address; it permits an empty logical-time key, matching the event API. These are implemented candidate constraints, not yet a frozen public compatibility promise.
 
 A single payload limit is a storage-safety bound, not a recommendation to place large world snapshots into events. Larger data should be considered only through a separately specified, versioned design.
 
@@ -77,18 +77,20 @@ For retry comparison, compare world seed, model version, canonical address bytes
 
 Ordering remains the current declared order: ordinal logical-time key using ordinal string comparison, then event ordinal, then stable event ID. The journal preserves append order; consumers that need deterministic replay must continue to validate the event-history ordering contract rather than assuming physical append order proves semantic order.
 
-## 6. Required byte-level tests before adopting the format
+## 6. Executable evidence and remaining adoption work
 
-1. A tiny event has a fixed complete-frame hexadecimal vector, including checksum.
-2. The stored ID matches the current SimulationEventId fixed vector after encode/decode.
-3. Each field boundary and the total frame length are exact and endian-stable.
-4. Round-trip preserves every semantic field and payload byte.
-5. Truncated header and truncated frame fail closed.
-6. Unknown version, nonzero flags, too-small/too-large lengths, field-limit overflow, malformed UTF-8, bad checksum, and wrong stored ID fail closed.
-7. Trailing garbage fails as a malformed next frame; it is not ignored.
-8. Duplicate IDs in a journal fail recovery.
-9. A same-ID/different-payload retry is detected as a conflict by the recovered store.
-10. Tests include maximum accepted field sizes and checked-length arithmetic boundaries without allocating unbounded input.
+The current implementation and contract suite already cover the following candidate-format checks:
+
+1. A fixed 160-byte complete-frame vector, including the stored event ID and SHA-256 checksum.
+2. Exact field offsets, lengths, byte order, and independent standard-library assembly in [`tools/verify_candidate_event_frame.py`](../tools/verify_candidate_event_frame.py).
+3. C# encode/decode identity recomputation and event-frame recovery through the internal journal.
+4. Truncated final frames, malformed headers, impossible and oversized declared lengths, malformed UTF-8 with a recomputed valid checksum, corrupted frames, and duplicate event identities fail closed.
+5. Same-ID/different-payload retries are reported as conflicts; identical retries do not append duplicate frames.
+6. The journal contract checks exercise close/reopen recovery, a clean child-process restart, scoped ordered reads, and same-process concurrent commits.
+
+The independent Python check validates the documented frame layout and checksum, while treating the event-ID digest as the established SimulationEventId V1 vector; it does not independently reimplement the event-ID algorithm. The current CI build/contract run passed on development head [`00b60fa4`](https://github.com/TrentBest/raWWar/commit/00b60fa4cd78f6fe49729f438adf63a010927ef9) ([run 49442005944](https://github.com/TrentBest/raWWar/actions/runs/49442005944)).
+
+Before adoption, still add or explicitly waive maximum-accepted-field boundary tests and checked-length arithmetic boundary tests; review every candidate bound; and obtain an explicit format/provider decision. The current tests do not establish real process-crash or power-loss behavior, multi-process writer coordination, multi-host authority, or atomic coupling between event commit and world-state mutation.
 
 ## 7. Fixed reference frame — candidate vector only
 
@@ -144,7 +146,7 @@ A second, language-independent reference assembly is checked in at [`tools/verif
 Expected final checksum (the final 32 bytes, SHA-256 over the preceding 128 bytes):
 `BCE9CCE3807A763076F756157C1D83F117AFFBFBC6831B3427F876FC901D6567`
 
-Before implementation relies on this vector, a second independent implementation should verify it and the field offsets. The executable contract suite must then pin the vector and include mutation tests for every field and checksum.
+The current independent Python assembly and C# contract suite already pin this vector and its field offsets. This evidence checks the byte layout; it does not freeze the candidate format or replace external review.
 
 ## 8. Decisions still required
 
@@ -152,6 +154,7 @@ Before implementation relies on this vector, a second independent implementation
 - Confirm the frame checksum algorithm and whether an accidental-corruption checksum is sufficient for the stated local threat model.
 - Review whether storing the redundant 32-byte ID is worthwhile (it is recommended for corruption diagnosis).
 - Confirm that strict UTF-8 and fail-closed incomplete-tail behavior are the desired V1 policies.
-- Freeze the exact layout only after the reference byte vector is independently reviewed.
+- Review the remaining maximum-boundary tests and supported runtime/storage assumptions.
+- Freeze the exact layout only after explicit architecture review; the checked-in vector and passing tests are implementation evidence, not approval.
 
 **Non-goal:** This format does not solve multi-process coordination, multi-host authority, atomic world-state mutation, general checkpoint persistence, or external side effects. Those remain outside this candidate.
