@@ -1,3 +1,15 @@
+## Exact-head 3D vertical-slice and narrative handoff — 2026-12-15
+
+- **Current raWWar development head:** [`b67d217`](https://github.com/TrentBest/raWWar/commit/b67d2179436a9b2daac743069fa911007ed0a85e). Exact-head build/contracts [run #49459244865](https://github.com/TrentBest/raWWar/actions/runs/49459244865) passed.
+- **Exact CiAi evidence:** [run #49459244968](https://github.com/TrentBest/raWWar/actions/runs/49459244968) resolved the source run and provenance and built the pinned observer, but failed at exact-source evidence validation. Workflow-definition trust remains fail-closed; no approval pin is changed.
+- **Sith Policy:** [run #49459244915](https://github.com/TrentBest/raWWar/actions/runs/49459244915) remains red because three noncanonical branches remain alongside `development` and `master`. All three refs are divergent and not deletion-ready.
+- **Visitor journey:** orbital arrival → Starbase 01 → optional hangar / Vehicle Registry → Shuttle 07 cockpit → planetary operations. StoryBuilder still owns canonical destination/route, place/logical-scene/revision/ordered-beat identities, authored scene/beat sequence, exact `storybuilder.authored-scene-beat.v1` manifest snapshot/digest/retrieval revision, and return route. raWWar will consume those references and will not mint narrative IDs.
+- **Implementation boundary:** the next product milestone is the real 3D hangar vertical slice, preserving existing hangar, Shuttle 07 airlock, cabin, and pilot-seat world/entity/interaction identities. raWWar supplies world meaning and interactions; Renderer → Visualize owns presentation, Physics owns supported authoritative motion/contact, and the host owns composition/lifecycle. The existing hangar/cabin remain CSS presentation prototypes; no playable 3D interior or end-to-end host launch is claimed.
+- **Pages:** deployment from raWWar `development` is creator-authorized, but the next narrative deployment should follow canonical StoryBuilder handoff plus browser verification of the assembled visitor path. Last confirmed deployment remains [run #49183171281](https://github.com/TrentBest/raWWar/actions/runs/49183171281). No new Pages artifact or deployment is claimed.
+- **Governance:** no StoryBuilder canon, destination IDs, routes, branch, merge, release, package publication, trust pin, protected setting, or `master` ref was changed.
+
+---
+
 ## Exact-head continuation and shared-universe handoff — 2026-12-14 UTC
 
 - **Current development head:** `3d765ee6ae68bfa9ed2109c45fd52bbd7cdcdc8a`.
