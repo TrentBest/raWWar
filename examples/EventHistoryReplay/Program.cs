@@ -27,6 +27,17 @@ var earlier = SimulationEvent.Create(
     logicalTimeKey: "tick:000001",
     payloadBytes: ResourceBalanceReplay.EncodeDelta(10));
 
+// The event identity is also a stateless random-access key. This sample is
+// reproducible for the same logical event and within-event ordinal.
+var eventSample = SimulationEventSampler.SampleUInt32V1(later.Id, sampleOrdinal: 0);
+if (eventSample != SimulationEventSampler.SampleUInt32V1(later.Id, sampleOrdinal: 0))
+{
+    Console.Error.WriteLine("Event-keyed sampling was not repeatable.");
+    return 1;
+}
+
+Console.WriteLine($"Event-keyed sample (later event, ordinal 0): 0x{eventSample:X8}");
+
 if (history.Commit(later) != EventCommitResult.Committed
     || history.Commit(earlier) != EventCommitResult.Committed)
 {
