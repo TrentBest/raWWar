@@ -1,3 +1,17 @@
+## Exact-head governance and build checkpoint — 2026-12-15 04:36 UTC
+
+The raWWar source checkpoint immediately preceding this documentation refresh is `c66c554bb5e1b3b59703042712cf5153730bf639`.
+
+- **Build/contracts PASS:** [run #49462100587](https://github.com/TrentBest/raWWar/actions/runs/49462100587) completed successfully for that exact source SHA, including the browser Experience syntax checks, generated Soldier Field preview consistency, data/research checks, solution build, executable contracts, event-frame reference verification, and checked-in examples.
+- **CiAi observer BLOCKED:** [run #49462100617](https://github.com/TrentBest/raWWar/actions/runs/49462100617) resolved the exact source run and artifacts and built the pinned observer. The final verdict remains `workflow-definition.content-mismatch`: observed workflow content digest `71a23ce2edb2de697fe4c80e37a296d6485b46243017b809f82b84ff5183a195` versus approved digest `97f53e96f2afad6c758f758204304e6e197fe4a26bd84d5c85e56113fe751c4c`. This is a trust-policy mismatch, not a source build failure. The approved trust pin and fail-closed behavior remain unchanged.
+- **Sith Policy BLOCKED:** [run #49462100576](https://github.com/TrentBest/raWWar/actions/runs/49462100576) enumerated five branches: `development`, `master`, `adp/rawwar-diagnostic-evidence-bridge`, `adp/rawwar-trusted-build-evidence`, and `integration/autonomous-development-pipeline`. The required topology remains exactly `development` + `master`; all three noncanonical refs remain owner-controlled.
+- **StoryBuilder handoff:** retain existing destination `rawwar-starbase-01`. Its current record remains partial with `canonicalRoute: null`; canonical place/logical-scene/revision/ordered-beat identities, exact authored-scene-beat manifest snapshot/digest/retrieval revision, and return route are not yet supplied. The latest inspected issue #21 thread has no newer Starbase handoff response. No duplicate destination or raWWar-owned narrative IDs are created.
+- **Pages and implementation boundary:** no new Pages artifact/deployment is claimed. Hangar and Shuttle 07 cabin remain CSS prototypes; the real 3D vertical slice remains dependent on verified Renderer/Visualize, Physics, and host contracts plus executable acceptance. Last confirmed Pages deployment remains [#49183171281](https://github.com/TrentBest/raWWar/actions/runs/49183171281).
+
+The follow-up TODO checkpoint refresh is documentation-only. Exact-head validation must be re-run for the resulting development SHA; this source-checkpoint pass does not automatically validate the new documentation commit. No merge, branch deletion/rewriting, release, package publication, `master` update, trust-pin change, privileged dispatch, or Pages deployment occurred.
+
+---
+
 ## Exact-head 3D vertical-slice and narrative handoff — 2026-12-15 (refreshed)
 
 - **Last source-verified checkpoint:** [`d0cd023`](https://github.com/TrentBest/raWWar/commit/d0cd0233c2f3e8bdf18dcc3608e2f93919057e28); build/contracts [run #49460309527](https://github.com/TrentBest/raWWar/actions/runs/49460309527) passed. Subsequent `c5493c4`, `d8d0dfb`, and `98bc093` commits are documentation-only; exact-head checks for the latest documentation state are pending and must not be inferred from the earlier pass.
