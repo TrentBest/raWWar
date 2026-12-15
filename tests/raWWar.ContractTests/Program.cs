@@ -223,6 +223,34 @@ Check(SimulationEventId.Create(123, "v1", encodedSpatialBytes, "resource.deplete
         != resourceEventId,
     "Changing domain logical-time key changes event identity");
 
+var eventSampleZero = SimulationEventSampler.SampleUInt32V1(resourceEventId, 0);
+Check(eventSampleZero == 0x5D036CFA,
+    "Event-keyed sampler V1 matches the fixed sample-ordinal-zero vector");
+Check(SimulationEventSampler.SampleUInt32V1(resourceEventId, 1) == 0x516CDE34,
+    "Event-keyed sampler V1 matches the next independent sample ordinal");
+Check(SimulationEventSampler.SampleUInt32V1(resourceEventId, 0x0000000100000000UL) == 0x21D1FEBF,
+    "Event-keyed sampler V1 incorporates the high UInt32 of a 64-bit sample ordinal");
+Check(SimulationEventSampler.SampleUInt32V1(resourceEventId, 0) == eventSampleZero,
+    "Event-keyed sampling is stateless and independent of request order");
+var eventSampleUnit = SimulationEventSampler.SampleUnitIntervalV1(resourceEventId, 0);
+Check(eventSampleUnit >= 0d && eventSampleUnit < 1d &&
+      eventSampleUnit == eventSampleZero / 4_294_967_296d,
+    "Event-keyed unit-interval sampling maps the exact UInt32 output into [0, 1)");
+Check(SimulationEventSampler.SampleUInt32V1(
+        SimulationEventId.Create(123, "v1", encodedSpatialBytes, "resource.depleted", 7, "tick:000043"), 0)
+      != eventSampleZero,
+    "Changing the logical event time changes the event-keyed sample stream");
+var rejectedMalformedEventSampleId = false;
+try { _ = SimulationEventSampler.SampleUInt32V1(new SimulationEventId(new string('G', 64)), 0); }
+catch (ArgumentException) { rejectedMalformedEventSampleId = true; }
+Check(rejectedMalformedEventSampleId,
+    "Event-keyed sampler rejects malformed hexadecimal event identities");
+var rejectedMissingEventSampleId = false;
+try { _ = SimulationEventSampler.SampleUInt32V1(default, 0); }
+catch (ArgumentException) { rejectedMissingEventSampleId = true; }
+Check(rejectedMissingEventSampleId,
+    "Event-keyed sampler rejects missing event identities");
+
 // Generated feature identity composes all five semantic inputs without using call order.
 var generatedFeatureId = GeneratedFeatureId.CreateV1(
     123, "v1", encodedSpatialAddress, "star.system", 7);
