@@ -2,11 +2,15 @@
 
 > **Candidate, not canon:** prove restart-safe event recording in one process before claiming a distributed world ledger.
 
-**Status:** Candidate implementation proposal; an internal prototype now exists, but this document still requires review before the format or provider becomes a committed architecture decision.  
+**Status:** Candidate implementation proposal with an internal prototype implemented and contract-tested; review is still required before the format or provider becomes a committed architecture decision.  
 **Scope:** The first durable adapter for the existing event-history slice only.  
 **Related contracts:** [Event History, Checkpoints, and Deterministic Replay](EVENT_HISTORY_AND_REPLAY_CONTRACT.md), [Durable Event Commit Contract](DURABLE_EVENT_COMMIT_CONTRACT.md), and [Durable Event Record Format — Candidate V1](DURABLE_EVENT_RECORD_FORMAT_CANDIDATE.md).
 
-## Prototype status (2026-10-10)
+## Prototype status (2026-12-15)
+
+The current `development` tree contains `CandidateFileEventJournal`, `CandidateEventFrameCodec`, and `CandidateFileEventJournalChecks`. This is an internal, single-process prototype, not a public storage API. The journal uses exclusive file access, append-only bounded frames, SHA-256 frame checksums, identity recomputation, an in-memory recovery index, `Flush(true)` before reporting a successful commit, and a reopen-required guard after uncertain write outcomes. Contract checks cover idempotent retries, same-ID/different-content conflicts, ordered scoped reads, clean close/reopen, injected pre-flush failure followed by reopen/retry, 32 concurrent identical commits, 32 concurrent distinct commits, world/model stream isolation, equal-time ordering, clean child-process restart, and malformed framing/encoding rejection.
+
+The distinction matters: the injected exception is not a real flush failure, and a child process that exits normally is not a crash test. The prototype has no demonstrated power-loss guarantee, no multi-process writer coordination, no distributed consensus/authority, and no atomic transaction coupling event commit to world-state mutation. The Candidate frame format remains unfrozen; do not promote it to a public API or claim general durable world history.
 
 An internal `CandidateFileEventJournal` now exercises the narrow local-file proposal. It uses the Candidate RWEJ frame codec, opens the journal with an exclusive file handle, appends frames and calls `Flush(true)` before reporting `Committed`, rebuilds an identity index on open, suppresses identical retries, reports same-ID/different-content conflicts, and refuses further operations on a live instance after a write/flush exception until it is reopened. Recovery fails closed on truncated/corrupt records and duplicate identities.
 
@@ -125,4 +129,4 @@ Two more recovery tests now pass in both push and pull-request CI. The oversized
 5. Define supported OS/filesystem CI coverage and what durability claims those tests justify.
 6. Decide when the first adapter should be replaced or supplemented for server/multi-host authority.
 
-**Recommendation:** approve the narrow single-process prototype only as a stepping stone. Keep the semantic contract independent of the file format, and do not start general state persistence or claim multiplayer safety as part of this slice.
+**Recommendation:** retain the narrow single-process prototype as a stepping stone while reviewing the candidate frame format and strengthening platform-specific failure testing. Keep the semantic contract independent of the file format, and do not claim power-loss safety, multi-process/multi-host authority, atomic world-state persistence, or multiplayer safety as part of this slice.
