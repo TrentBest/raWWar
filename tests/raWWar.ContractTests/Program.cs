@@ -240,6 +240,12 @@ Check(SimulationEventSampler.SampleUInt32V1(
         SimulationEventId.Create(123, "v1", encodedSpatialBytes, "resource.depleted", 7, "tick:000043"), 0)
       != eventSampleZero,
     "Changing the logical event time changes the event-keyed sample stream");
+var sameIdentityDifferentPayload = SimulationEvent.Create(
+    123, "v1", encodedSpatialBytes, "resource.depleted", 7, "tick:000042",
+    new byte[] { 0xFF });
+Check(sameIdentityDifferentPayload.Id == resourceEventId &&
+      SimulationEventSampler.SampleUInt32V1(sameIdentityDifferentPayload.Id, 0) == eventSampleZero,
+    "Event-keyed sampling follows logical occurrence identity, not payload bytes");
 var rejectedMalformedEventSampleId = false;
 try { _ = SimulationEventSampler.SampleUInt32V1(new SimulationEventId(new string('G', 64)), 0); }
 catch (ArgumentException) { rejectedMalformedEventSampleId = true; }
