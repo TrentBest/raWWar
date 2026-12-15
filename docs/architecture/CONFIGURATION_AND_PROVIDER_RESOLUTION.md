@@ -1,7 +1,7 @@
 # Configuration and provider resolution
 
 **Status:** Contract clarification for the raWWar/Workshop integration; implementation is not yet claimed.
-**Reviewed:** 2026-10-09
+**Reviewed:** 2026-12-15
 **Working branch:** `development`
 
 ## The responsibility chain
@@ -81,6 +81,18 @@ ProtocolAi should not be introduced as a required dependency solely because IDs 
 The FSM_COS runtime manifest identifies runtime roots and requested bundle versions; configuration remains a separate concern carried by the supported configuration source. AnyApp's current publication manifest has its own configuration transport field, but that host representation must not be confused with the domain-level meaning of parameter IDs and values.
 
 The host passes configuration; it should not need to interpret each bundle's private parameters. A MicroBundle consumes its own overrides. Provider absence remains a valid runtime condition unless a specific required dependency or capability contract says otherwise.
+
+## Current source and package boundary — 2026-12-15
+
+The upstream contracts are no longer purely conceptual:
+
+- MicroBundleDomain development defines `IMicroBundlePreparable`, `IMicroBundlePreparationContext`, and requester-scoped provider resolution. The Domain owns the contracts; the host owns provider instances and authorization.
+- FSM_COS development has a portable manifest entry point and consumer-scoped preparation path, but the portable API is compiled only in its `WORKSHOP_USE_REPOSITORY_SOURCES` integration mode.
+- MicroBundleRepository development has a matching digest-pinned portable catalog/materializer path that stages and validates the full dependency closure before publishing its explicit platform-slot-to-Domain bindings.
+
+These are development-source integration contracts, not a claim that the currently consumed NuGet packages expose the full path. raWWar's main project can reference Domain development source when a sibling workspace is present, but its contract-test project still references FSM_COS `0.1.0-alpha.5`; the repository build workflow checks out raWWar alone and does not provision the sibling source repositories. Thus the existing green raWWar CI lane does not validate the portable Repository → FSM_COS path.
+
+The Experience root remains unintegrated: `RaWWarMicroBundle.Load` is still a no-op and `Arbitrate` returns `false`. The next step is a reproducible, exact-revision source-integration lane across Domain, FSM_COS, Repository, and raWWar, followed by a real capability/preparation consumer test. Keep the package-only compatibility lane distinct. Do not update the CiAi trust pin or alter the trusted workflow definition to force this integration through.
 
 ## Required executable proofs before implementation is called complete
 
