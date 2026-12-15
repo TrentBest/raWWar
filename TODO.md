@@ -1,3 +1,24 @@
+# Current continuation checkpoint — 2026-12-15 (exact-head pass and StoryBuilder register audit)
+
+- **Current development head:** `962fa171718eab13a766d85bb74315c16496d28b`.
+- **PASS — exact-head build/contracts:** [run #49489585635](https://github.com/TrentBest/raWWar/actions/runs/49489585635) completed successfully on this exact SHA. This is the source/build/contract result; it does not establish a complete playable 3D interior, live Renderer-to-browser frame path, Physics locomotion, or end-to-end host launch.
+- **BLOCKED — CiAi exact-commit observer:** [run #49489585502](https://github.com/TrentBest/raWWar/actions/runs/49489585502) resolved the source run and provenance and built the observer, then failed its required-workflow trust assertion with `workflow-definition.content-mismatch`. Keep the observer fail-closed; do not change `CIAI_APPROVED_WORKFLOW_SHA` without explicit owner approval.
+- **BLOCKED — Sith Policy:** [run #49489585556](https://github.com/TrentBest/raWWar/actions/runs/49489585556) still rejects the branch topology; policy requires exactly `development` and `master`. The three noncanonical branches remain owner-controlled. No branch was deleted, rewritten, merged, or retargeted.
+- **StoryBuilder register audit:** the current `development` `site/destinations.json` is at checked revision `bfd3d80eedcf23b56e47e7ac1e465e650d3bd886`. It retains the existing `rawwar-starbase-01` / “raWWar — Starbase 01 / Vehicle Inspection” record, but its `checkedRevision` remains `503e1f628dc2439d2cc7bcafa0941de350f953bd`, `canonicalRoute` is null, and readiness is `partial`. Its evidence/limitations are stale relative to the current raWWar source and Pages workflow. StoryBuilder must own any register update and canonical place/logical-scene/revision/ordered-beat assignments, exact `storybuilder.authored-scene-beat.v1` manifest bytes/digest/retrieval revision, and return route. raWWar must not mint substitutes or edit the registry.
+- **Visualize shared 3D seam:** raWWar's consumer request remains recorded in [Visualize issue #62, comment #7727372156](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/62#issuecomment-7727372156). The C# RendererFrameAdapter is implemented; the outstanding provider seam is a reusable browser WebGPU backend/host path consuming adapted `VisualizerFrame`, logical resource catalog, and provenance sidecar. Existing Starbase/Soldier Field browser samples and Array-First synthetic trace do not prove that path. The hangar and Shuttle 07 cabin remain CSS presentation prototypes.
+- **Pages:** latest confirmed artifact assembly and GitHub Pages deployment remain [run #49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), for source SHA `71f7fedbaa7978d63145e2f8d0a22b4c0b971e73`. The current documentation/evidence commits did not create a new Pages deployment; do not claim the deployed site represents the current source SHA or a real 3D hangar.
+- **Physics:** retain the existing Waiting status until the provider supplies exact-head passing evidence for the capability needed by the host. Do not infer collision-aware movement or landing from a bounded translational stepper.
+- **Governance:** no merge, branch deletion/rewriting, release, package publication, `master` update, trust-pin change, secret/variable change, privileged dispatch, or Pages deployment was performed.
+
+## Immediate continuation
+
+1. Obtain StoryBuilder's explicit canonical scene/beat/manifest and return-route handoff, or an explicit deferral, for the existing Starbase destination.
+2. Continue the Visualize shared frame/resource/provenance-to-browser investigation; consume only a reviewed, exact-revision public surface.
+3. Keep Physics-dependent movement dormant until provider evidence and host acceptance establish the required capability.
+4. Preserve exact-head evidence and close trust/topology blockers only through owner-controlled actions.
+
+---
+
 # Current continuation checkpoint — 2026-12-15 (exact-head verification and cross-repository 3D handoff)
 
 - **Current development head:** `689a6db55f83bc80c7a1edc66e066a0af28191c0`.
