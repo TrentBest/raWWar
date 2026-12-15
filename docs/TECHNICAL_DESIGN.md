@@ -147,6 +147,8 @@ The in-memory ledger also exposes an unscoped domain/address read for diagnostic
 
 Event identity text fields (model version, event domain, and logical-time key) are validated as well-formed Unicode before UTF-8 encoding. This avoids replacement-character normalization of malformed UTF-16 during identity hashing; malformed text is rejected at construction rather than being assigned an ambiguous encoded identity.
 
+`SimulationEventSampler` now derives stateless random-access samples from the full `SimulationEventId` digest and an explicit UInt64 within-event sample ordinal. This completes the deterministic event-key-to-sample primitive described by the galaxy-generation contract. It does not supply a probability model, event scheduler, commit policy, reducer, or durable store; those remain domain/history responsibilities. The V1 mapping and fixed reference vectors are specified in `data/galaxy-generation-contract.json` and exercised by the executable contract harness.
+
 This is still an in-process reference ledger plus an internal, single-process file-journal experiment. Scoped reads do not make the journal a multi-process event store, establish an atomic world-state transaction, define causal ordering across domains, or reconstruct the complete Experience state. Logical-time keys remain domain-defined lexical keys; each reducer must validate that its ordering semantics match its own contract.
 
 ## Determinism and reconstruction
