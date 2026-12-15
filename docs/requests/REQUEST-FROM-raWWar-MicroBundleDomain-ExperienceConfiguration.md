@@ -28,7 +28,48 @@ A clear, versioned, consumable MicroBundle configuration contract that allows an
 
 The receiving agent should choose the appropriate API and representation for MicroBundleDomain. This request does not mandate a particular interface, class layout, serialization format, or dependency.
 
-## Reconciliation findings — 2026-12-08
+## Reconciliation findings — 2026-12-15 (current source/package boundary)
+
+The upstream contract has advanced materially since the earlier request. The remaining problem is no longer that the Domain concepts are undefined; it is that raWWar's current build/test path does not consume the source-integrated portable composition stack.
+
+### Domain-owned contracts now present on development
+
+At MicroBundleDomain development head `fdd45a1ba460b246b673c18d43534aa5aa4dabb3`, the source includes:
+
+- `IPortableMicroBundle`, `PortableMicroBundleReference`, and `PortableMicroBundleDependency` for portable identity and dependency declarations;
+- `IMicroBundlePreparable` and `IMicroBundlePreparationContext` for the pre-load preparation stage;
+- requester-scoped `IConsumerScopedMicroBundlePreparationContext` and `IConsumerScopedMicroBundleProviderResolver`, with requester identity derived by the host from the materialized bundle.
+
+The Domain source's Pack and CiAi development-evidence workflows passed at this exact head (#49468867502 and #49468867596). The public package version currently referenced by raWWar remains `1.0.1`; the newer development contracts are not present in that published package. The Domain Sith workflow remains blocked by its own extra branches.
+
+### FSM_COS and Repository source integration now present
+
+FSM_COS development head `53191ebb6fa9e83a55f8b6fd6d683242926a4202` contains `PortableRuntimeManifest`, `IPortableFsmCos`, `ExecutePortable`, and `ExecutePortableWithConsumerScopedProviderResolver`. These portable entry points are guarded by `WORKSHOP_USE_REPOSITORY_SOURCES`; they are not part of the ordinary public package surface. The project declares version `0.1.0-alpha.7`, but no published package/release evidence establishes that this conditional portable surface is available to a package-only consumer. Its exact-head Pack workflow passed (#49490696916), CodeQL passed (#49490697338), and Sith remains blocked by extra branches.
+
+MicroBundleRepository development head `7fadef355044abdf3c84ed4462da6dfaf6e8e8b1` contains the matching source-only `RestPortableMicroBundleCatalog` path. Its latest exact-head Build/Test (#49467386453), Package (#49467386552), CiAi observation (#49467386435), and Pages artifact (#49467387161) passed; Sith remains blocked. The Repository adapter resolves digest-pinned immutable artifacts, materializes them, validates the portable dependency projection, and returns explicit platform-slot-to-Domain bindings for FSM_COS. This is source-integration evidence, not proof that raWWar currently consumes it.
+
+### raWWar consumer gap — exact current source inspection
+
+- `src/raWWar/raWWar.csproj` conditionally references the Domain development project when a sibling Workshop workspace is present; otherwise it falls back to MicroBundleDomain `1.0.1`.
+- `tests/raWWar.ContractTests/raWWar.ContractTests.csproj` still references FSM_COS `0.1.0-alpha.5` as a package and has no source project references to FSM_COS or MicroBundleRepository.
+- `.github/workflows/build.yml` checks out raWWar only. It does not provision the sibling Domain/FSM_COS/Repository development sources, so the current exact-head CI run exercises the package-compatible path, not the portable source-integration path.
+- `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns `false`; no `IPortableMicroBundle` identity, preparation callback, provider lookup, repository preload, or `ExecutePortable` call is wired into the Experience.
+
+Therefore the previous statement that the typed preparation contracts were merely a proposed direction is superseded: the Domain and platform source contracts now exist. The accurate blocker is **reproducible, exact-revision source integration and consumer acceptance in raWWar**, while retaining the published-package compatibility path. Do not claim the portable stack is available through the current package references or that raWWar consumes it.
+
+### Required next integration proof
+
+1. Define a reproducible workspace build that pins/checks out the exact Domain, FSM_COS, and Repository development revisions and enables the source-integration symbols consistently.
+2. Add a real raWWar portable MicroBundle identity/dependency declaration and preparation contract only after that source integration compiles in the consumer test project.
+3. Exercise Repository preload of a digest-pinned root/dependency closure, explicit binding validation, and `ExecutePortableWithConsumerScopedProviderResolver`; test provider allow/deny and optional absence without unscoped fallback.
+4. Keep the existing package-only build as a separate compatibility lane. Do not silently make a development-only API appear available in Domain `1.0.1` or FSM_COS `0.1.0-alpha.5`.
+5. Any change to `.github/workflows/build.yml` or its trusted workflow definition requires the approved CiAi workflow revision/trust process. Do not alter `CIAI_APPROVED_WORKFLOW_SHA` or bypass the fail-closed observer.
+
+No upstream source, package, merge, release, deployment, branch, or trust pin is changed by this consumer request.
+
+---
+
+## Historical reconciliation findings — 2026-12-08
 
 The current source inspection narrows the integration boundary:
 
