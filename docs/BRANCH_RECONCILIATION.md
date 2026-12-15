@@ -1,19 +1,19 @@
 # raWWar branch reconciliation
 
-**Latest audit:** 2026-12-14 UTC  
+**Latest audit:** 2026-12-15 UTC  
 **Canonical working branch:** `development`  
 **Required permanent branches:** exactly `development` and `master`  
 **Authority:** this inventory is evidence for human reconciliation. It does not authorize merges or branch deletion.
 
 ## Latest exact comparison and disposition
 
-The latest development source checkpoint at the start of this audit was `93a9b5fd70b9a1a6b82824936ddb2decde3da177`. GitHub's exact branch comparisons reported:
+The latest development source checkpoint for this refresh is `ac6f80ee093e3140def4f9f40371a66e5cc73712`. GitHub's exact branch comparisons against that commit reported:
 
 | Branch | Tip | Ahead of development | Behind development | Current disposition |
 |---|---|---:|---:|---|
-| `integration/autonomous-development-pipeline` | `f3ef96c5f8ea80761145497991a44788aed6e9d9` | 104 | 822 | Unique docs, requests, and old observation tooling remain unreviewed; not deletion-ready. |
-| `adp/rawwar-diagnostic-evidence-bridge` | `b361f674549588a5db012cf02e1d7aa58423ce97` | 41 | 434 | Workflow-only delta remains for focused comparison; not deletion-ready. |
-| `adp/rawwar-trusted-build-evidence` | `6c16d8ea15ec79bc7035b0b2c851babd97693469` | 8 | 525 | TRX writer/tests are present on development; build-workflow delta remains for focused comparison. |
+| `integration/autonomous-development-pipeline` | `f3ef96c5f8ea80761145497991a44788aed6e9d9` | 104 | 877 | Unique docs, requests, and old observation tooling remain unreviewed; not deletion-ready. |
+| `adp/rawwar-diagnostic-evidence-bridge` | `b361f674549588a5db012cf02e1d7aa58423ce97` | 41 | 487 | Workflow-only delta remains for focused comparison; not deletion-ready. |
+| `adp/rawwar-trusted-build-evidence` | `6c16d8ea15ec79bc7035b0b2c851babd97693469` | 8 | 578 | TRX writer/tests are present on development; build-workflow delta remains for focused comparison. |
 
 ### PR #10 — integration/autonomous-development-pipeline
 
