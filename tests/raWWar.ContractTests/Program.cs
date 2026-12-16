@@ -1582,16 +1582,27 @@ var declaredBundleEntries = runtimeManifest.GetProperty("bundles").EnumerateArra
 Check(declaredBundleEntries.All(entry =>
         string.Equals(entry.GetProperty("version").GetString(), rootBundle.Descriptor.Version, StringComparison.Ordinal)),
     "The checked-in runtime manifest requests the exact version declared by the raWWar root bundle");
+#if WORKSHOP_USE_REPOSITORY_SOURCES
 var runtimeRootsForComposition = declaredBundleEntries
     .Select(entry => new MicroBundleManifestEntry(
         entry.GetProperty("bundleId").GetUInt64(),
         entry.GetProperty("version").GetString()!))
     .ToArray();
+#else
+var runtimeRootsForComposition = declaredBundleEntries
+    .Select(entry => MicroBundleDependencyRequest.Unconfigured(entry.GetProperty("bundleId").GetUInt64()))
+    .ToArray();
+#endif
 try
 {
-    // The source-mode RuntimeManifest accepts versioned MicroBundleManifestEntry roots.
-    // The published package lane is compiled separately; host artifact-byte localization
-    // and content-hash pinning remain separate contracts.
+#if WORKSHOP_USE_REPOSITORY_SOURCES
+    // Current source RuntimeManifest roots carry the declared bundle ID and version.
+#else
+    // FSM_COS 0.1.0-alpha.5 uses unconfigured dependency roots; the manifest version
+    // is checked above, while package artifact-version resolution remains a separate contract.
+#endif
+    // Both lanes prove local in-memory composition only. Repository-backed artifact
+    // localization, content-hash pinning, and Experience execution remain separate contracts.
     var composition = new FsmCos(new SingleBundleCatalog(rootBundle))
         .Execute(new RuntimeManifest(runtimeIdForComposition, runtimeRootsForComposition));
     Check(composition.RuntimeId == runtimeIdForComposition,
