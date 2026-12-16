@@ -11,6 +11,12 @@ raWWar currently has two different dependency realities, and they must not be co
 
 The source-only portable interfaces are not thereby available from the published packages. Do not change the package lane to pretend otherwise.
 
+The composition contract harness deliberately compiles against each lane's real root-request shape:
+- source mode uses versioned `MicroBundleManifestEntry` roots from the pinned development source;
+- package mode uses `MicroBundleDependencyRequest.Unconfigured(bundleId)`, the API exposed by FSM_COS `0.1.0-alpha.5`.
+
+The checked-in runtime manifest's declared version is validated against the raWWar root descriptor in both lanes. The package API does not carry that version in its root request, so package-mode local composition must not be described as artifact-version resolution.
+
 ## Exact source inputs
 
 | Repository | Pinned revision | Role in this build graph |
