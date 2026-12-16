@@ -185,7 +185,7 @@ internal static class PortableProviderCompositionContract
         }
     }
 
-    private sealed class ContractProvider;
+    private sealed class ContractProvider { }
 
     private sealed class ScopedProviderResolver(bool allow) : IConsumerScopedMicroBundleProviderResolver
     {
