@@ -1583,13 +1583,15 @@ Check(declaredBundleEntries.All(entry =>
         string.Equals(entry.GetProperty("version").GetString(), rootBundle.Descriptor.Version, StringComparison.Ordinal)),
     "The checked-in runtime manifest requests the exact version declared by the raWWar root bundle");
 var runtimeRootsForComposition = declaredBundleEntries
-    .Select(entry => MicroBundleDependencyRequest.Unconfigured(entry.GetProperty("bundleId").GetUInt64()))
+    .Select(entry => new MicroBundleManifestEntry(
+        entry.GetProperty("bundleId").GetUInt64(),
+        entry.GetProperty("version").GetString()!))
     .ToArray();
 try
 {
-    // AnyApp currently consumes FSM_COS 0.1.0-alpha.5, whose RuntimeManifest roots
-    // are MicroBundleDependencyRequests. The checked-in manifest's version is
-    // validated above; host artifact-version resolution remains a separate contract.
+    // The source-mode RuntimeManifest accepts versioned MicroBundleManifestEntry roots.
+    // The published package lane is compiled separately; host artifact-byte localization
+    // and content-hash pinning remain separate contracts.
     var composition = new FsmCos(new SingleBundleCatalog(rootBundle))
         .Execute(new RuntimeManifest(runtimeIdForComposition, runtimeRootsForComposition));
     Check(composition.RuntimeId == runtimeIdForComposition,
