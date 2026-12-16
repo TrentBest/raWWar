@@ -4,11 +4,18 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <DefineConstants Condition="'$(WorkshopUseRepositorySources)' == 'true'">$(DefineConstants);WORKSHOP_USE_REPOSITORY_SOURCES</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../../src/raWWar/raWWar.csproj" />
-    <!-- Match the FSM_COS alpha currently used by AnyApp; test-only, not a raWWar runtime dependency. -->
-    <PackageReference Include="TheSingularityWorkshop.FSM_COS" Version="0.1.0-alpha.5" />
+    <!-- The published-package lane deliberately preserves the current AnyApp-compatible baseline. -->
+    <PackageReference Include="TheSingularityWorkshop.FSM_COS" Version="0.1.0-alpha.5"
+                      Condition="'$(WorkshopUseRepositorySources)' != 'true'" />
+    <!-- Source lane: exact upstream revisions are checked out beside raWWar by source-integration.yml. -->
+    <ProjectReference Include="../../../TheSingularityWorkshop.FSM_COS/src/FSM_COS/FSM_COS.csproj"
+                      Condition="'$(WorkshopUseRepositorySources)' == 'true'" />
+    <ProjectReference Include="../../../TheSingularityWorkshop.MicroBundleRepository/src/FSM_COS/TheSingularityWorkshop.MicroBundleRepository.FSM_COS/TheSingularityWorkshop.MicroBundleRepository.FSM_COS.csproj"
+                      Condition="'$(WorkshopUseRepositorySources)' == 'true'" />
     <Content Include="../../data/*.json" Link="data/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../data/campaigns/*.json" Link="data/campaigns/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../runtime-manifest.json" Link="runtime-manifest.json" CopyToOutputDirectory="PreserveNewest" />
