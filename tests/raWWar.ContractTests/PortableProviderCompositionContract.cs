@@ -187,8 +187,11 @@ internal static class PortableProviderCompositionContract
 
     private sealed class ContractProvider { }
 
-    private sealed class ScopedProviderResolver(bool allow) : IConsumerScopedMicroBundleProviderResolver
+    private sealed class ScopedProviderResolver : IConsumerScopedMicroBundleProviderResolver
     {
+        private readonly bool _allow;
+
+        public ScopedProviderResolver(bool allow) => _allow = allow;
         public MicroBundleRequesterReference? LastRequester { get; private set; }
 
         public ContractProvider? ProviderInstance { get; } = new();
@@ -202,7 +205,7 @@ internal static class PortableProviderCompositionContract
             LastRequester = requester;
             provider = null;
 
-            if (!allow ||
+            if (!_allow ||
                 requester != new MicroBundleRequesterReference(ConsumerBundleId, BundleVersion) ||
                 providerReference != ProviderReference ||
                 ProviderInstance is not TProvider typedProvider)
@@ -215,10 +218,12 @@ internal static class PortableProviderCompositionContract
         }
     }
 
-    private sealed class InMemoryCatalog(params IMicroBundle[] bundles) : IMicroBundleCatalog
+    private sealed class InMemoryCatalog : IMicroBundleCatalog
     {
-        private readonly IReadOnlyDictionary<ulong, IMicroBundle> _bundles =
-            bundles.ToDictionary(bundle => bundle.Id);
+        private readonly IReadOnlyDictionary<ulong, IMicroBundle> _bundles;
+
+        public InMemoryCatalog(params IMicroBundle[] bundles) =>
+            _bundles = bundles.ToDictionary(bundle => bundle.Id);
 
         public bool TryResolve(ulong bundleId, string version, out IMicroBundle? bundle)
         {
