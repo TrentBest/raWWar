@@ -1,6 +1,6 @@
 # raWWar portable source integration
 
-**Status:** source-integration lane added; exact-head workflow result pending. This document describes a build boundary, not a completed portable composition.
+**Status:** both compatibility lanes passed on exact development head `c48f913009e80f42a43c08b3bb6403a8126a5346`. Pinned source integration [run #49716738157](https://github.com/TrentBest/raWWar/actions/runs/49716738157) and ordinary build/contracts [run #49716738287](https://github.com/TrentBest/raWWar/actions/runs/49716738287) succeeded. This closes the build-compatibility gate; it does not represent a completed portable composition or running Experience.
 
 ## Why there are two build lanes
 
@@ -30,6 +30,10 @@ The checked-in runtime manifest's declared version is validated against the raWW
 
 All six refs are checked out by immutable commit SHA, then independently verified before the source-mode build.
 
+## Exact-head verification
+
+At `c48f913009e80f42a43c08b3bb6403a8126a5346`, the pinned source integration workflow completed successfully as run #5 (`49716738157`), including all six immutable checkouts, SHA verification, .NET setup, and the source-mode contract harness. The ordinary build and contract workflow completed successfully as run #2242 (`49716738287`), including solution build, local package-content checks, executable contract checks, Soldier Field data/research tests, checked-in usage examples, and evidence packaging. These are separate successful engineering gates; neither is a Pages deployment, NuGet publication, portable artifact materialization, nor live simulation proof.
+
 ## What the new lane proves
 
 The contract-test project switches from the published FSM_COS package to source project references when `WorkshopUseRepositorySources=true`. It also references the Repository FSM_COS adapter. A source-mode module initializer fails the run if the pinned graph does not expose:
@@ -57,11 +61,10 @@ This is a compile-and-start integration gate, **not** an end-to-end portable Exp
 
 ## Next implementation gate
 
-1. Make the pinned source-mode build green without weakening the package-compatibility lane.
-2. Implement a real portable raWWar root and the first bounded domain capability using the exact source contracts.
-3. Materialize and verify the immutable artifact closure through `RestPortableMicroBundleCatalog`.
-4. Exercise portable composition, dependency projection parity, requester identity, provider allow/deny, and optional-provider absence.
-5. Add a domain-owned state transition with deterministic tests before describing a running world.
+1. Implement a real portable raWWar root and the first bounded domain capability using the exact source contracts.
+2. Materialize and verify the immutable artifact closure through `RestPortableMicroBundleCatalog`.
+3. Exercise portable composition, dependency projection parity, requester identity, provider allow/deny, and optional-provider absence.
+4. Add a domain-owned state transition with deterministic tests before describing a running world.
 
 Do not add speculative adapters for APIs that are absent from the pinned source revisions. Keep repository artifact retrieval, FSM_COS composition, domain capability behavior, and host launch as separate verifiable milestones.
 
