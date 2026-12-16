@@ -1,0 +1,101 @@
+name: raWWar portable source integration
+
+on:
+  push:
+    branches: [development]
+  pull_request:
+    branches: [development]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rawwar-portable-source-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  source-integration:
+    name: Build pinned Repository → FSM_COS source path
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - name: Check out raWWar source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: raWWar
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Check out pinned FSM_API source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: TrentBest/FSM_API
+          ref: 10357ca26470d7a2e72c7107f093b6b83210bfb1
+          path: FSM_API
+          persist-credentials: false
+
+      - name: Check out pinned FSM_UserIO source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: TrentBest/FSM_UserIO
+          ref: fcb32c62bb3afdc26b3635e3533da4f8c16a3de4
+          path: FSM_UserIO
+          persist-credentials: false
+
+      - name: Check out pinned MicroBundleDomain source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleDomain
+          ref: fdd45a1ba460b246b673c18d43534aa5aa4dabb3
+          path: TheSingularityWorkshop.MicroBundleDomain
+          persist-credentials: false
+
+      - name: Check out pinned FSM_COS source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: TrentBest/TheSingularityWorkshop.FSM_COS
+          ref: fdba4c384c7be4d30c4c21c70bb18439aa08bc57
+          path: TheSingularityWorkshop.FSM_COS
+          persist-credentials: false
+
+      - name: Check out pinned FSM_REST source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: TrentBest/TheSingularityWorkshop.FSM_REST
+          ref: 5e46afdd442ab1d767164bcfd2f14389628575f6
+          path: TheSingularityWorkshop.FSM_REST
+          persist-credentials: false
+
+      - name: Check out pinned MicroBundleRepository source
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          repository: TrentBest/TheSingularityWorkshop.MicroBundleRepository
+          ref: 7fadef355044abdf3c84ed4462da6dfaf6e8e8b1
+          path: TheSingularityWorkshop.MicroBundleRepository
+          persist-credentials: false
+
+      - name: Verify exact source revisions
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C FSM_API rev-parse HEAD)" = "10357ca26470d7a2e72c7107f093b6b83210bfb1"
+          test "$(git -C FSM_UserIO rev-parse HEAD)" = "fcb32c62bb3afdc26b3635e3533da4f8c16a3de4"
+          test "$(git -C TheSingularityWorkshop.MicroBundleDomain rev-parse HEAD)" = "fdd45a1ba460b246b673c18d43534aa5aa4dabb3"
+          test "$(git -C TheSingularityWorkshop.FSM_COS rev-parse HEAD)" = "fdba4c384c7be4d30c4c21c70bb18439aa08bc57"
+          test "$(git -C TheSingularityWorkshop.FSM_REST rev-parse HEAD)" = "5e46afdd442ab1d767164bcfd2f14389628575f6"
+          test "$(git -C TheSingularityWorkshop.MicroBundleRepository rev-parse HEAD)" = "7fadef355044abdf3c84ed4462da6dfaf6e8e8b1"
+
+      - name: Set up .NET 10
+        uses: actions/setup-dotnet@a98b56852c35b8e3190ac28c8c2271da59106c68
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build and run raWWar contracts against pinned source-only portable APIs
+        shell: bash
+        run: |
+          set -euo pipefail
+          dotnet run \
+            --project raWWar/tests/raWWar.ContractTests/raWWar.ContractTests.csproj \
+            --configuration Release \
+            -p:WorkshopUseRepositorySources=true \
+            -p:WorkshopEnableTypedProviderPreparation=true
