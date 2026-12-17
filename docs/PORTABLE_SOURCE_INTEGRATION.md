@@ -1,24 +1,34 @@
 # raWWar portable source integration
 
-**Current status (2026-12-17):** exact-head build/contracts [#49964828821](https://github.com/TrentBest/raWWar/actions/runs/49964828821) and pinned source integration [#49964828990](https://github.com/TrentBest/raWWar/actions/runs/49964828990) both passed on `ee4110e99b884541538c1b97c0c0598ea0ffb1fc`. The source lane now executes a repository-backed provider-closure contract, not merely compile/start checks. CiAi exact-commit evidence [#49964828851](https://github.com/TrentBest/raWWar/actions/runs/49964828851) failed closed on `workflow-definition.content-mismatch`; Sith Policy [#49964828928](https://github.com/TrentBest/raWWar/actions/runs/49964828928) was queued at the last check. New documentation commits require their own exact-head validation.
+**Current implementation checkpoint:** `2b62938c7a1fa964c2638326b9352da344e446e2`.
+
+- Exact-head Build/Contracts [#49970964793](https://github.com/TrentBest/raWWar/actions/runs/49970964793): **PASS**.
+- Pinned Repository → FSM_COS source integration [#49970964839](https://github.com/TrentBest/raWWar/actions/runs/49970964839): **PASS**. All six upstream repositories were checked out at immutable revisions, independently verified, and the source-only contract harness completed with **616/616 raWWar contract checks passing**.
+- The source contract now uses the actual Repository integration `AssemblyMicroBundleArtifactMaterializer` with separate managed root/provider fixture assemblies. It no longer substitutes a hand-written fixture materializer.
+- CiAi exact-commit observer [#49970964747](https://github.com/TrentBest/raWWar/actions/runs/49970964747) was queued at the latest check. The prior exact-head observer [#49965637890](https://github.com/TrentBest/raWWar/actions/runs/49965637890) failed closed with `workflow-definition.content-mismatch`; preserve the trust pin.
+- Sith Policy [#49970964749](https://github.com/TrentBest/raWWar/actions/runs/49970964749) failed because the permanent branch inventory still contains five refs rather than exactly `development` and `master`. The three extra refs remain owner-controlled.
 
 ## Latest repository-backed closure evidence
 
-The source-only test `PortableRepositoryClosureContract` uses the actual `RestMicroBundleRepository` and `RestPortableMicroBundleCatalog` adapter, a deterministic fake REST transport, fixed artifact fixture bytes, a SHA-256/revision-validating fixture materializer, and the platform slot index.
+The source-only test `PortableRepositoryClosureContract` now uses the actual `RestMicroBundleRepository`, `RestPortableMicroBundleCatalog`, and `AssemblyMicroBundleArtifactMaterializer`. It supplies two separate managed test assemblies: a portable raWWar root fixture and its typed provider fixture. A deterministic fake REST transport serves their exact bytes and content-addressed identities; it does not replace the materializer.
 
 The contract exercises:
 
-1. Resolve portable identity through Repository.
-2. Retrieve the pinned artifact payload and validate exact bytes, digest, and revision.
-3. Preload the transitive dependency closure.
-4. Bind portable identities to platform-local slots and Domain IDs.
-5. Invoke `FsmCos.ExecutePortableWithConsumerScopedProviderResolver`.
-6. Prove the declared typed provider is available to the authorized requester.
-7. Prove a denied request fails during preparation before either bundle loads.
+1. Resolve each portable identity through the Repository REST adapter.
+2. Retrieve each immutable assembly artifact and verify exact SHA-256 and version pins.
+3. Load the managed assembly bytes through the production `AssemblyMicroBundleArtifactMaterializer`.
+4. Discover the exact public parameterless portable MicroBundle matching each ontology and version.
+5. Preload the transitive dependency closure and validate the portable-to-Domain dependency projection.
+6. Bind portable identities to platform-local slots and Domain IDs.
+7. Invoke `FsmCos.ExecutePortableWithConsumerScopedProviderResolver`.
+8. Prove the authorized typed provider is available to the requesting root during preparation and both bundles load.
+9. Prove a denied request fails during preparation before either bundle loads.
 
-**What this proves:** the Repository REST/catalog adapter, closure/binding path, and consumer-scoped provider composition interoperate in the pinned source graph.
+**What this proves:** the real Repository REST/catalog adapter, digest-pinned managed-assembly materializer, transitive closure/binding path, and consumer-scoped provider composition interoperate in the pinned source graph. The exact source job completed with 616/616 raWWar contract checks passing.
 
-**What it does not prove:** the materializer is a deterministic test fixture, not production assembly loading or a live Repository host. The test does not materialize the actual raWWar root, establish production host composition, or advance authoritative world state. `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns false.
+**What it does not prove:** this is still a deterministic test transport and two dedicated test fixture assemblies, not a live Repository host or the actual raWWar Experience artifact. It does not establish AnyApp host activation, a running game world, or authoritative world advancement. `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns false.
+
+**Trust boundary:** `AssemblyMicroBundleArtifactMaterializer` loads managed code in-process with `Assembly.Load`. SHA-256 establishes artifact integrity, not code safety or sandboxing. This materializer must only be used with trusted publishers; it is not a safe loader for arbitrary or untrusted uploads.
 
 ## Why there are two build lanes
 
@@ -50,9 +60,11 @@ All six refs are checked out by immutable commit SHA, then independently verifie
 
 ## Exact-head verification
 
-At `ee4110e99b884541538c1b97c0c0598ea0ffb1fc`, build/contracts [#49964828821](https://github.com/TrentBest/raWWar/actions/runs/49964828821) and pinned source integration [#49964828990](https://github.com/TrentBest/raWWar/actions/runs/49964828990) both completed successfully. The six immutable source revisions and their SHA checks passed in the source lane.
+At `2b62938c7a1fa964c2638326b9352da344e446e2`, Build/Contracts [#49970964793](https://github.com/TrentBest/raWWar/actions/runs/49970964793) and pinned source integration [#49970964839](https://github.com/TrentBest/raWWar/actions/runs/49970964839) both completed successfully. The source run verified all six immutable upstream revisions and executed 616/616 raWWar contract checks, including real managed-assembly materialization and provider allow/deny.
 
-CiAi [#49964828851](https://github.com/TrentBest/raWWar/actions/runs/49964828851) failed closed because the observed workflow definition does not match the approved protected revision. Preserve the fail-closed policy; do not change `CIAI_APPROVED_WORKFLOW_SHA` without owner approval. Sith Policy [#49964828928](https://github.com/TrentBest/raWWar/actions/runs/49964828928) was queued at the last check; the branch inventory has five refs rather than the required two.
+CiAi [#49970964747](https://github.com/TrentBest/raWWar/actions/runs/49970964747) was queued at the latest check. The previous completed exact-commit observer [#49965637890](https://github.com/TrentBest/raWWar/actions/runs/49965637890) failed closed because observed workflow content differs from the approved protected workflow. Preserve fail-closed behavior; do not change `CIAI_APPROVED_WORKFLOW_SHA` without owner approval.
+
+Sith Policy [#49970964749](https://github.com/TrentBest/raWWar/actions/runs/49970964749) failed: the branch inventory remains five refs instead of the required pair. Branch disposition remains owner-controlled.
 
 ## Remaining implementation gates
 
