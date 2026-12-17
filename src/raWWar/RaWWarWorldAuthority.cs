@@ -98,7 +98,10 @@ public sealed class RaWWarWorldAuthority : IRaWWarWorldCapability
             if (commit == EventCommitResult.IdentityConflict)
                 return new(RaWWarOrderStatus.IdentityConflict, _revision, checked((long)command.EventOrdinal), candidate.Id.Value);
             if (commit == EventCommitResult.AlreadyCommitted)
+            {
+                _revision = Math.Max(_revision, checked((long)command.EventOrdinal));
                 return new(RaWWarOrderStatus.Duplicate, _revision, checked((long)command.EventOrdinal), candidate.Id.Value);
+            }
 
             _revision = checked(_revision + 1);
             return new(RaWWarOrderStatus.Accepted, _revision, checked((long)command.EventOrdinal), candidate.Id.Value);
