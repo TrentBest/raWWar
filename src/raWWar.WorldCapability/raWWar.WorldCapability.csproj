@@ -14,8 +14,10 @@
   </PropertyGroup>
   <ItemGroup Condition="'$(WorkshopUseRepositorySources)' != 'true'">
     <PackageReference Include="TheSingularityWorkshop.MicroBundleDomain" Version="1.0.1" />
+    <ProjectReference Include="../raWWar.WorldCapability.Contracts/raWWar.WorldCapability.Contracts.csproj" />
   </ItemGroup>
   <ItemGroup Condition="'$(WorkshopUseRepositorySources)' == 'true'">
     <ProjectReference Include="$(WorkshopSourceRoot)/TheSingularityWorkshop.MicroBundleDomain/TheSingularityWorkshop.MicroBundleDomain.csproj" />
+    <ProjectReference Include="../raWWar.WorldCapability.Contracts/raWWar.WorldCapability.Contracts.csproj" />
   </ItemGroup>
 </Project>
