@@ -120,6 +120,34 @@ public static class PortableRepositoryClosureContract
         var authority = worldAuthority as RaWWarWorldAuthority
             ?? throw new InvalidOperationException("The host resolver did not supply the raWWar authority implementation.");
         var replay = authority.ReplayOrders();
+        var malformedEvent = SimulationEvent.Create(
+            123,
+            "v1",
+            address,
+            RaWWarWorldAuthority.EventDomain,
+            1,
+            "tick:00000000000000000001",
+            [0x01]);
+        var malformedRejected = false;
+        try
+        {
+            _ = RaWWarMissionOrderReplay.Replay([malformedEvent]);
+        }
+        catch (FormatException)
+        {
+            malformedRejected = true;
+        }
+
+        var duplicateRejected = false;
+        var existingEvents = authority.ReadOrderHistory();
+        try
+        {
+            _ = RaWWarMissionOrderReplay.Replay(existingEvents.Concat([existingEvents[0]]));
+        }
+        catch (ArgumentException)
+        {
+            duplicateRejected = true;
+        }
 
         if (accepted.Status != RaWWarOrderStatus.Accepted || accepted.CurrentRevision != 1 ||
             accepted.EventSequence != 1 || accepted.EventIdentity != expectedIdentity ||
@@ -132,7 +160,9 @@ public static class PortableRepositoryClosureContract
             !replay.Orders.TryGetValue(new RaWWarMissionTarget(9_001, 777), out var currentOrder) ||
             currentOrder.Kind != RaWWarOrderKind.Withdraw ||
             currentOrder.EventSequence != 2 ||
-            currentOrder.CommanderId != 42)
+            currentOrder.CommanderId != 42 ||
+            !malformedRejected ||
+            !duplicateRejected)
         {
             throw new InvalidOperationException(
                 "The raWWar mission-order authority/reducer did not preserve History V1 identity, conflict semantics, and deterministic target-order replay.");
