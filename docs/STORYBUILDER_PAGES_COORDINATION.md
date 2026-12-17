@@ -383,11 +383,13 @@ The exact repair SHA passed the complete build/contracts workflow [#49432966025]
 - No merge, release, package publication, master mutation, trust-pin change, branch deletion, privileged dispatch, or Pages deployment occurred.
 
 
-## Actual portable Experience artifact and world-authority handoff — 2026-12-17
+## Actual portable Experience artifact and host-resolved authority handoff — 2026-12-17
 
-The pinned-source implementation now includes a production raWWar Experience root artifact and a separately materialized world-authority MicroBundle artifact. The shared typed contract is a normal assembly dependency, not another portable bundle. The Experience root declares the provider as a versioned dependency and its portable closure pins the provider assembly SHA-256. The source integration uses the real AssemblyMicroBundleArtifactMaterializer and the actual production artifacts, with a deterministic fake REST transport.
+The pinned-source implementation materializes the actual raWWar Experience root and a separately digest-pinned provider-declaration MicroBundle. A shared raWWar world-capability contracts assembly carries the typed interface. The provider bundle declares the capability; the host resolver supplies the executable RaWWarWorldAuthority. No service registration is hidden in MicroBundle.Load.
 
-Exact source integration [#49981805974](https://github.com/TrentBest/raWWar/actions/runs/49981805974) passed 613/613 contract checks; Build/Contracts [#49981805844](https://github.com/TrentBest/raWWar/actions/runs/49981805844) passed. The world authority currently accepts a deterministic mission order, records command identity and revision, and handles duplicate replay, stale revisions, and invalid commands. Its journal is runtime-local and not yet durable; this is not an AnyApp host activation or a complete playable world.
+Mission orders reuse the existing raWWar History V1 contract. SimulationEventId V1 derives identity from world seed, model version, canonical address, event domain, event ordinal, and logical-time key. The authority commits through InMemoryEventHistory and preserves idempotent retry plus same-identity/different-payload conflict behavior. The journal is runtime-local and volatile, not durable.
+
+Exact source integration [#49983386431](https://github.com/TrentBest/raWWar/actions/runs/49983386431) passed 613/613 contract checks; Build/Contracts [#49983386407](https://github.com/TrentBest/raWWar/actions/runs/49983386407) passed. This proves the actual artifacts and source composition path, not a live Repository host, restart recovery, multi-host authority, mission-state reducers, AnyApp host activation, or a complete playable world.
 
 The StoryBuilder request remains open: please assign or explicitly defer the canonical place ID, logical scene ID/revision, ordered beat IDs, exact storybuilder.authored-scene-beat.v1 manifest snapshot bytes/digest/retrieval revision, and visitor return route. Retain rawwar-starbase-01; do not create duplicate narrative identities. No new Pages artifact or deployment is claimed. The last confirmed public deployment remains [#49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), source 71f7fedbaa7978d63145e2f8d0a22b4c0b971e73.
 
