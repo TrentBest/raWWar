@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>TheSingularityWorkshop.raWWar.WorldCapability</AssemblyName>
+    <RootNamespace>TheSingularityWorkshop.raWWar</RootNamespace>
+    <Version>0.1.0-alpha.1</Version>
+  </PropertyGroup>
+  <PropertyGroup>
+    <WorkshopSourceRoot Condition="'$(WorkshopSourceRoot)' == '' and Exists('$(MSBuildThisFileDirectory)../../../TheSingularityWorkshop.MicroBundleDomain/TheSingularityWorkshop.MicroBundleDomain.csproj')">$(MSBuildThisFileDirectory)../../../</WorkshopSourceRoot>
+    <WorkshopUseRepositorySources Condition="'$(WorkshopUseRepositorySources)' == '' and Exists('$(WorkshopSourceRoot)/TheSingularityWorkshop.MicroBundleDomain/TheSingularityWorkshop.MicroBundleDomain.csproj')">true</WorkshopUseRepositorySources>
+    <WorkshopUseRepositorySources Condition="'$(WorkshopUseRepositorySources)' == ''">false</WorkshopUseRepositorySources>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(WorkshopUseRepositorySources)' != 'true'">
+    <PackageReference Include="TheSingularityWorkshop.MicroBundleDomain" Version="1.0.1" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(WorkshopUseRepositorySources)' == 'true'">
+    <ProjectReference Include="$(WorkshopSourceRoot)/TheSingularityWorkshop.MicroBundleDomain/TheSingularityWorkshop.MicroBundleDomain.csproj" />
+  </ItemGroup>
+</Project>
