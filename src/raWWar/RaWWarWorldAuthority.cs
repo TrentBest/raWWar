@@ -1,5 +1,4 @@
 #if WORKSHOP_USE_REPOSITORY_SOURCES
-using System.Buffers.Binary;
 using TheSingularityWorkshop.raWWar.History;
 
 namespace TheSingularityWorkshop.raWWar;
@@ -12,7 +11,6 @@ namespace TheSingularityWorkshop.raWWar;
 public sealed class RaWWarWorldAuthority : IRaWWarWorldCapability
 {
     public const string EventDomain = RaWWarMissionOrderReplay.EventDomain;
-    private static readonly byte[] PayloadMagic = "RWMO"u8.ToArray();
     private readonly object _gate = new();
     private readonly ulong _worldSeed;
     private readonly string _simulationModelVersion;
