@@ -40,7 +40,7 @@ public sealed class RaWWarWorldAuthority : IRaWWarWorldCapability
         _history = history ?? new InMemoryEventHistory();
         var existing = _history.ReadOrdered(
             _worldSeed, _simulationModelVersion, EventDomain, _canonicalAddress);
-        _revision = existing.Count == 0 ? 0 : checked((long)existing.Max(item => item.EventOrdinal));
+        _revision = RaWWarMissionOrderReplay.Replay(existing).Revision;
     }
 
     public ulong RuntimeId { get; }
