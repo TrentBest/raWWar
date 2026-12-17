@@ -16,6 +16,8 @@
                       Condition="'$(WorkshopUseRepositorySources)' == 'true'" />
     <ProjectReference Include="../../../TheSingularityWorkshop.MicroBundleRepository/src/FSM_COS/TheSingularityWorkshop.MicroBundleRepository.FSM_COS/TheSingularityWorkshop.MicroBundleRepository.FSM_COS.csproj"
                       Condition="'$(WorkshopUseRepositorySources)' == 'true'" />
+    <ProjectReference Include="../raWWar.PortableRootFixture/raWWar.PortableRootFixture.csproj"
+                      Condition="'$(WorkshopUseRepositorySources)' == 'true'" />
     <Content Include="../../data/*.json" Link="data/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../data/campaigns/*.json" Link="data/campaigns/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="../../runtime-manifest.json" Link="runtime-manifest.json" CopyToOutputDirectory="PreserveNewest" />
