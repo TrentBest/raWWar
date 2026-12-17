@@ -11,7 +11,7 @@ namespace TheSingularityWorkshop.raWWar;
 /// </summary>
 public sealed class RaWWarWorldAuthority : IRaWWarWorldCapability
 {
-    public const string EventDomain = "mission.order-issued";
+    public const string EventDomain = RaWWarMissionOrderReplay.EventDomain;
     private static readonly byte[] PayloadMagic = "RWMO"u8.ToArray();
     private readonly object _gate = new();
     private readonly ulong _worldSeed;
@@ -68,15 +68,14 @@ public sealed class RaWWarWorldAuthority : IRaWWarWorldCapability
                 return new(RaWWarOrderStatus.InvalidCommand, _revision, null, null);
             }
 
-            var logicalTimeKey = $"tick:{command.EventOrdinal:D20}";
             var candidate = SimulationEvent.Create(
                 _worldSeed,
                 _simulationModelVersion,
                 _canonicalAddress,
                 EventDomain,
                 command.EventOrdinal,
-                logicalTimeKey,
-                EncodePayload(command));
+                RaWWarMissionOrderReplay.LogicalTimeKey(command.EventOrdinal),
+                RaWWarMissionOrderReplay.EncodePayload(command));
 
             var stream = _history.ReadOrdered(
                 _worldSeed, _simulationModelVersion, EventDomain, _canonicalAddress);
@@ -108,25 +107,14 @@ public sealed class RaWWarWorldAuthority : IRaWWarWorldCapability
         }
     }
 
-    private static byte[] EncodePayload(RaWWarOrderCommand command)
+    public IReadOnlyList<SimulationEvent> ReadOrderHistory()
     {
-        // Canonical RWMO V1 payload: magic/version, commander, mission, target,
-        // order kind, and expected revision. All integers are big-endian.
-        var payload = new byte[4 + 1 + sizeof(ulong) * 3 + sizeof(int) + sizeof(long)];
-        PayloadMagic.CopyTo(payload, 0);
-        payload[4] = 1;
-        var offset = 5;
-        BinaryPrimitives.WriteUInt64BigEndian(payload.AsSpan(offset, sizeof(ulong)), command.CommanderId);
-        offset += sizeof(ulong);
-        BinaryPrimitives.WriteUInt64BigEndian(payload.AsSpan(offset, sizeof(ulong)), command.MissionId);
-        offset += sizeof(ulong);
-        BinaryPrimitives.WriteUInt64BigEndian(payload.AsSpan(offset, sizeof(ulong)), command.TargetId);
-        offset += sizeof(ulong);
-        BinaryPrimitives.WriteInt32BigEndian(payload.AsSpan(offset, sizeof(int)), (int)command.Kind);
-        offset += sizeof(int);
-        BinaryPrimitives.WriteInt64BigEndian(payload.AsSpan(offset, sizeof(long)), command.ExpectedRevision);
-        return payload;
+        lock (_gate)
+            return _history.ReadOrdered(
+                _worldSeed, _simulationModelVersion, EventDomain, _canonicalAddress);
     }
-}
 
+    public RaWWarMissionOrderSnapshot ReplayOrders() =>
+        RaWWarMissionOrderReplay.Replay(ReadOrderHistory());
+}
 #endif
