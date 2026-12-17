@@ -1,3 +1,24 @@
+## Current continuation checkpoint — 2026-12-17 (repository-backed closure contract)
+
+### raWWar implementation and exact-head evidence
+
+- Current development head: `ee4110e99b884541538c1b97c0c0598ea0ffb1fc`.
+- Build/contracts [#49964828821](https://github.com/TrentBest/raWWar/actions/runs/49964828821): **PASS**.
+- Pinned Repository → FSM_COS source integration [#49964828990](https://github.com/TrentBest/raWWar/actions/runs/49964828990): **PASS**. Six upstream repositories were checked out at immutable revisions, each SHA was verified, and the source-only contract harness passed.
+- New `PortableRepositoryClosureContract` coverage uses the actual Repository REST/catalog adapter to resolve identity, retrieve fixed artifact bytes, validate SHA-256 and revision, preload transitive closure, bind platform slots, and compose through the consumer-scoped provider resolver. Authorized preparation/load succeeds; denied preparation fails before either bundle loads.
+- The materializer is a deterministic test fixture, not production assembly loading or a live Repository host. This is not yet the actual raWWar root or a living world: `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns false.
+
+### Governance and visitor-story gates
+
+- CiAi exact-commit observer [#49964828851](https://github.com/TrentBest/raWWar/actions/runs/49964828851) failed closed with `workflow-definition.content-mismatch`. The approved workflow trust pin remains unchanged.
+- Sith Policy [#49964828928](https://github.com/TrentBest/raWWar/actions/runs/49964828928) was queued at the latest check. Branch inventory: `development`, `master`, `adp/rawwar-diagnostic-evidence-bridge`, `adp/rawwar-trusted-build-evidence`, and `integration/autonomous-development-pipeline`. The required topology is exactly `development` + `master`; extra refs remain owner-controlled.
+- Retain StoryBuilder's existing `rawwar-starbase-01` destination. No StoryBuilder-authored canonical place/scene/beat assignment or explicit deferral has been observed. The outstanding request remains canonical place and logical-scene/revision IDs, ordered beats, exact authored-scene-beat v1 manifest snapshot/digest/retrieval revision, and return route.
+- Latest confirmed Pages deployment remains [#49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), source `71f7fedbaa7978d63145e2f8d0a22b4c0b971e73`. No new Pages artifact/deployment. Hangar and Shuttle 07 cabin remain CSS prototypes, not navigable 3D interiors.
+
+No StoryBuilder canon, branch, merge, release, package publication, trust pin, `master` ref, or Pages deployment was changed.
+
+---
+
 ## Current continuation checkpoint — 2026-12-15 (domain integration and Pages handoff)
 
 ### raWWar's role in the shared universe
