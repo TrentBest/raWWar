@@ -1,5 +1,5 @@
+#if WORKSHOP_USE_REPOSITORY_SOURCES
 using System.Buffers.Binary;
-using System.Text;
 using TheSingularityWorkshop.raWWar.History;
 
 namespace TheSingularityWorkshop.raWWar;
@@ -56,7 +56,8 @@ public sealed class RaWWarWorldAuthority : IRaWWarWorldCapability
     {
         lock (_gate)
         {
-            if (command.CommanderId == 0 ||
+            if (_revision == long.MaxValue ||
+                command.CommanderId == 0 ||
                 command.MissionId == 0 ||
                 command.TargetId == 0 ||
                 !Enum.IsDefined(command.Kind) ||
@@ -124,3 +125,5 @@ public sealed class RaWWarWorldAuthority : IRaWWarWorldCapability
         return payload;
     }
 }
+
+#endif
