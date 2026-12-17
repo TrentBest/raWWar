@@ -5,5 +5,5 @@
   "description": "raWWar Experience authoring metadata; not the machine-oriented FSM_COS RuntimeManifest.",
   "runtimeManifestPath": "runtime-manifest.json",
   "configurationPolicy": "Configuration is stored separately and resolved by the host's IMicroBundleConfigurationSource. If absent, the MicroBundle uses its defaults.",
-  "authoringStatus": "The pinned-source lane now composes the actual raWWar Experience root with a separately materialized, digest-pinned world-authority capability. The runtime-local mission-order journal is not yet durable, and AnyApp host activation remains unintegrated."
+  "authoringStatus": "The pinned-source lane composes the actual raWWar Experience root with a separately materialized, digest-pinned world-capability provider declaration. The host resolver supplies RaWWarWorldAuthority, which uses the existing SimulationEventId V1 and InMemoryEventHistory contracts; the ledger remains runtime-local and AnyApp host activation is not yet integrated."
 }
