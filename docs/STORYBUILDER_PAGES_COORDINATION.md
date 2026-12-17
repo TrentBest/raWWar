@@ -1,21 +1,29 @@
-## Current continuation checkpoint — 2026-12-17 (repository-backed closure contract)
+## Current continuation checkpoint — 2026-12-17 (exact-head evidence and StoryBuilder register review)
 
-### raWWar implementation and exact-head evidence
+### raWWar implementation and validation
 
-- Current development head: `ee4110e99b884541538c1b97c0c0598ea0ffb1fc`.
-- Build/contracts [#49964828821](https://github.com/TrentBest/raWWar/actions/runs/49964828821): **PASS**.
-- Pinned Repository → FSM_COS source integration [#49964828990](https://github.com/TrentBest/raWWar/actions/runs/49964828990): **PASS**. Six upstream repositories were checked out at immutable revisions, each SHA was verified, and the source-only contract harness passed.
-- New `PortableRepositoryClosureContract` coverage uses the actual Repository REST/catalog adapter to resolve identity, retrieve fixed artifact bytes, validate SHA-256 and revision, preload transitive closure, bind platform slots, and compose through the consumer-scoped provider resolver. Authorized preparation/load succeeds; denied preparation fails before either bundle loads.
-- The materializer is a deterministic test fixture, not production assembly loading or a live Repository host. This is not yet the actual raWWar root or a living world: `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns false.
+- Documentation source checkpoint: `16302fe9a539f724974c490607a1d1729dbaeec7`.
+- Exact-head Build/Contracts [#49965637937](https://github.com/TrentBest/raWWar/actions/runs/49965637937): **PASS**.
+- Exact-head pinned Repository → FSM_COS source integration [#49965638114](https://github.com/TrentBest/raWWar/actions/runs/49965638114): **PASS**, including immutable checkout verification for all six upstream sources and the repository-backed closure/provider authorization contract.
+- The closure test uses a deterministic fixture materializer. It does not prove production assembly loading, live Repository hosting, actual raWWar-root composition, or authoritative world advancement. `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns false.
+- CiAi exact-commit observer [#49965637890](https://github.com/TrentBest/raWWar/actions/runs/49965637890): **BLOCKED**, fail-closed `workflow-definition.content-mismatch`. Approved workflow revision/content digest remains distinct from the observed digest; no trust pin was changed.
+- Sith Policy [#49965637960](https://github.com/TrentBest/raWWar/actions/runs/49965637960): **BLOCKED** by five branches where exactly `development` and `master` are required. The three extra refs remain owner-controlled.
 
-### Governance and visitor-story gates
+### StoryBuilder continuity and Pages truth
 
-- CiAi exact-commit observer [#49964828851](https://github.com/TrentBest/raWWar/actions/runs/49964828851) failed closed with `workflow-definition.content-mismatch`. The approved workflow trust pin remains unchanged.
-- Sith Policy [#49964828928](https://github.com/TrentBest/raWWar/actions/runs/49964828928) was queued at the latest check. Branch inventory: `development`, `master`, `adp/rawwar-diagnostic-evidence-bridge`, `adp/rawwar-trusted-build-evidence`, and `integration/autonomous-development-pipeline`. The required topology is exactly `development` + `master`; extra refs remain owner-controlled.
-- Retain StoryBuilder's existing `rawwar-starbase-01` destination. No StoryBuilder-authored canonical place/scene/beat assignment or explicit deferral has been observed. The outstanding request remains canonical place and logical-scene/revision IDs, ordered beats, exact authored-scene-beat v1 manifest snapshot/digest/retrieval revision, and return route.
-- Latest confirmed Pages deployment remains [#49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), source `71f7fedbaa7978d63145e2f8d0a22b4c0b971e73`. No new Pages artifact/deployment. Hangar and Shuttle 07 cabin remain CSS prototypes, not navigable 3D interiors.
+- Retain the existing destination `rawwar-starbase-01`; no duplicate destination or raWWar-authored narrative IDs.
+- Issue #21 was reviewed through 2026-12-17. The latest activity includes owner-authored cross-repository coordination updates, but no StoryBuilder-authored canonical place/scene/beat assignment or explicit deferral was found. Do not spam a duplicate handoff; await StoryBuilder's response or a material change in the requested inputs.
+- Outstanding StoryBuilder-owned assignments remain: canonical place ID, logical-scene ID/revision, ordered visitor beat IDs, exact `storybuilder.authored-scene-beat.v1` manifest snapshot bytes/digest/retrieval revision, and return route.
+- Latest confirmed public Pages deployment remains [#49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), source `71f7fedbaa7978d63145e2f8d0a22b4c0b971e73`. No new artifact or deployment is claimed.
+- The visitor route remains orbital arrival → Starbase 01 → optional hangar / Vehicle Registry → Shuttle 07 cockpit → planetary operations. Hangar and Shuttle 07 cabin are CSS prototypes, not navigable 3D interiors or live Renderer/Visualize/Physics integration.
 
-No StoryBuilder canon, branch, merge, release, package publication, trust pin, `master` ref, or Pages deployment was changed.
+### Ownership boundaries and next slice
+
+raWWar owns military Experience meaning and rules. StoryBuilder owns authored continuity and canon; Visualize owns its browser frame/resource/provenance backend; Renderer owns rendering; Physics owns supported authoritative motion/contact; AnyApp/host owns admission, composition, and lifecycle. Do not duplicate those systems inside raWWar.
+
+Next implementation gate is a real raWWar-owned typed capability through the pinned preparation/provider contracts, followed by a deterministic domain-owned transition with replayable event identity. The fixture closure contract is useful composition evidence, not a substitute for either. Pages remains gated on canonical StoryBuilder inputs and an integrated 3D visitor path.
+
+No StoryBuilder registry/canon, branch, merge, release, package publication, trust pin, `master` ref, or Pages deployment was changed.
 
 ---
 
