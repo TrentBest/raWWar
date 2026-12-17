@@ -1,3 +1,27 @@
+# Current continuation checkpoint — 2026-12-17 (repository-backed provider closure exercised)
+
+- **Current development head:** `ee4110e99b884541538c1b97c0c0598ea0ffb1fc`.
+- **PASS — exact-head build/contracts:** [#49964828821](https://github.com/TrentBest/raWWar/actions/runs/49964828821).
+- **PASS — pinned Repository → FSM_COS source integration:** [#49964828990](https://github.com/TrentBest/raWWar/actions/runs/49964828990). All six upstream repositories were checked out at immutable pinned SHAs, each SHA was verified, and the source-only contract harness passed.
+- **New executable coverage:** `PortableRepositoryClosureContract` drives the actual `RestMicroBundleRepository` / `RestPortableMicroBundleCatalog` adapter through REST identity and artifact retrieval, exact-byte/SHA-256/revision validation, transitive closure, platform-slot binding, and `ExecutePortableWithConsumerScopedProviderResolver`. It proves an authorized typed provider can prepare/load and a denied request fails before either bundle loads.
+- **Evidence limit:** the materializer is a deterministic test fixture, not production assembly loading or a live Repository host. The test is not yet the actual raWWar root. `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns false; no authoritative world advancement is claimed.
+- **BLOCKED — CiAi exact-commit observer:** [#49964828851](https://github.com/TrentBest/raWWar/actions/runs/49964828851) failed closed with `workflow-definition.content-mismatch`. The approved protected workflow revision and observed workflow content differ. Preserve fail-closed behavior; do not change `CIAI_APPROVED_WORKFLOW_SHA` or bypass the check.
+- **PENDING — Sith Policy:** [#49964828928](https://github.com/TrentBest/raWWar/actions/runs/49964828928) is queued. Current inventory is five refs: `development`, `master`, `adp/rawwar-diagnostic-evidence-bridge`, `adp/rawwar-trusted-build-evidence`, and `integration/autonomous-development-pipeline`. Policy requires exactly `development` and `master`; the three extra refs remain owner-controlled.
+- **StoryBuilder:** retain the existing `rawwar-starbase-01` destination. No StoryBuilder-authored canonical place/scene/beat assignment or explicit deferral has been observed. The existing handoff requests canonical place ID, logical-scene ID/revision, ordered visitor beats, exact `storybuilder.authored-scene-beat.v1` manifest bytes/digest/retrieval revision, and return route. Do not mint duplicate narrative IDs.
+- **Pages:** no new Pages artifact or deployment is claimed. Last confirmed deployment remains [#49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), source `71f7fedbaa7978d63145e2f8d0a22b4c0b971e73`. Hangar and Shuttle 07 cabin remain CSS presentation prototypes, not navigable 3D interiors.
+- No branch deletion/merge, trust-pin change, NuGet release, `master` update, or Pages deployment was performed.
+
+## Immediate continuation
+
+1. Implement one small raWWar-owned typed capability through the pinned `IMicroBundlePreparable` / consumer-scoped provider contracts; do not use `Load` as a service registry.
+2. Replace the fixture materializer with the repository's real supported assembly/artifact materialization path in a bounded test, if the pinned APIs and trust model support it.
+3. Add a real raWWar-root closure/composition test, including provider allow/deny, optional-provider absence, and failure/rollback semantics.
+4. Introduce one bounded deterministic domain command/tick transition with replayable event identity and explicit consequences before claiming a living world.
+5. Continue the existing StoryBuilder destination handoff and Renderer/Visualize/Physics/host ownership coordination. Keep the public Pages deployment gated on canonical narrative inputs and an actually integrated 3D visitor path.
+6. Revalidate exact-head Build/CiAi/Sith after each meaningful checkpoint. Owner retains branch cleanup, publication, merge, and deployment authority.
+
+---
+
 # Current continuation checkpoint — 2026-12-16 (portable integration gate passed)
 
 - **Verified integration checkpoint:** commit `c48f913009e80f42a43c08b3bb6403a8126a5346` passed both independent lanes: pinned Repository → FSM_COS source integration [#49716738157](https://github.com/TrentBest/raWWar/actions/runs/49716738157) and package-compatible Build/Contracts [#49716738287](https://github.com/TrentBest/raWWar/actions/runs/49716738287). Source integration checked out raWWar plus six upstream repositories at immutable revisions, verified every SHA, and ran the source-mode contract harness. The package lane retained FSM_COS `0.1.0-alpha.5`.
