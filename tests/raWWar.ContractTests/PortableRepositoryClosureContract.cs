@@ -1,5 +1,4 @@
 #if WORKSHOP_USE_REPOSITORY_SOURCES
-using System.Reflection;
 using System.Security.Cryptography;
 using System.Text.Json;
 using TheSingularityWorkshop.FSM_COS;
@@ -9,6 +8,7 @@ using TheSingularityWorkshop.MicroBundleRepository.Core;
 using TheSingularityWorkshop.MicroBundleRepository.FSM_COS;
 using TheSingularityWorkshop.MicroBundleRepository.Rest;
 using TheSingularityWorkshop.raWWar;
+using TheSingularityWorkshop.raWWar.History;
 
 namespace TheSingularityWorkshop.raWWar.ContractTests;
 
@@ -89,49 +89,42 @@ public static class PortableRepositoryClosureContract
                 "The real raWWar Experience assembly did not resolve, bind, authorize, and load its declared world capability.");
         }
 
-        VerifyDeterministicOrderJournal(providerBundle);
+        VerifyDeterministicOrderJournal(consumer, resolver.WorldAuthority);
     }
 
-    private static void VerifyDeterministicOrderJournal(IMicroBundle providerBundle)
+    private static void VerifyDeterministicOrderJournal(IMicroBundle consumer, IRaWWarWorldCapability worldAuthority)
     {
-        var providerType = providerBundle.GetType();
-        var assembly = typeof(RaWWarOrderCommand).Assembly;
-        var commandType = assembly.GetType("TheSingularityWorkshop.raWWar.RaWWarOrderCommand", throwOnError: true)!;
-        var kindType = assembly.GetType("TheSingularityWorkshop.raWWar.RaWWarOrderKind", throwOnError: true)!;
-        var method = providerType.GetMethod("IssueOrder", BindingFlags.Instance | BindingFlags.Public)
-            ?? throw new InvalidOperationException("The world capability did not expose its order transition.");
+        var materializedWorld = consumer.GetType().GetProperty("World")?.GetValue(consumer);
+        if (!ReferenceEquals(materializedWorld, worldAuthority))
+            throw new InvalidOperationException("The Experience root did not retain the host-authorized world capability.");
 
-        object Command(Guid id, long expectedRevision, ulong commander = 42) =>
-            Activator.CreateInstance(
-                commandType,
-                id,
-                commander,
-                9_001UL,
-                777UL,
-                Enum.Parse(kindType, "Advance"),
-                expectedRevision)
-            ?? throw new InvalidOperationException("Could not construct a deterministic world-order command.");
+        var address = Convert.FromHexString("5257534101002A00000002030405090001");
+        var acceptedCommand = new RaWWarOrderCommand(42, 9_001, 777, RaWWarOrderKind.Advance, 1, 0);
+        var accepted = worldAuthority.IssueOrder(acceptedCommand);
+        var duplicate = worldAuthority.IssueOrder(acceptedCommand);
+        var conflictingPayload = worldAuthority.IssueOrder(
+            acceptedCommand with { Kind = RaWWarOrderKind.Withdraw });
+        var stale = worldAuthority.IssueOrder(
+            new RaWWarOrderCommand(42, 9_001, 778, RaWWarOrderKind.Hold, 2, 0));
+        var invalid = worldAuthority.IssueOrder(
+            new RaWWarOrderCommand(0, 9_001, 779, RaWWarOrderKind.Hold, 2, 1));
+        var expectedIdentity = SimulationEventId.Create(
+            123,
+            "v1",
+            address,
+            RaWWarWorldAuthority.EventDomain,
+            1,
+            "tick:00000000000000000001").Value;
 
-        object Apply(object command) =>
-            method.Invoke(providerBundle, [command])
-            ?? throw new InvalidOperationException("The world capability returned no order result.");
-
-        string Status(object result) => result.GetType().GetProperty("Status")!.GetValue(result)!.ToString()!;
-        long Revision(object result) => (long)result.GetType().GetProperty("CurrentRevision")!.GetValue(result)!;
-        var commandId = Guid.Parse("2f56eab6-4e15-4b4f-9e95-1a2fbd5bde01");
-
-        var accepted = Apply(Command(commandId, expectedRevision: 0));
-        var duplicate = Apply(Command(commandId, expectedRevision: 0));
-        var stale = Apply(Command(Guid.Parse("2f56eab6-4e15-4b4f-9e95-1a2fbd5bde02"), expectedRevision: 0));
-        var invalid = Apply(Command(Guid.Parse("2f56eab6-4e15-4b4f-9e95-1a2fbd5bde03"), expectedRevision: 1, commander: 0));
-
-        if (Status(accepted) != "Accepted" || Revision(accepted) != 1 ||
-            Status(duplicate) != "Duplicate" || Revision(duplicate) != 1 ||
-            Status(stale) != "RevisionConflict" || Revision(stale) != 1 ||
-            Status(invalid) != "InvalidCommand" || Revision(invalid) != 1)
+        if (accepted.Status != RaWWarOrderStatus.Accepted || accepted.CurrentRevision != 1 ||
+            accepted.EventSequence != 1 || accepted.EventIdentity != expectedIdentity ||
+            duplicate.Status != RaWWarOrderStatus.Duplicate || duplicate.CurrentRevision != 1 ||
+            conflictingPayload.Status != RaWWarOrderStatus.IdentityConflict || conflictingPayload.CurrentRevision != 1 ||
+            stale.Status != RaWWarOrderStatus.RevisionConflict || stale.CurrentRevision != 1 ||
+            invalid.Status != RaWWarOrderStatus.InvalidCommand || invalid.CurrentRevision != 1)
         {
             throw new InvalidOperationException(
-                "The raWWar world authority did not preserve deterministic command identity, revision checks, and idempotent replay.");
+                "The raWWar order authority did not reuse SimulationEventId V1 identity, idempotent replay, payload-conflict, and revision semantics.");
         }
     }
 
@@ -183,6 +176,12 @@ public static class PortableRepositoryClosureContract
         bool allow) : IConsumerScopedMicroBundleProviderResolver
     {
         public MicroBundleRequesterReference? LastRequester { get; private set; }
+        public IRaWWarWorldCapability WorldAuthority { get; } = new RaWWarWorldAuthority(
+            RuntimeId,
+            RaWWarWorldCapabilityBundle.WorldId,
+            123,
+            "v1",
+            Convert.FromHexString("5257534101002A00000002030405090001"));
 
         public bool TryResolve<TProvider>(
             MicroBundleRequesterReference requester,
@@ -196,7 +195,8 @@ public static class PortableRepositoryClosureContract
                 requester != new MicroBundleRequesterReference(ConsumerBundleId, BundleVersion) ||
                 providerReference != ProviderReference ||
                 !catalog.TryResolve(ProviderBundleId, BundleVersion, out var candidate) ||
-                candidate is not TProvider typedProvider)
+                candidate is null ||
+                WorldAuthority is not TProvider typedProvider)
             {
                 return false;
             }
