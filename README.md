@@ -243,7 +243,7 @@ The creator's descriptions are primary source material. The repository organizes
 
 The old engine-specific project shell has been removed. raWWar is not defined by a particular game engine or display technology. **AnyApp comes first; MyVR and other manifestations follow.**
 
-For implementation claims, distinguish code and tests that exist today from design targets. The current `RaWWarMicroBundle.Load` remains a scaffold and `Arbitrate` returns `false`; the full station-and-rig first-person slice and end-to-end host loading remain future work. Consult [Technical Design](docs/TECHNICAL_DESIGN.md) and [TODO.md](TODO.md) for current evidence and blockers.
+For implementation claims, distinguish code and tests that exist today from design targets. The pinned-source lane now materializes the actual raWWar Experience root and a separate world-authority artifact, gates root loading on consumer-scoped capability authorization, and verifies deterministic mission-order revision checks and duplicate replay. The journal is runtime-local, not durable; Arbitrate still returns false, and AnyApp host activation plus the complete playable world remain future work. The published-package compatibility lane remains separate. Consult [Portable Source Integration](docs/PORTABLE_SOURCE_INTEGRATION.md), [Technical Design](docs/TECHNICAL_DESIGN.md), and [TODO.md](TODO.md) for evidence and blockers.
 
 ## Agent onboarding and sourcebook library
 
