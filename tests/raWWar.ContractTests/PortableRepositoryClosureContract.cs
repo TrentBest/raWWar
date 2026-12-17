@@ -28,14 +28,16 @@ public static class PortableRepositoryClosureContract
     private const string BundleVersion = "1.0.0";
     private const string ProviderId = RaWWarWorldCapabilityBundle.ProviderId;
     private const string ProviderContractVersion = RaWWarWorldCapabilityBundle.ContractVersion;
-    private static readonly byte[] ArtifactBytes = File.ReadAllBytes(typeof(RaWWarMicroBundle).Assembly.Location);
-    private static readonly string ArtifactSha256 = Convert.ToHexString(SHA256.HashData(ArtifactBytes)).ToLowerInvariant();
+    private static readonly byte[] ConsumerArtifactBytes = File.ReadAllBytes(typeof(RaWWarMicroBundle).Assembly.Location);
+    private static readonly byte[] ProviderArtifactBytes = File.ReadAllBytes(typeof(RaWWarWorldCapabilityBundle).Assembly.Location);
+    private static readonly string ConsumerArtifactSha256 = Convert.ToHexString(SHA256.HashData(ConsumerArtifactBytes)).ToLowerInvariant();
+    private static readonly string ProviderArtifactSha256 = Convert.ToHexString(SHA256.HashData(ProviderArtifactBytes)).ToLowerInvariant();
 
     private static readonly PortableMicroBundleReference ConsumerIdentity =
-        new("rawwar/experience", BundleVersion, ArtifactSha256);
+        new("rawwar/experience", BundleVersion, ConsumerArtifactSha256);
 
     private static readonly PortableMicroBundleReference ProviderIdentity =
-        new(RaWWarWorldCapabilityBundle.Ontology, BundleVersion, ArtifactSha256);
+        new(RaWWarWorldCapabilityBundle.Ontology, BundleVersion, ProviderArtifactSha256);
 
     private static readonly MicroBundleProviderReference ProviderReference =
         new(ProviderBundleId, BundleVersion, ProviderId, ProviderContractVersion);
@@ -80,7 +82,8 @@ public static class PortableRepositoryClosureContract
             providerBundle is null ||
             !HasTrueProperty(providerBundle, "Loaded") ||
             resolver.LastRequester != new MicroBundleRequesterReference(ConsumerBundleId, BundleVersion) ||
-            !bindings.Bindings.All(binding => binding.VerifiedSha256 == ArtifactSha256))
+            !bindings.Bindings.Any(binding => binding.VerifiedSha256 == ConsumerArtifactSha256) ||
+            !bindings.Bindings.Any(binding => binding.VerifiedSha256 == ProviderArtifactSha256))
         {
             throw new InvalidOperationException(
                 "The real raWWar Experience assembly did not resolve, bind, authorize, and load its declared world capability.");
@@ -225,7 +228,7 @@ public static class PortableRepositoryClosureContract
                 {
                     ontology,
                     version = BundleVersion,
-                    contentHash = ArtifactSha256,
+                    contentHash = ontology == ConsumerIdentity.Ontology ? ConsumerArtifactSha256 : ProviderArtifactSha256,
                     bundleId = storageId
                 })));
             }
@@ -235,16 +238,19 @@ public static class PortableRepositoryClosureContract
                 var segments = request.Uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
                 var storageId = ulong.Parse(segments[^3], System.Globalization.CultureInfo.InvariantCulture);
                 var version = Uri.UnescapeDataString(segments[^2]);
-                if ((storageId != ConsumerStorageId && storageId != ProviderStorageId) ||
-                    version != BundleVersion || segments[^1] != ArtifactSha256)
+                var digest = storageId == ConsumerStorageId ? ConsumerArtifactSha256 :
+                    storageId == ProviderStorageId ? ProviderArtifactSha256 : null;
+                var bytes = storageId == ConsumerStorageId ? ConsumerArtifactBytes :
+                    storageId == ProviderStorageId ? ProviderArtifactBytes : null;
+                if (digest is null || bytes is null || version != BundleVersion || segments[^1] != digest)
                     return Task.FromResult(NotFound());
 
                 return Task.FromResult(Ok(JsonSerializer.Serialize(new
                 {
                     bundleId = storageId,
                     version,
-                    contentHash = ArtifactSha256,
-                    contentBase64 = Convert.ToBase64String(ArtifactBytes)
+                    contentHash = digest,
+                    contentBase64 = Convert.ToBase64String(bytes)
                 })));
             }
 
