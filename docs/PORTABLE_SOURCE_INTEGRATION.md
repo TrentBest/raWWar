@@ -17,13 +17,15 @@ The source-only contract materializes the actual raWWar production Experience ro
 - The shared raWWar WorldCapability.Contracts assembly carries the typed interface between the Experience and host resolver.
 - The host resolver supplies the executable RaWWarWorldAuthority instance. This is the intended capability boundary: the portable bundle declares the provider; the host resolves the permitted implementation.
 
-The authority deliberately reuses raWWar's existing History V1 contract rather than creating another event identity:
+The authority reuses raWWar's existing History V1 contract rather than creating another event identity:
 
 - SimulationEventId V1 binds world seed, simulation-model version, canonical address bytes, event domain, event ordinal, and domain-defined logical-time key.
-- The mission-order stream uses the domain mission.order-issued and a fixed-width tick key derived from its event ordinal.
-- The order payload has a bounded, versioned RWMO V1 big-endian encoding.
+- The mission-order stream uses the mission.order-issued domain and a fixed-width tick key derived from its event ordinal.
+- The bounded RWMO V1 payload records commander, mission, target, order kind, and expected revision in a canonical big-endian encoding.
 - InMemoryEventHistory supplies idempotent commit and same-identity/different-payload conflict semantics.
 - The host authority enforces expected revision and monotonically increasing event ordinal before accepting an order.
+
+The mission-order replay reducer consumes one already-selected address-scoped History V1 stream. It validates stream identity, contiguous event ordinals, the fixed-width logical-time key, payload version/length/fields, and expected revisions. It produces an immutable snapshot keyed by mission and target, with the latest accepted order for each target. It does not commit events, query storage, infer physical time, or implement checkpoint policy.
 
 The source contract exercises:
 
@@ -36,10 +38,11 @@ The source contract exercises:
 7. Prove the authorized host capability reaches the requesting Experience root during preparation and both production bundles load.
 8. Prove a denied request fails during preparation before either bundle loads.
 9. Verify order acceptance, idempotent duplicate retry, same-identity/different-payload conflict, stale-revision rejection, invalid-command rejection, and the exact SimulationEventId V1 reference identity.
+10. Replay accepted orders into the mission/target snapshot and reject malformed payloads or repeated event identities.
 
-**What this proves:** the actual raWWar root/provider artifacts, shared typed contract, host capability resolver, existing event-history identity/ledger, Repository REST/catalog adapter, digest-pinned managed-assembly materializer, dependency closure/binding path, and consumer-scoped provider composition interoperate against the pinned source graph. The corrected code checkpoint [46acca6642e164f7c384a7156fccfdd611ad0c5d](https://github.com/TrentBest/raWWar/commit/46acca6642e164f7c384a7156fccfdd611ad0c5d) passed source integration [#49983386431](https://github.com/TrentBest/raWWar/actions/runs/49983386431), **613/613 contract checks**, and Build/Contracts [#49983386407](https://github.com/TrentBest/raWWar/actions/runs/49983386407).
+**What this proves:** the actual raWWar root/provider artifacts, shared typed contract, host capability resolver, existing event-history identity/ledger, deterministic mission-order reducer, Repository REST/catalog adapter, digest-pinned managed-assembly materializer, dependency closure/binding path, and consumer-scoped provider composition interoperate against the pinned source graph. The current implementation checkpoint [e1df60a120bcf3fe6c724f4b09777ce4926b3a79](https://github.com/TrentBest/raWWar/commit/e1df60a120bcf3fe6c724f4b09777ce4926b3a79) passed source integration [#49984365695](https://github.com/TrentBest/raWWar/actions/runs/49984365695), **613/613 contract checks**, and Build/Contracts [#49984365784](https://github.com/TrentBest/raWWar/actions/runs/49984365784).
 
-**What it does not prove:** REST is a deterministic test transport, not a live Repository host. InMemoryEventHistory is volatile and runtime-local; durable persistence, restart recovery, multi-host authority, atomic coupling to mission-state reducers, causal prerequisites, and AnyApp host activation are not established. RaWWarMicroBundle.Arbitrate remains a no-op. The complete playable Experience and a running galaxy are not claimed.
+**What it does not prove:** REST is a deterministic test transport, not a live Repository host. InMemoryEventHistory is volatile and runtime-local; durable persistence, restart recovery, multi-host authority, atomic coupling to other mission-state reducers, causal prerequisites, and AnyApp host activation are not established. RaWWarMicroBundle.Arbitrate remains a no-op. The complete playable Experience and a running galaxy are not claimed.
 
 **Trust boundary:** AssemblyMicroBundleArtifactMaterializer loads managed code in-process with Assembly.Load. SHA-256 establishes artifact integrity, not code safety or sandboxing. Use this materializer only with trusted publishers; it is not a safe loader for arbitrary or untrusted uploads.
 
