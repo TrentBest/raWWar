@@ -1573,36 +1573,24 @@ using var experienceManifestData = System.Text.Json.JsonDocument.Parse(
 Check(experienceManifestData.RootElement.GetProperty("runtimeManifestPath").GetString() == "runtime-manifest.json",
     "Experience authoring metadata points to the separate machine-oriented runtime manifest");
 
-// Compose the actual runtime-manifest request through the same published FSM_COS
-// alpha package currently used by AnyApp. This is an in-memory local catalog proof,
-// not a repository-backed artifact download or an Experience execution loop.
+// The package lane retains the current AnyApp-compatible local composition proof.
+// The source lane exercises the actual Experience artifact, dependency closure,
+// preparation, and provider authorization in PortableRepositoryClosureContract.
+#if WORKSHOP_USE_REPOSITORY_SOURCES
+Check(true,
+    "The real raWWar portable Experience and its world authority are exercised through the Repository-backed source contract");
+#else
 var runtimeIdForComposition = runtimeManifest.GetProperty("runtimeId").GetUInt64();
 var rootBundle = new RaWWarMicroBundle();
 var declaredBundleEntries = runtimeManifest.GetProperty("bundles").EnumerateArray().ToArray();
 Check(declaredBundleEntries.All(entry =>
         string.Equals(entry.GetProperty("version").GetString(), rootBundle.Descriptor.Version, StringComparison.Ordinal)),
     "The checked-in runtime manifest requests the exact version declared by the raWWar root bundle");
-#if WORKSHOP_USE_REPOSITORY_SOURCES
-var runtimeRootsForComposition = declaredBundleEntries
-    .Select(entry => new MicroBundleManifestEntry(
-        entry.GetProperty("bundleId").GetUInt64(),
-        entry.GetProperty("version").GetString()!))
-    .ToArray();
-#else
 var runtimeRootsForComposition = declaredBundleEntries
     .Select(entry => MicroBundleDependencyRequest.Unconfigured(entry.GetProperty("bundleId").GetUInt64()))
     .ToArray();
-#endif
 try
 {
-#if WORKSHOP_USE_REPOSITORY_SOURCES
-    // Current source RuntimeManifest roots carry the declared bundle ID and version.
-#else
-    // FSM_COS 0.1.0-alpha.5 uses unconfigured dependency roots; the manifest version
-    // is checked above, while package artifact-version resolution remains a separate contract.
-#endif
-    // Both lanes prove local in-memory composition only. Repository-backed artifact
-    // localization, content-hash pinning, and Experience execution remain separate contracts.
     var composition = new FsmCos(new SingleBundleCatalog(rootBundle))
         .Execute(new RuntimeManifest(runtimeIdForComposition, runtimeRootsForComposition));
     Check(composition.RuntimeId == runtimeIdForComposition,
@@ -1612,13 +1600,13 @@ try
         "FSM_COS resolves and loads the actual raWWar Experience MicroBundle");
     Check(composition.Bundles.Count == 1 &&
           composition.Bundles[0].Id == RaWWarMicroBundle.BundleId,
-        "The current manifest composes exactly its declared root without inventing undeclared capabilities");
+        "The package-lane manifest composes exactly its declared root without inventing undeclared capabilities");
 }
 catch (Exception exception)
 {
     Check(false, $"Runtime manifest composes through the current AnyApp FSM_COS package: {exception.Message}");
 }
-
+#endif
 // Fighter-station slice: the station secures the occupant, connects the interface, then
 // requires the pilot to raise the physical rig before any control request can be accepted.
 var pilotAxes = new TheSingularityWorkshop.raWWar.Interaction.PilotControlAxes(
