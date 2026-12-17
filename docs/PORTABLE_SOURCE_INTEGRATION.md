@@ -10,25 +10,29 @@
 
 ## Latest repository-backed closure evidence
 
-The source-only test `PortableRepositoryClosureContract` now uses the actual `RestMicroBundleRepository`, `RestPortableMicroBundleCatalog`, and `AssemblyMicroBundleArtifactMaterializer`. It supplies two separate managed test assemblies: a portable raWWar root fixture and its typed provider fixture. A deterministic fake REST transport serves their exact bytes and content-addressed identities; it does not replace the materializer.
+The source-only contract now materializes the actual raWWar production artifacts:
+
+- The raWWar Experience root declares its pinned world-authority dependency and requires successful consumer-scoped preparation before Load.
+- The separate raWWar WorldCapability assembly contains the world-authority MicroBundle.
+- A shared raWWar WorldCapability.Contracts assembly carries the typed contract used by the root, provider, and host resolver. It is a normal assembly dependency, not a third portable MicroBundle.
 
 The contract exercises:
 
-1. Resolve each portable identity through the Repository REST adapter.
-2. Retrieve each immutable assembly artifact and verify exact SHA-256 and version pins.
-3. Load the managed assembly bytes through the production `AssemblyMicroBundleArtifactMaterializer`.
-4. Discover the exact public parameterless portable MicroBundle matching each ontology and version.
-5. Preload the transitive dependency closure and validate the portable-to-Domain dependency projection.
-6. Bind portable identities to platform-local slots and Domain IDs.
-7. Invoke `FsmCos.ExecutePortableWithConsumerScopedProviderResolver`.
-8. Prove the authorized typed provider is available to the requesting root during preparation and both bundles load.
-9. Prove a denied request fails during preparation before either bundle loads.
+1. Resolve both portable identities through the Repository REST adapter.
+2. Retrieve separate immutable root/provider assembly artifacts and verify exact SHA-256 and version pins.
+3. Materialize both with the production AssemblyMicroBundleArtifactMaterializer.
+4. Preload the transitive dependency closure and validate portable-to-Domain dependency projection.
+5. Bind both portable identities to platform-local slots and Domain IDs.
+6. Invoke FsmCos.ExecutePortableWithConsumerScopedProviderResolver.
+7. Prove the authorized provider reaches the requesting Experience root during preparation and both production bundles load.
+8. Prove a denied request fails during preparation before either bundle loads.
+9. Exercise the actual world-authority command transition: accepted order, idempotent duplicate, stale-revision conflict, and invalid command.
 
-**What this proves:** the real Repository REST/catalog adapter, digest-pinned managed-assembly materializer, transitive closure/binding path, and consumer-scoped provider composition interoperate in the pinned source graph. The exact source job completed with 616/616 raWWar contract checks passing.
+**What this proves:** the actual raWWar root/provider artifacts, shared typed contract, Repository REST/catalog adapter, digest-pinned managed-assembly materializer, dependency closure/binding path, and consumer-scoped provider composition interoperate against the pinned source graph. The exact source integration run [#49981805974](https://github.com/TrentBest/raWWar/actions/runs/49981805974) passed **613/613 contract checks**. The package/build workflow [#49981805844](https://github.com/TrentBest/raWWar/actions/runs/49981805844) also passed its solution build, local package-content checks, executable contracts, event-frame reference verification, and usage examples.
 
-**What it does not prove:** this is still a deterministic test transport and two dedicated test fixture assemblies, not a live Repository host or the actual raWWar Experience artifact. It does not establish AnyApp host activation, a running game world, or authoritative world advancement. `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns false.
+**What it does not prove:** REST is a deterministic test transport, not a live Repository host. The world-order journal is in-memory and runtime-local; durable persistence, replay after restart, multi-host authority, mission-state consequences, and AnyApp host activation are not established. RaWWarMicroBundle.Arbitrate remains a no-op. The complete playable Experience and a running galaxy are not claimed.
 
-**Trust boundary:** `AssemblyMicroBundleArtifactMaterializer` loads managed code in-process with `Assembly.Load`. SHA-256 establishes artifact integrity, not code safety or sandboxing. This materializer must only be used with trusted publishers; it is not a safe loader for arbitrary or untrusted uploads.
+**Trust boundary:** AssemblyMicroBundleArtifactMaterializer loads managed code in-process with Assembly.Load. SHA-256 establishes artifact integrity, not code safety or sandboxing. Use this materializer only with trusted publishers; it is not a safe loader for arbitrary or untrusted uploads.
 
 ## Why there are two build lanes
 
@@ -81,4 +85,4 @@ The source-integration lane does not change Pages. Retain StoryBuilder destinati
 
 The existing StoryBuilder handoff is tracked in [issue #21](https://github.com/TrentBest/StoryBuilder/issues/21). The browser 3D backend gap remains tracked in [Visualize issue #62](https://github.com/TrentBest/TheSingularityWorkshop.Visualize/issues/62); raWWar must not implement a competing renderer or move Physics/host responsibilities into Visualize.
 
-The latest confirmed public Pages deployment remains [run #49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), source `71f7fedbaa7978d63145e2f8d0a22b4c0b971e73`. This source-integration work has not been deployed. The hangar and Shuttle 07 cabin remain CSS presentation prototypes, not navigable 3D interiors.
+The latest confirmed public Pages deployment remains [run #49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), source `71f7fedbaa7978d63145e2f8d0a22b4c0b971e73`. This portable-source and world-authority work has not been deployed. The hangar and Shuttle 07 cabin remain CSS presentation prototypes, not navigable 3D interiors.
