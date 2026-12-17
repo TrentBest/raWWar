@@ -1,7 +1,6 @@
 #if WORKSHOP_USE_REPOSITORY_SOURCES
+using System.Reflection;
 using System.Security.Cryptography;
-using TheSingularityWorkshop.raWWar.PortableRootFixture;
-using TheSingularityWorkshop.raWWar.PortableProviderFixture;
 using System.Text.Json;
 using TheSingularityWorkshop.FSM_COS;
 using TheSingularityWorkshop.FSM_REST;
@@ -9,35 +8,34 @@ using TheSingularityWorkshop.MicroBundleDomain;
 using TheSingularityWorkshop.MicroBundleRepository.Core;
 using TheSingularityWorkshop.MicroBundleRepository.FSM_COS;
 using TheSingularityWorkshop.MicroBundleRepository.Rest;
+using TheSingularityWorkshop.raWWar;
 
 namespace TheSingularityWorkshop.raWWar.ContractTests;
 
 /// <summary>
-/// Exercises Repository REST resolution, digest-pinned transitive closure materialization,
-/// platform binding publication, and consumer-scoped provider authorization together.
-/// Uses the Repository integration's real AssemblyMicroBundleArtifactMaterializer with
-/// separate managed root/provider fixture assemblies. This is not a live Repository-host test.
+/// Exercises the real raWWar Experience assembly through Repository REST identity
+/// resolution, digest-pinned closure materialization, platform bindings, and
+/// consumer-scoped provider authorization. REST is deterministic test transport;
+/// the managed artifact materializer and raWWar bundles are production code.
 /// </summary>
 public static class PortableRepositoryClosureContract
 {
-    private const ulong RuntimeId = 77_002;
-    private const ulong ConsumerBundleId = 3_401;
-    private const ulong ProviderBundleId = 3_411;
+    private const ulong RuntimeId = RaWWarMicroBundle.RuntimeId;
+    private const ulong ConsumerBundleId = RaWWarMicroBundle.BundleId;
+    private const ulong ProviderBundleId = RaWWarWorldCapabilityBundle.BundleId;
     private const ulong ConsumerStorageId = 7_401;
     private const ulong ProviderStorageId = 7_411;
     private const string BundleVersion = "1.0.0";
-    private const string ProviderId = "rawwar.world-capability";
-    private const string ProviderContractVersion = "1.0.0";
-    private static readonly byte[] ConsumerArtifactBytes = File.ReadAllBytes(typeof(RaWWarPortableRootBundle).Assembly.Location);
-    private static readonly byte[] ProviderArtifactBytes = File.ReadAllBytes(typeof(RaWWarPortableProviderBundle).Assembly.Location);
-    private static readonly string ConsumerArtifactSha256 = Convert.ToHexString(SHA256.HashData(ConsumerArtifactBytes)).ToLowerInvariant();
-    private static readonly string ProviderArtifactSha256 = Convert.ToHexString(SHA256.HashData(ProviderArtifactBytes)).ToLowerInvariant();
+    private const string ProviderId = RaWWarWorldCapabilityBundle.ProviderId;
+    private const string ProviderContractVersion = RaWWarWorldCapabilityBundle.ContractVersion;
+    private static readonly byte[] ArtifactBytes = File.ReadAllBytes(typeof(RaWWarMicroBundle).Assembly.Location);
+    private static readonly string ArtifactSha256 = Convert.ToHexString(SHA256.HashData(ArtifactBytes)).ToLowerInvariant();
 
     private static readonly PortableMicroBundleReference ConsumerIdentity =
-        new("rawwar/portable-repository-contract-root", BundleVersion, ConsumerArtifactSha256);
+        new("rawwar/experience", BundleVersion, ArtifactSha256);
 
     private static readonly PortableMicroBundleReference ProviderIdentity =
-        new("workshop/portable-repository-contract-provider", BundleVersion, ProviderArtifactSha256);
+        new(RaWWarWorldCapabilityBundle.Ontology, BundleVersion, ArtifactSha256);
 
     private static readonly MicroBundleProviderReference ProviderReference =
         new(ProviderBundleId, BundleVersion, ProviderId, ProviderContractVersion);
@@ -45,11 +43,11 @@ public static class PortableRepositoryClosureContract
     [System.Runtime.CompilerServices.ModuleInitializer]
     internal static void Verify()
     {
-        VerifyAuthorizedClosure();
+        VerifyAuthorizedClosureAndWorldTransition();
         VerifyDeniedClosureDoesNotLoadBundles();
     }
 
-    private static void VerifyAuthorizedClosure()
+    private static void VerifyAuthorizedClosureAndWorldTransition()
     {
         var transport = new ArtifactTransport();
         var repository = new RestMicroBundleRepository(new Uri("https://rawwar-contract.example/"), transport);
@@ -60,7 +58,7 @@ public static class PortableRepositoryClosureContract
             new PlatformMicroBundleSlotIndex(slotStore));
 
         var bindings = catalog.PreloadClosureAsync([ConsumerIdentity]).GetAwaiter().GetResult();
-        var resolver = new ScopedProviderResolver(allow: true);
+        var resolver = new ScopedProviderResolver(catalog, allow: true);
         var assembly = new FsmCos(catalog).ExecutePortableWithConsumerScopedProviderResolver(
             new PortableRuntimeManifest(RuntimeId, [ConsumerIdentity]),
             bindings,
@@ -82,10 +80,55 @@ public static class PortableRepositoryClosureContract
             providerBundle is null ||
             !HasTrueProperty(providerBundle, "Loaded") ||
             resolver.LastRequester != new MicroBundleRequesterReference(ConsumerBundleId, BundleVersion) ||
-            !bindings.Bindings.All(binding => binding.VerifiedSha256 == ConsumerArtifactSha256 || binding.VerifiedSha256 == ProviderArtifactSha256))
+            !bindings.Bindings.All(binding => binding.VerifiedSha256 == ArtifactSha256))
         {
             throw new InvalidOperationException(
-                "Repository-backed portable closure did not resolve, bind, authorize, and load the exact raWWar capability fixture.");
+                "The real raWWar Experience assembly did not resolve, bind, authorize, and load its declared world capability.");
+        }
+
+        VerifyDeterministicOrderJournal(providerBundle);
+    }
+
+    private static void VerifyDeterministicOrderJournal(IMicroBundle providerBundle)
+    {
+        var providerType = providerBundle.GetType();
+        var assembly = providerType.Assembly;
+        var commandType = assembly.GetType("TheSingularityWorkshop.raWWar.RaWWarOrderCommand", throwOnError: true)!;
+        var kindType = assembly.GetType("TheSingularityWorkshop.raWWar.RaWWarOrderKind", throwOnError: true)!;
+        var method = providerType.GetMethod("IssueOrder", BindingFlags.Instance | BindingFlags.Public)
+            ?? throw new InvalidOperationException("The world capability did not expose its order transition.");
+
+        object Command(Guid id, long expectedRevision, ulong commander = 42) =>
+            Activator.CreateInstance(
+                commandType,
+                id,
+                commander,
+                9_001UL,
+                777UL,
+                Enum.Parse(kindType, "Advance"),
+                expectedRevision)
+            ?? throw new InvalidOperationException("Could not construct a deterministic world-order command.");
+
+        object Apply(object command) =>
+            method.Invoke(providerBundle, [command])
+            ?? throw new InvalidOperationException("The world capability returned no order result.");
+
+        string Status(object result) => result.GetType().GetProperty("Status")!.GetValue(result)!.ToString()!;
+        long Revision(object result) => (long)result.GetType().GetProperty("CurrentRevision")!.GetValue(result)!;
+        var commandId = Guid.Parse("2f56eab6-4e15-4b4f-9e95-1a2fbd5bde01");
+
+        var accepted = Apply(Command(commandId, expectedRevision: 0));
+        var duplicate = Apply(Command(commandId, expectedRevision: 0));
+        var stale = Apply(Command(Guid.Parse("2f56eab6-4e15-4b4f-9e95-1a2fbd5bde02"), expectedRevision: 0));
+        var invalid = Apply(Command(Guid.Parse("2f56eab6-4e15-4b4f-9e95-1a2fbd5bde03"), expectedRevision: 1, commander: 0));
+
+        if (Status(accepted) != "Accepted" || Revision(accepted) != 1 ||
+            Status(duplicate) != "Duplicate" || Revision(duplicate) != 1 ||
+            Status(stale) != "RevisionConflict" || Revision(stale) != 1 ||
+            Status(invalid) != "InvalidCommand" || Revision(invalid) != 1)
+        {
+            throw new InvalidOperationException(
+                "The raWWar world authority did not preserve deterministic command identity, revision checks, and idempotent replay.");
         }
     }
 
@@ -99,7 +142,7 @@ public static class PortableRepositoryClosureContract
             new PlatformMicroBundleSlotIndex(new InMemorySlotStore()));
 
         var bindings = catalog.PreloadClosureAsync([ConsumerIdentity]).GetAwaiter().GetResult();
-        var resolver = new ScopedProviderResolver(allow: false);
+        var resolver = new ScopedProviderResolver(catalog, allow: false);
         var rejected = false;
 
         try
@@ -125,17 +168,18 @@ public static class PortableRepositoryClosureContract
             resolver.LastRequester != new MicroBundleRequesterReference(ConsumerBundleId, BundleVersion))
         {
             throw new InvalidOperationException(
-                "A denied Repository-backed consumer capability request was not rejected before either bundle loaded.");
+                "A denied raWWar world-capability request was not rejected before either production bundle loaded.");
         }
     }
 
     private static bool HasTrueProperty(IMicroBundle bundle, string propertyName) =>
         bundle.GetType().GetProperty(propertyName)?.GetValue(bundle) is true;
 
-    private sealed class ScopedProviderResolver(bool allow) : IConsumerScopedMicroBundleProviderResolver
+    private sealed class ScopedProviderResolver(
+        RestPortableMicroBundleCatalog catalog,
+        bool allow) : IConsumerScopedMicroBundleProviderResolver
     {
         public MicroBundleRequesterReference? LastRequester { get; private set; }
-        private RaWWarContractProvider ProviderInstance { get; } = new();
 
         public bool TryResolve<TProvider>(
             MicroBundleRequesterReference requester,
@@ -148,7 +192,8 @@ public static class PortableRepositoryClosureContract
             if (!allow ||
                 requester != new MicroBundleRequesterReference(ConsumerBundleId, BundleVersion) ||
                 providerReference != ProviderReference ||
-                ProviderInstance is not TProvider typedProvider)
+                !catalog.TryResolve(ProviderBundleId, BundleVersion, out var candidate) ||
+                candidate is not TProvider typedProvider)
             {
                 return false;
             }
@@ -173,16 +218,14 @@ public static class PortableRepositoryClosureContract
                 var ontology = query["ontology"];
                 var storageId = ontology == ConsumerIdentity.Ontology ? ConsumerStorageId :
                     ontology == ProviderIdentity.Ontology ? ProviderStorageId : 0UL;
-                var digest = ontology == ConsumerIdentity.Ontology ? ConsumerArtifactSha256 :
-                    ontology == ProviderIdentity.Ontology ? ProviderArtifactSha256 : null;
-                if (storageId == 0 || digest is null)
+                if (storageId == 0)
                     return Task.FromResult(NotFound());
 
                 return Task.FromResult(Ok(JsonSerializer.Serialize(new
                 {
                     ontology,
                     version = BundleVersion,
-                    contentHash = digest,
+                    contentHash = ArtifactSha256,
                     bundleId = storageId
                 })));
             }
@@ -192,19 +235,16 @@ public static class PortableRepositoryClosureContract
                 var segments = request.Uri.AbsolutePath.Split('/', StringSplitOptions.RemoveEmptyEntries);
                 var storageId = ulong.Parse(segments[^3], System.Globalization.CultureInfo.InvariantCulture);
                 var version = Uri.UnescapeDataString(segments[^2]);
-                var digest = storageId == ConsumerStorageId ? ConsumerArtifactSha256 :
-                    storageId == ProviderStorageId ? ProviderArtifactSha256 : null;
-                var bytes = storageId == ConsumerStorageId ? ConsumerArtifactBytes :
-                    storageId == ProviderStorageId ? ProviderArtifactBytes : null;
-                if (digest is null || bytes is null || version != BundleVersion || segments[^1] != digest)
+                if ((storageId != ConsumerStorageId && storageId != ProviderStorageId) ||
+                    version != BundleVersion || segments[^1] != ArtifactSha256)
                     return Task.FromResult(NotFound());
 
                 return Task.FromResult(Ok(JsonSerializer.Serialize(new
                 {
                     bundleId = storageId,
                     version,
-                    contentHash = digest,
-                    contentBase64 = Convert.ToBase64String(bytes)
+                    contentHash = ArtifactSha256,
+                    contentBase64 = Convert.ToBase64String(ArtifactBytes)
                 })));
             }
 
