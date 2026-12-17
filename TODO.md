@@ -728,3 +728,16 @@ Start by reading this file, then inspect the actual current GitHub state (branch
 - Evidence scope is deliberately narrow: clean process restart, injected pre-flush exception/reopen, and same-process concurrent commits are tested. These do not simulate an OS crash or power loss and do not establish multi-process/multi-host authority or atomic world-state transactions.
 - Remaining domain work: causal prerequisite policy, general authoritative reducers, durable/general checkpoint persistence, checkpoint migration, and replay-equivalence beyond the resource-balance example. Candidate frame format/provider approval remains open.
 - Latest exact documentation-head build passed at [#49433807203](https://github.com/TrentBest/raWWar/actions/runs/49433807203) for `aaf4e3bbb1f1973e3cab19b96943d1da2d5070d9`. The subsequent documentation commits are being validated independently; no release, deployment, merge, master mutation, trust-pin change, or branch deletion was performed.
+
+
+## Actual raWWar portable Experience and world authority — 2026-12-17
+
+- The source-only lane now uses the actual raWWar production Experience root assembly and a separate production world-authority MicroBundle assembly. A shared raWWar world-capability contracts assembly carries the typed API and is not itself a portable bundle.
+- The Experience root declares the world authority as a pinned MicroBundle dependency, declares the portable dependency with the provider artifact SHA-256, and requires consumer-scoped provider authorization during Prepare before Load.
+- The world authority implements a bounded deterministic mission-order transition: command identity, commander/mission/target identity, order kind, expected revision, accepted sequence, duplicate replay, stale-revision conflict, and invalid-command rejection.
+- The actual artifacts pass through the production AssemblyMicroBundleArtifactMaterializer, Repository REST/catalog closure, platform slot binding, and FsmCos.ExecutePortableWithConsumerScopedProviderResolver. The denied path proves neither bundle loads.
+- Exact source integration [#49981805974](https://github.com/TrentBest/raWWar/actions/runs/49981805974) passed 613/613 checks. Build/Contracts [#49981805844](https://github.com/TrentBest/raWWar/actions/runs/49981805844) passed.
+- Scope boundary: REST is deterministic test transport, not a live Repository host. The order journal is in-memory/runtime-local, not durable; multi-host authority, mission-state consequences, and AnyApp host activation remain open. RaWWarMicroBundle.Arbitrate remains false. Do not claim a playable galaxy or deployed Pages update.
+- The previous dedicated test-fixture assemblies have been removed after the production artifacts replaced them. The package compatibility lane remains on its existing published dependency baseline; no NuGet package was published.
+- StoryBuilder handoff remains open for canonical place, logical scene/revision, ordered beats, exact authored-scene-beat manifest snapshot bytes/digest/retrieval revision, and visitor return route. Retain rawwar-starbase-01; no narrative IDs are invented.
+- Governance remains owner-gated: no NuGet release, master update, branch deletion/merge, trust-pin change, or Pages deployment. CiAi exact-workflow approval and Sith's five-branch inventory remain separate blockers.
