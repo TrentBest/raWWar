@@ -38,16 +38,21 @@ public sealed partial class RaWWarMicroBundle : IPortableMicroBundle, IMicroBund
             RaWWarWorldCapabilityBundle.ProviderId,
             RaWWarWorldCapabilityBundle.ContractVersion);
 
-        if (context is not IConsumerScopedMicroBundlePreparationContext scoped ||
-            scoped.Requester != new MicroBundleRequesterReference(BundleId, Descriptor.Version) ||
-            !context.TryGetProvider(providerReference, out IRaWWarWorldCapability? world) ||
-            world is null ||
-            world.RuntimeId != RuntimeId ||
-            world.WorldId != RaWWarWorldCapabilityBundle.WorldId)
-        {
-            throw new InvalidOperationException(
-                "The raWWar Experience requires an authorized world capability for its exact runtime and world identity.");
-        }
+        if (context is not IConsumerScopedMicroBundlePreparationContext scoped)
+            throw new InvalidOperationException($"The raWWar preparation context is not consumer-scoped ({context.GetType().FullName}).");
+
+        var expectedRequester = new MicroBundleRequesterReference(BundleId, Descriptor.Version);
+        if (scoped.Requester != expectedRequester)
+            throw new InvalidOperationException($"The raWWar provider requester was {scoped.Requester}; expected {expectedRequester}.");
+
+        if (!context.TryGetProvider(providerReference, out IRaWWarWorldCapability? world) || world is null)
+            throw new InvalidOperationException($"The raWWar world provider was not authorized or could not be resolved: {providerReference}.");
+
+        if (world.RuntimeId != RuntimeId)
+            throw new InvalidOperationException($"The raWWar world provider runtime was {world.RuntimeId}; expected {RuntimeId}.");
+
+        if (world.WorldId != RaWWarWorldCapabilityBundle.WorldId)
+            throw new InvalidOperationException($"The raWWar world provider identity was {world.WorldId}; expected {RaWWarWorldCapabilityBundle.WorldId}.");
 
         World = world;
         ProviderPrepared = true;
