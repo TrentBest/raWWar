@@ -36,6 +36,7 @@
   <ItemGroup Condition="'$(WorkshopUseRepositorySources)' == 'true'">
     <ProjectReference Include="$(WorkshopSourceRoot)/TheSingularityWorkshop.MicroBundleDomain/TheSingularityWorkshop.MicroBundleDomain.csproj" />
     <ProjectReference Include="../raWWar.WorldCapability/raWWar.WorldCapability.csproj" />
+    <ProjectReference Include="../raWWar.WorldCapability.Contracts/raWWar.WorldCapability.Contracts.csproj" />
   </ItemGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="raWWar.ContractTests" />
