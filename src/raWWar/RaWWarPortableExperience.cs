@@ -138,12 +138,14 @@ public sealed class RaWWarWorldCapabilityBundle : IPortableMicroBundle, IRaWWarW
     ulong IRaWWarWorldCapability.WorldId => WorldId;
     long IRaWWarWorldCapability.Revision => Revision;
     public long Revision { get; private set; }
+    public bool Loaded { get; private set; }
 
     public void Load(IMicroBundleLoadContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
         if (context.RuntimeId != RaWWarMicroBundle.RuntimeId)
             throw new InvalidOperationException("The world authority received an unexpected runtime identity.");
+        Loaded = true;
     }
 
     public RaWWarOrderResult IssueOrder(RaWWarOrderCommand command)
