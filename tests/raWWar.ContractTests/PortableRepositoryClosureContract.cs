@@ -108,6 +108,8 @@ public static class PortableRepositoryClosureContract
             new RaWWarOrderCommand(42, 9_001, 778, RaWWarOrderKind.Hold, 2, 0));
         var invalid = worldAuthority.IssueOrder(
             new RaWWarOrderCommand(0, 9_001, 779, RaWWarOrderKind.Hold, 2, 1));
+        var acceptedSecond = worldAuthority.IssueOrder(
+            new RaWWarOrderCommand(42, 9_001, 777, RaWWarOrderKind.Withdraw, 2, 1));
         var expectedIdentity = SimulationEventId.Create(
             123,
             "v1",
@@ -115,16 +117,25 @@ public static class PortableRepositoryClosureContract
             RaWWarWorldAuthority.EventDomain,
             1,
             "tick:00000000000000000001").Value;
+        var authority = worldAuthority as RaWWarWorldAuthority
+            ?? throw new InvalidOperationException("The host resolver did not supply the raWWar authority implementation.");
+        var replay = authority.ReplayOrders();
 
         if (accepted.Status != RaWWarOrderStatus.Accepted || accepted.CurrentRevision != 1 ||
             accepted.EventSequence != 1 || accepted.EventIdentity != expectedIdentity ||
             duplicate.Status != RaWWarOrderStatus.Duplicate || duplicate.CurrentRevision != 1 ||
             conflictingPayload.Status != RaWWarOrderStatus.IdentityConflict || conflictingPayload.CurrentRevision != 1 ||
             stale.Status != RaWWarOrderStatus.RevisionConflict || stale.CurrentRevision != 1 ||
-            invalid.Status != RaWWarOrderStatus.InvalidCommand || invalid.CurrentRevision != 1)
+            invalid.Status != RaWWarOrderStatus.InvalidCommand || invalid.CurrentRevision != 1 ||
+            acceptedSecond.Status != RaWWarOrderStatus.Accepted || acceptedSecond.CurrentRevision != 2 ||
+            replay.Revision != 2 ||
+            !replay.Orders.TryGetValue(new RaWWarMissionTarget(9_001, 777), out var currentOrder) ||
+            currentOrder.Kind != RaWWarOrderKind.Withdraw ||
+            currentOrder.EventSequence != 2 ||
+            currentOrder.CommanderId != 42)
         {
             throw new InvalidOperationException(
-                "The raWWar order authority did not reuse SimulationEventId V1 identity, idempotent replay, payload-conflict, and revision semantics.");
+                "The raWWar mission-order authority/reducer did not preserve History V1 identity, conflict semantics, and deterministic target-order replay.");
         }
     }
 
