@@ -1,6 +1,6 @@
 # Current continuation checkpoint — 2026-12-17 (repository-backed provider closure exercised)
 
-- **Current development head:** `ee4110e99b884541538c1b97c0c0598ea0ffb1fc`.
+- **Implementation checkpoint:** `ee4110e99b884541538c1b97c0c0598ea0ffb1fc` (the exact SHA on which the build/contracts and pinned source-integration passes below were obtained). The documentation refresh is now at `b683633f7f06bce166775c38089c80f28b86b0c4`; its own exact-head Build/CiAi/Sith/source-integration runs are queued/pending and must be checked before treating the documentation head as validated.
 - **PASS — exact-head build/contracts:** [#49964828821](https://github.com/TrentBest/raWWar/actions/runs/49964828821).
 - **PASS — pinned Repository → FSM_COS source integration:** [#49964828990](https://github.com/TrentBest/raWWar/actions/runs/49964828990). All six upstream repositories were checked out at immutable pinned SHAs, each SHA was verified, and the source-only contract harness passed.
 - **New executable coverage:** `PortableRepositoryClosureContract` drives the actual `RestMicroBundleRepository` / `RestPortableMicroBundleCatalog` adapter through REST identity and artifact retrieval, exact-byte/SHA-256/revision validation, transitive closure, platform-slot binding, and `ExecutePortableWithConsumerScopedProviderResolver`. It proves an authorized typed provider can prepare/load and a denied request fails before either bundle loads.
