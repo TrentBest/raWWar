@@ -117,7 +117,6 @@ public sealed record RaWWarOrderResult(
 public sealed class RaWWarWorldCapabilityBundle : IPortableMicroBundle, IRaWWarWorldCapability
 {
     public const ulong BundleId = 3302;
-    public const ulong RuntimeId = RaWWarMicroBundle.RuntimeId;
     public const ulong WorldId = 330_100;
     public const string Version = "1.0.0";
     public const string Ontology = "rawwar/world-capability";
@@ -135,16 +134,16 @@ public sealed class RaWWarWorldCapabilityBundle : IPortableMicroBundle, IRaWWarW
     public IReadOnlyList<MicroBundleDependencyRequest> Dependencies => [];
     public PortableMicroBundleReference PortableIdentity { get; } = new(Ontology, Version);
     public IReadOnlyList<PortableMicroBundleDependency> PortableDependencies => [];
-    public ulong RuntimeId { get; private set; }
-    public ulong WorldId => RaWWarWorldCapabilityBundle.WorldId;
+    ulong IRaWWarWorldCapability.RuntimeId => RaWWarMicroBundle.RuntimeId;
+    ulong IRaWWarWorldCapability.WorldId => WorldId;
+    long IRaWWarWorldCapability.Revision => Revision;
     public long Revision { get; private set; }
 
     public void Load(IMicroBundleLoadContext context)
     {
         ArgumentNullException.ThrowIfNull(context);
-        if (context.RuntimeId != RuntimeId)
+        if (context.RuntimeId != RaWWarMicroBundle.RuntimeId)
             throw new InvalidOperationException("The world authority received an unexpected runtime identity.");
-        RuntimeId = context.RuntimeId;
     }
 
     public RaWWarOrderResult IssueOrder(RaWWarOrderCommand command)
