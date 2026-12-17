@@ -1,9 +1,8 @@
 namespace TheSingularityWorkshop.raWWar;
 
 /// <summary>
-/// Typed boundary between the Experience root and its authoritative world state.
-/// This contract is raWWar-owned; generic runtime and physics services remain owned
-/// by their respective Workshop domains.
+/// Typed boundary between the Experience root and the host-resolved authoritative
+/// world service. Event identity and payload conflict semantics use raWWar History V1.
 /// </summary>
 public interface IRaWWarWorldCapability
 {
@@ -13,13 +12,16 @@ public interface IRaWWarWorldCapability
     RaWWarOrderResult IssueOrder(RaWWarOrderCommand command);
 }
 
-/// <summary>A deterministic command submitted to the raWWar world authority.</summary>
+/// <summary>
+/// A mission-order command. Event identity is derived by the authority from its configured
+/// world seed/model/address plus EventOrdinal and the domain-defined logical-time key.
+/// </summary>
 public readonly record struct RaWWarOrderCommand(
-    Guid CommandId,
     ulong CommanderId,
     ulong MissionId,
     ulong TargetId,
     RaWWarOrderKind Kind,
+    ulong EventOrdinal,
     long ExpectedRevision);
 
 public enum RaWWarOrderKind
@@ -34,16 +36,17 @@ public enum RaWWarOrderStatus
 {
     Accepted,
     Duplicate,
+    IdentityConflict,
     RevisionConflict,
     InvalidCommand
 }
 
 /// <summary>
-/// A journal result. Sequence and command identity are stable; no wall-clock value
-/// is introduced into the deterministic domain transition.
+/// Result of applying an order to the in-memory authoritative event history.
+/// EventIdentity is the existing SimulationEventId V1 SHA-256 identity.
 /// </summary>
 public sealed record RaWWarOrderResult(
     RaWWarOrderStatus Status,
     long CurrentRevision,
     long? EventSequence,
-    Guid CommandId);
+    string? EventIdentity);
