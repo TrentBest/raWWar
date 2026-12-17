@@ -95,7 +95,7 @@ public static class PortableRepositoryClosureContract
     private static void VerifyDeterministicOrderJournal(IMicroBundle providerBundle)
     {
         var providerType = providerBundle.GetType();
-        var assembly = providerType.Assembly;
+        var assembly = typeof(RaWWarOrderCommand).Assembly;
         var commandType = assembly.GetType("TheSingularityWorkshop.raWWar.RaWWarOrderCommand", throwOnError: true)!;
         var kindType = assembly.GetType("TheSingularityWorkshop.raWWar.RaWWarOrderKind", throwOnError: true)!;
         var method = providerType.GetMethod("IssueOrder", BindingFlags.Instance | BindingFlags.Public)
