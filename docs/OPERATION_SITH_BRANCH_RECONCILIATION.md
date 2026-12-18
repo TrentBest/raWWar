@@ -13,7 +13,7 @@ This document is a live reconciliation ledger, not a historical assertion that b
 | `development` | Active source | Current implementation and documentation | Retain |
 | `master` | Published branch | Protected publication history | Retain; do not mutate |
 | `adp/rawwar-diagnostic-evidence-bridge` | 41 ahead / 617 behind; diverged | `.github/workflows/build.yml`, `.github/workflows/ciai-evidence.yml` | Retain pending workflow-contract review |
-| `adp/rawwar-trusted-build-evidence` | 8 ahead / 708 behind; diverged | Build workflow, TRX writer, TRX writer checks, contract harness | Retain pending adoption/supersession review |
+| `adp/rawwar-trusted-build-evidence` | 8 ahead / 708 behind; diverged | TRX writer/check files are byte-identical to development; Program behavior is adopted; branch build workflow is older .NET 8 | **Safe to delete candidate**; owner review required, no deletion performed |
 | `integration/autonomous-development-pipeline` | 104 ahead / 1007 behind; diverged | Broad historical integration including CiAi repository contract, Pages workflow, site, domain source, docs, tests, and evidence tooling | Retain pending file-by-file reconciliation; do not merge wholesale |
 
 The three noncanonical refs are all divergent. Their ahead counts represent unique commits, not proof that those commits should be merged. Their behind counts show that they are substantially out of date relative to current development. The trusted-build branch's unique functional changes are now confirmed present in development; the diagnostic bridge still contains unadopted dispatch-marker/actionable-failure workflow behavior, and the broad integration branch still needs full file-by-file reconciliation.
@@ -38,6 +38,12 @@ For each noncanonical ref:
 3. For adopted work, record the exact destination commit or PR and its validation evidence.
 4. For obsolete work, record why it is superseded and the evidence supporting that conclusion.
 5. Only then report the exact branch as **safe to delete** and notify the owner.
+
+## Current branch dispositions
+
+- **Safe-to-delete candidate:** `adp/rawwar-trusted-build-evidence`. Its TRX writer/check files are byte-identical to development; its Program behavior is present in the newer development harness; its build workflow is the older .NET 8 version. See the detailed comparison in [issue #19](https://github.com/TrentBest/raWWar/issues/19). Owner action is still required to delete it.
+- **Retain:** `adp/rawwar-diagnostic-evidence-bridge`. It contains unadopted exact CiAi candidate dispatch/marker behavior and a `workflow_run` + controlled-failure observer accepting typed `ActionableFailure` evidence. Reconcile with current CiAi/FSM_Execution contracts before adoption or supersession.
+- **Retain:** `integration/autonomous-development-pipeline`. Its broad 104-commit delta has not yet received complete file-by-file reconciliation. Do not merge wholesale or delete.
 
 ## Authority and safety
 
