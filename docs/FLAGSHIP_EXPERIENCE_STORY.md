@@ -110,11 +110,11 @@ See [Galactic History on Screen and in the Archives](GALACTIC_HISTORY_ON_SCREEN_
 
 ## 5. The next proof should be a slice, not another promise
 
-The strongest next milestone is a small, observable first-person slice in which a person occupies a station or rig, a meaningful intent changes the world, and the result can be inspected through the actual AnyApp composition and presentation path.
+A first executable domain slice now exists: the actual raWWar Experience root obtains a host-resolved world capability through the pinned source-only composition path, and a bounded mission-order authority accepts revisioned commands with idempotency/conflict handling and deterministic replay. This proves a real domain command/history path in a deterministic test host; it is not yet a playable first-person scene or an AnyApp launch.
 
-That slice should make the boundaries visible in evidence: what the Experience defines, what capabilities are composed, what the host loads, what the renderer presents, and which tests verify the behavior. A diagram can explain the path before it exists; a successful integration run must prove it.
+The next milestone is to carry that same typed capability and command path into the actual AnyApp-hosted Experience: semantic player intent should become a raWWar-owned domain command, while physical outcomes must come from supported Physics observations and the Renderer → Visualize path presents the resulting state. The host owns admission, scheduling, and lifecycle; raWWar must not recreate those systems.
 
-Until that evidence exists, the repository states the limitation plainly: the complete playable slice and end-to-end AnyApp host launch have not yet been delivered.
+The integration evidence is linked in [Portable Source Integration](PORTABLE_SOURCE_INTEGRATION.md) and [Event History and Replay](EVENT_HISTORY_AND_REPLAY_CONTRACT.md). It remains bounded: the test transport is not a live Repository service, the authority uses volatile in-memory history, `Arbitrate` remains false, and a complete playable first-person slice and end-to-end AnyApp host launch have not yet been delivered.
 
 ## Continue exploring
 
