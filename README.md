@@ -161,7 +161,7 @@ raWWar domain meaning and rules
 
 The manifest identifies the requested composition; dependency closure determines what else must be present. The Experience should not quietly turn every transitive dependency into a root request, nor reimplement reusable Workshop machinery.
 
-The current integration work is not yet proof of end-to-end host loading: the checked-in authoring/runtime manifests are distinct from AnyApp's publication manifest, and immutable artifact identity/dependency closure remain open integration requirements. The local FSM_COS composition check is scoped to its test adapter; it does not prove that AnyApp can retrieve and launch the full Experience. See the [AnyApp manifest bridge investigation](docs/integration/ANYAPP_MANIFEST_BRIDGE.md) and the [raWWar-to-AnyApp artifact-closure request](docs/requests/REQUEST-FROM-raWWar-AnyApp-ArtifactClosure.md).
+The pinned source-integration lane now verifies the actual compiled raWWar root/provider assembly identities and transitive dependency closure through the production materializer, using deterministic Repository REST test transport and a test host resolver. It does not prove a live Repository service or end-to-end AnyApp launch. The checked-in authoring/runtime manifests remain distinct from AnyApp's publication manifest, so the host publication/activation bridge remains open. See [Portable Source Integration](docs/PORTABLE_SOURCE_INTEGRATION.md), the [AnyApp manifest bridge investigation](docs/integration/ANYAPP_MANIFEST_BRIDGE.md), and the [raWWar-to-AnyApp artifact-closure request](docs/requests/REQUEST-FROM-raWWar-AnyApp-ArtifactClosure.md).
 
 ## 🟢 04 See it in a minute
 
