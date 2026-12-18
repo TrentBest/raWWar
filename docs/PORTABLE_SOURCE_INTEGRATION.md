@@ -84,12 +84,18 @@ Sith Policy [#49970964749](https://github.com/TrentBest/raWWar/actions/runs/4997
 
 ## Remaining implementation gates
 
-1. Implement a real portable raWWar root and the first bounded domain capability using the exact source contracts.
-2. Replace the fixture materializer with the Repository's supported production artifact/assembly materialization path, if the pinned APIs and trust model support it.
-3. Exercise real raWWar-root closure, platform binding, portable composition, requester-scoped provider allow/deny, optional-provider absence, and failure/rollback semantics.
-4. Add a domain-owned deterministic state transition with explicit event identity and replayable outcomes before describing a running world.
+The real raWWar Experience root and world-capability provider assemblies are now exercised through the production assembly materializer and deterministic Repository REST test transport. Consumer-scoped provider allow/deny and a bounded mission-order authority/replay slice are also executable. Do not repeat these completed milestones as if they were still absent.
 
-Do not add speculative adapters for APIs absent from the pinned source revisions. Keep repository artifact retrieval, FSM_COS composition, domain capability behavior, and host launch as separate verifiable milestones.
+The remaining gates are:
+
+1. Add explicit tests for optional-provider absence, preparation failure/rollback, and repeated composition/lifecycle behavior where the pinned contracts define those semantics.
+2. Connect the typed world capability to an actual supported AnyApp/host resolver and launch lifecycle. The current resolver is a deterministic test host, not a configured live host.
+3. Advance beyond mission-order recording: define a bounded deterministic world tick/reducer that consumes domain commands and authoritative observations, records consequences with replayable identity, and does not invent Physics results.
+4. Replace or complement the runtime-local `InMemoryEventHistory` with a supported persistence boundary. Define restart recovery, concurrent-writer policy, and atomicity between event acceptance and authoritative state projection before claiming durable world state.
+5. Keep the package lane honest: typed portable preparation/provider APIs are validated against pinned development sources, not the currently consumed published FSM_COS `0.1.0-alpha.5` package.
+6. Complete the real 3D hangar/Shuttle 07 visitor path through Renderer → Visualize and supported Physics/host contracts. Keep the existing StoryBuilder destination identity and await its canonical scene/beat manifest and return route; do not mint replacements.
+
+Do not add speculative adapters for APIs absent from the pinned source revisions. Keep Repository retrieval, assembly integrity, FSM_COS composition, domain behavior, persistence, physical simulation, and host launch as separate verifiable milestones.
 
 ## Visitor-story and rendering boundaries
 
