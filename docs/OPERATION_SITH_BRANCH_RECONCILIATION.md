@@ -1,10 +1,16 @@
 # Operation Sith Branch Reconciliation
 
-**Audit date:** 2026-12-17  
+**Audit date:** 2026-12-18  
 **Canonical branches:** `development` (active source), `master` (published/immutable)  
 **Current disposition:** NON-COMPLIANT — five live refs; exactly two are permitted. One extra ref is now classified as a safe-to-delete candidate pending owner action.
 
 This document is a live reconciliation ledger, not a historical assertion that branches are clean. The owner retains branch deletion and canonical-branch authority. Never force-move or delete a ref as a shortcut to satisfy the count.
+
+## Latest inventory confirmation — 2026-12-18
+
+A fresh GitHub API branch listing confirms exactly five live refs: `development`, `master`, `adp/rawwar-diagnostic-evidence-bridge`, `adp/rawwar-trusted-build-evidence`, and `integration/autonomous-development-pipeline`. The [latest Sith Policy run #50207565041](https://github.com/TrentBest/raWWar/actions/runs/50207565041) remains non-compliant. Its job log fetched all five refs but produced an empty generated branch array; use the direct inventory above for the exact names/count rather than treating the job's missing enumeration as a zero-branch result.
+
+The [exact-head Build/Contracts run #50207564998](https://github.com/TrentBest/raWWar/actions/runs/50207564998) passed. The [CiAi exact-commit observer #50207564912](https://github.com/TrentBest/raWWar/actions/runs/50207564912) failed closed with `workflow-definition.content-mismatch`; the approved trust pin was not changed. These governance failures do not invalidate the independent build pass or the successful Pages deployment [#50207189167](https://github.com/TrentBest/raWWar/actions/runs/50207189167).
 
 ## Live branch inventory
 
