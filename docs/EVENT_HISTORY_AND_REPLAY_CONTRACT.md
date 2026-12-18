@@ -99,6 +99,21 @@ The core now contains `SimulationEventId`, `SimulationEvent`, and `InMemoryEvent
 **Known boundary:** `InMemoryEventHistory` remains process-local and volatile. The separate internal `CandidateFileEventJournal` persists framed events to one local file, rebuilds its identity index on open, serializes one process's writer, and flushes each append before returning `Committed`. Its prototype tests cover clean process restart, retries, identity conflicts, corruption/truncation rejection, and same-process concurrency. They do not simulate OS crash or power loss, prove filesystem/device durability across platforms, coordinate multiple writer processes, or provide atomic world-state transactions. Neither component applies event payloads to authoritative world state. Causal prerequisite policy, general state reduction, durable/general checkpoints, and broad replay equivalence remain future work. Do not treat the candidate journal as multiplayer or production persistence.
 
 
+### Mission-order authority and replay slice
+
+The source-only portable integration now exercises a bounded mission-order domain slice through `RaWWarWorldAuthority` and `RaWWarMissionOrderReplay`:
+
+- Domain: `mission.order-issued`.
+- Command fields: commander, mission, target, order kind, event ordinal, and expected revision.
+- Payload V1: fixed-width 41-byte `RWMO` record containing the version, three UInt64 identities, the order enum, and the expected revision, encoded big-endian.
+- Event identity reuses `SimulationEventId` V1 with the authority's configured world seed, simulation-model version, canonical address, event domain, event ordinal, and fixed-width logical-time key `tick:{ordinal:D20}`.
+- Acceptance requires nonzero domain identities, a defined order kind, the expected current revision, and the next contiguous event ordinal. Identical retries return `Duplicate`; the same event identity with a different payload returns `IdentityConflict`; stale revisions return `RevisionConflict`; invalid fields return `InvalidCommand`.
+- Replay validates a single world/model/address/domain stream, unique event identities, contiguous event ordinals, the declared logical-time key, payload format, and each command's expected revision. It reconstructs the latest order per mission/target into an immutable snapshot.
+- The exact-source integration test covers accepted orders, duplicate retry, identity conflict, stale-revision rejection, invalid-command rejection, a subsequent accepted order, deterministic replay, malformed payload rejection, and duplicate-event rejection.
+
+**Scope boundary:** this is an executable command-authority and event-replay slice, not a mission executor or a world tick. It does not validate commander permissions/qualifications, mission prerequisites, target reachability, unit readiness, logistics, or physical outcomes. It does not move a soldier or vehicle and does not infer Physics observations. The current authority uses `InMemoryEventHistory`, so its accepted order history is volatile and runtime-local; it is not durable world persistence. The host resolver in the composition test is a deterministic test implementation, not a configured AnyApp host.
+
+
 ### Narrow executable replay example: resource balance
 
 The copyable walkthrough is [`examples/EventHistoryReplay/Program.cs`](../examples/EventHistoryReplay/Program.cs), runnable with `dotnet run --project examples/EventHistoryReplay/raWWar.EventHistoryReplayExample.csproj` from the repository root. It demonstrates idempotent commits, identity conflicts, full replay, and narrow checkpoint-plus-tail equivalence; it does not expand the implementation guarantees described above.
