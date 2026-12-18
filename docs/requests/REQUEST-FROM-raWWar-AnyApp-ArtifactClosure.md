@@ -2,7 +2,7 @@
 
 - **Requesting repository:** [TrentBest/raWWar](https://github.com/TrentBest/raWWar)
 - **Receiving repository:** [TrentBest/AnyApp](https://github.com/TrentBest/AnyApp)
-- **Status:** Ready for receiving-agent review; not an implementation assignment
+- **Status:** raWWar-side closure prototype verified; AnyApp host-specific contract and launch remain open
 - **Priority:** Blocking for a verified repository-backed raWWar load
 - **Related raWWar integration contract:** [AnyApp manifest bridge](../integration/ANYAPP_MANIFEST_BRIDGE.md)
 
@@ -44,6 +44,12 @@ Tests should follow the actual AnyApp contract and make root-versus-closure sema
 - FSM_COS root-request semantics must not be changed or bypassed implicitly by treating dependency closure entries as roots.
 - Do not claim raWWar is host-loadable until the end-to-end behavior is verified.
 - This document records a requirement; it does not authorize changes in AnyApp, publishing, or merging.
+
+## New raWWar-side evidence — 2026-12-17
+
+The raWWar source-integration lane now exercises a closely related Repository → FSM_COS path using the production `AssemblyMicroBundleArtifactMaterializer` and `RestPortableMicroBundleCatalog` with deterministic fake REST transport. It materializes the actual compiled raWWar root and world-capability provider assemblies, verifies exact SHA-256 identities, versions, dependency closure and platform bindings, then exercises consumer-scoped provider allow/deny. Exact-head source integration [#49970964839](https://github.com/TrentBest/raWWar/actions/runs/49970964839) passed 616/616 raWWar contract checks.
+
+This closes the raWWar-side prototype proof for artifact materialization and closure. It does **not** close this AnyApp request: AnyApp's own `ExperienceManifest` conversion, `RepositoryMicroBundleCatalog`, publication artifact-address table, host resolver, and launch lifecycle have not yet been proven with the real raWWar root/provider artifacts. The deterministic fake REST transport and resolver belong to the raWWar test contract, not AnyApp production runtime.
 
 ## Evidence still needed
 
