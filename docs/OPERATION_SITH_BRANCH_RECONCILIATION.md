@@ -1,22 +1,48 @@
 # Operation Sith Branch Reconciliation
 
-**Audit date:** 2026-10-21  
-**Canonical branches:** `master`, `development`  
-**Current disposition:** Branch inventory is compliant; no manual branch deletion is needed.
+**Audit date:** 2026-12-17  
+**Canonical branches:** `development` (active source), `master` (published/immutable)  
+**Current disposition:** NON-COMPLIANT — five live refs; exactly two are permitted.
 
-## Branch inventory
+This document is a live reconciliation ledger, not a historical assertion that branches are clean. The owner retains branch deletion and canonical-branch authority. Never force-move or delete a ref as a shortcut to satisfy the count.
 
-The live GitHub branch listing contains only `master` and `development`. No non-canonical branches were present to reconcile during this audit.
+## Live branch inventory
 
-## Verification evidence
+| Branch | Compared with `development` at `2b62938c7a1fa964c2638326b9352da344e446e2` | Unique delta observed | Disposition |
+|---|---:|---|---|
+| `development` | Active source | Current implementation and documentation | Retain |
+| `master` | Published branch | Protected publication history | Retain; do not mutate |
+| `adp/rawwar-diagnostic-evidence-bridge` | 41 ahead / 617 behind; diverged | `.github/workflows/build.yml`, `.github/workflows/ciai-evidence.yml` | Retain pending workflow-contract review |
+| `adp/rawwar-trusted-build-evidence` | 8 ahead / 708 behind; diverged | Build workflow, TRX writer, TRX writer checks, contract harness | Retain pending adoption/supersession review |
+| `integration/autonomous-development-pipeline` | 104 ahead / 1007 behind; diverged | Broad historical integration including CiAi repository contract, Pages workflow, site, domain source, docs, tests, and evidence tooling | Retain pending file-by-file reconciliation; do not merge wholesale |
 
-- The latest observed development workflow completed successfully on current head `2aa2b4ee336abd58f6b4e66c1952ddf68346bffb`: [raWWar build and contract checks, run 39679166323](https://github.com/TrentBest/raWWar/actions/runs/39679166323).
-- Existing flagship story explicitly distinguishes design illustrations from a completed playable simulation; preserve that evidence boundary.
-- The root README links the flagship story and living-world assets.
+The three noncanonical refs are all divergent. Their ahead counts represent unique commits, not proof that those commits should be merged. Their behind counts show that they are substantially out of date relative to current development. Neither fact alone establishes that a branch is safe to delete.
 
-## Remaining work (not branch-cleanup blockers)
+## Current exact-head evidence
 
-- Keep the existing `docs/GALLERY.md` synchronized with generated/executable evidence as the flagship implementation grows.
-- Continue moving the flagship from concept art toward executable, generated demonstrations; do not label conceptual SVGs as runtime proof.
+At development checkpoint `2b62938c7a1fa964c2638326b9352da344e446e2`:
 
-This ledger records the branch state observed on the audit date. Recheck the live branch list before any future cleanup.
+- [Build and Contracts #49970964793](https://github.com/TrentBest/raWWar/actions/runs/49970964793) — **PASS**.
+- [Pinned Repository → FSM_COS source integration #49970964839](https://github.com/TrentBest/raWWar/actions/runs/49970964839) — **PASS**, including 616/616 raWWar contract checks.
+- [Sith Policy #49970964749](https://github.com/TrentBest/raWWar/actions/runs/49970964749) — **FAIL as expected** because five refs exist instead of exactly two.
+- [CiAi exact-commit observer #49970964747](https://github.com/TrentBest/raWWar/actions/runs/49970964747) — **FAIL CLOSED** on workflow-definition content mismatch. Do not weaken or replace the approved workflow trust pin to obtain a green result.
+
+These are separate gates. A passing source build does not waive branch policy or CiAi evidence trust.
+
+## Reconciliation procedure
+
+For each noncanonical ref:
+
+1. Inspect its complete unique commit/file delta against current `development`, including workflow semantics, tests, documentation, assets, and source.
+2. Identify which useful changes are already present on `development`, which should be adopted through a reviewed and tested change, and which are obsolete or intentionally abandoned.
+3. For adopted work, record the exact destination commit or PR and its validation evidence.
+4. For obsolete work, record why it is superseded and the evidence supporting that conclusion.
+5. Only then report the exact branch as **safe to delete** and notify the owner.
+
+## Authority and safety
+
+- No branch has been deleted, force-moved, merged, or retargeted by this audit.
+- Do not merge the old integration branch wholesale; reconcile its unique work by file and domain.
+- Do not mutate `master`, publish NuGet packages, or change release versions as part of branch cleanup.
+- Pages publication remains a separate, owner-authorized and evidence-gated action.
+- Keep this ledger synchronized with the live branch inventory and the exact comparison checkpoint whenever reconciliation advances.
