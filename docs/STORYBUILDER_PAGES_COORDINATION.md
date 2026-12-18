@@ -1,31 +1,33 @@
-## Current continuation checkpoint — 2026-12-17 (assembly-backed portable closure and visitor-story status)
+## Current continuation checkpoint — 2026-12-17 (verified portable domain slice and Pages evidence refresh)
 
 ### raWWar implementation and validation
 
 - Implementation checkpoint: `2b62938c7a1fa964c2638326b9352da344e446e2`.
 - Exact-head Build/Contracts [#49970964793](https://github.com/TrentBest/raWWar/actions/runs/49970964793): **PASS**.
 - Pinned Repository → FSM_COS source integration [#49970964839](https://github.com/TrentBest/raWWar/actions/runs/49970964839): **PASS**, all six immutable upstream source revisions verified and 616/616 raWWar contract checks passed.
-- The portable closure test now uses the real `AssemblyMicroBundleArtifactMaterializer` to load separate digest-pinned managed root/provider fixture assemblies through the actual Repository REST/catalog path. Authorized provider preparation/load succeeds; denied preparation fails before either bundle loads.
-- This remains a deterministic test transport and dedicated fixture assemblies, not a live Repository host or the actual raWWar Experience artifact. It does not establish AnyApp activation or authoritative world advancement. `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns false.
-- The assembly materializer executes trusted managed code in-process. SHA-256 is integrity, not code safety or sandboxing; do not use this path for untrusted publishers.
-- CiAi exact-commit observer [#49970964747](https://github.com/TrentBest/raWWar/actions/runs/49970964747) was queued at the latest check. The last completed exact-head observer [#49965637890](https://github.com/TrentBest/raWWar/actions/runs/49965637890) failed closed with `workflow-definition.content-mismatch`; the trust pin remains unchanged.
-- Sith Policy [#49970964749](https://github.com/TrentBest/raWWar/actions/runs/49970964749) failed because five refs remain where exactly `development` and `master` are required. The three extra refs remain owner-controlled.
+- The integration test materializes the actual compiled raWWar Experience root and world-capability provider assemblies through the production `AssemblyMicroBundleArtifactMaterializer`, using a deterministic fake Repository REST transport. It verifies exact assembly bytes/digests, versioned dependency closure, platform slot bindings, and consumer-scoped provider allow/deny.
+- The authorized root preparation retains the host-resolved `IRaWWarWorldCapability`; Load verifies preparation/runtime before marking the bundle loaded. The denied provider request fails before either bundle loads. `Arbitrate` remains false.
+- The same source integration exercises `RaWWarWorldAuthority`: revisioned mission-order acceptance, idempotent duplicate retry, same-identity/different-payload conflict, stale-revision and invalid-command rejection, a subsequent accepted order, and deterministic replay of the latest order per mission/target. Malformed payload and duplicate-event replay rejection are covered.
+- Evidence limits: Repository transport is deterministic test transport, not a live Repository service or AnyApp host. The materializer executes trusted managed code in-process; SHA-256 is integrity, not sandboxing or code safety. The authority uses volatile runtime-local `InMemoryEventHistory`; this is not durable world-state persistence, a world tick, Physics-driven movement, or a complete playable Experience.
+- CiAi exact-commit observer [#49970964747](https://github.com/TrentBest/raWWar/actions/runs/49970964747) failed closed with `workflow-definition.content-mismatch`; preserve the approved trust pin. Sith Policy [#49970964749](https://github.com/TrentBest/raWWar/actions/runs/49970964749) failed because five refs remain instead of exactly `development` and `master`. No trust pin or branch was changed.
 
 ### StoryBuilder continuity and Pages truth
 
 - Retain the existing destination `rawwar-starbase-01`; do not mint duplicate destination or narrative IDs.
-- Issue #21 was reviewed through 2026-12-17. Its latest activity includes owner-authored cross-repository coordination updates, but no StoryBuilder-authored canonical place/scene/beat assignment or explicit deferral was found. Do not spam a duplicate handoff; await StoryBuilder's response or a material change in required inputs.
+- Issue #21 was reviewed through 2026-12-17. No StoryBuilder-authored canonical place/scene/beat assignment or explicit deferral has been observed. Do not spam a duplicate handoff; await StoryBuilder's response or a material change in required inputs.
 - Outstanding StoryBuilder-owned assignments remain: canonical place ID, logical-scene ID/revision, ordered visitor beat IDs, exact `storybuilder.authored-scene-beat.v1` manifest snapshot bytes/digest/retrieval revision, and return route.
-- Latest confirmed public Pages deployment remains [#49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), source `71f7fedbaa7978d63145e2f8d0a22b4c0b971e73`. No new artifact or deployment is claimed.
+- The existing public destination remains [raWWar Pages](https://trentbest.github.io/raWWar/). Its previous confirmed deployment is [#49469109424](https://github.com/TrentBest/raWWar/actions/runs/49469109424), source `71f7fedbaa7978d63145e2f8d0a22b4c0b971e73`.
+- A new evidence-focused Engineering Frontier refresh is committed on `development` at `f0067e873da48dd5f4814c368da3ba64b0e2ac3a`. Pages build/deploy run [#50207189167](https://github.com/TrentBest/raWWar/actions/runs/50207189167) is queued; no new deployment is claimed until that run succeeds.
+- The refresh adds the actual portable composition and mission-order replay evidence while keeping the incomplete host/persistence/3D boundaries explicit. It does not alter StoryBuilder canon, destination identity, or route.
 - The visitor route remains orbital arrival → Starbase 01 → optional hangar / Vehicle Registry → Shuttle 07 cockpit → planetary operations. Hangar and Shuttle 07 cabin remain CSS prototypes, not navigable 3D interiors or live Renderer/Visualize/Physics integration.
 
 ### Ownership boundaries and next slice
 
 raWWar owns military Experience meaning and rules. StoryBuilder owns authored continuity and canon; Visualize owns its browser frame/resource/provenance backend; Renderer owns rendering; Physics owns supported authoritative motion/contact; AnyApp/host owns admission, composition, and lifecycle. Do not duplicate those systems inside raWWar.
 
-Next implementation gate is a real raWWar-owned capability in the actual Experience artifact and a deterministic domain-owned state transition with replayable event identity. The assembly-backed fixture proves the supported materialization/composition seam, not a running game. Pages remains gated on canonical StoryBuilder inputs and an integrated 3D visitor path.
+The next engineering slice is to connect the typed world capability to an actual supported AnyApp/host resolver, then advance beyond mission-order recording into a bounded deterministic world tick/reducer that consumes domain commands and authoritative observations. Durable event/state persistence remains separate work; the current mission-order authority uses volatile in-memory history. Pages can continue to improve its existing destination and evidence presentation without inventing canonical StoryBuilder IDs or claiming the unbuilt 3D visitor path.
 
-No StoryBuilder registry/canon, branch, merge, release, package publication, trust pin, `master` ref, or Pages deployment was changed.
+No StoryBuilder registry/canon, branch deletion, merge, release, package publication, trust pin, `master` ref, or deployment has been changed by this coordination update.
 
 ---
 
