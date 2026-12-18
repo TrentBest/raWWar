@@ -3,8 +3,9 @@
 - **Implementation checkpoint:** `2b62938c7a1fa964c2638326b9352da344e446e2`.
 - **PASS — exact-head Build/Contracts:** [#49970964793](https://github.com/TrentBest/raWWar/actions/runs/49970964793).
 - **PASS — pinned Repository → FSM_COS source integration:** [#49970964839](https://github.com/TrentBest/raWWar/actions/runs/49970964839). All six upstream repositories were checked out at immutable SHAs, independently verified, and the source-only harness completed **616/616 raWWar contract checks**.
-- **New executable coverage:** `PortableRepositoryClosureContract` now drives the actual `RestMicroBundleRepository` / `RestPortableMicroBundleCatalog` path with the production `AssemblyMicroBundleArtifactMaterializer`. Two separate managed fixture assemblies represent the portable raWWar root and typed provider; exact assembly bytes, SHA-256 digests, versions, transitive closure, slot binding, and consumer-scoped provider allow/deny are exercised. Authorized preparation/load succeeds; denied preparation fails before either bundle loads.
-- **Evidence limit:** this remains a deterministic fake REST transport and dedicated fixture assemblies, not a live Repository host or the actual raWWar Experience artifact. The materializer uses `Assembly.Load` and executes managed code in-process; hash verification is integrity, not code safety or sandboxing. Use only with trusted publishers. `RaWWarMicroBundle.Load` remains a no-op and `Arbitrate` returns false; no authoritative world advancement is claimed.
+- **New executable coverage:** `PortableRepositoryClosureContract` drives the real raWWar Experience root assembly and the real world-capability provider assembly through `RestMicroBundleRepository` / `RestPortableMicroBundleCatalog` and the production `AssemblyMicroBundleArtifactMaterializer`. It verifies exact assembly bytes/SHA-256 digests, versions, dependency closure, platform-slot binding, and consumer-scoped provider allow/deny. The authorized path prepares and loads the actual root/provider; the denied path fails before either bundle loads.
+- **Domain behavior exercised:** the same exact-source integration test obtains the host-resolved `RaWWarWorldAuthority`, accepts a revisioned mission order, checks duplicate retry and same-identity/different-payload conflict, rejects stale-revision and invalid commands, accepts a subsequent order, and deterministically replays the latest order per mission/target. Malformed payload and duplicate-event replay rejection are also covered.
+- **Evidence limit:** Repository REST is deterministic fake transport, not a live Repository service or configured AnyApp host. The materializer uses `Assembly.Load` and executes managed code in-process; hash verification is integrity, not code safety or sandboxing. The authority currently uses volatile runtime-local `InMemoryEventHistory`; this is not durable world-state persistence, a world tick, physical simulation, or a complete playable Experience. In source mode, `Prepare` resolves and retains the host capability and `Load` validates preparation/runtime before marking the bundle loaded; `Arbitrate` still returns false.
 - **BLOCKED — CiAi exact-commit observer:** [#49970964747](https://github.com/TrentBest/raWWar/actions/runs/49970964747) was queued at the latest check. The last completed exact-head observer [#49965637890](https://github.com/TrentBest/raWWar/actions/runs/49965637890) failed closed with `workflow-definition.content-mismatch`. Preserve fail-closed behavior; do not change `CIAI_APPROVED_WORKFLOW_SHA` or bypass the check.
 - **BLOCKED — Sith Policy:** [#49970964749](https://github.com/TrentBest/raWWar/actions/runs/49970964749) failed with five refs: `development`, `master`, `adp/rawwar-diagnostic-evidence-bridge`, `adp/rawwar-trusted-build-evidence`, and `integration/autonomous-development-pipeline`. Policy requires exactly `development` and `master`; the three extra refs remain owner-controlled.
 - **StoryBuilder:** retain `rawwar-starbase-01`. Issue #21 was reviewed through 2026-12-17; no StoryBuilder-authored canonical place/scene/beat assignment or explicit deferral was found. Do not repeat an unchanged handoff or mint duplicate narrative IDs.
@@ -13,14 +14,12 @@
 
 ## Immediate continuation
 
-1. Materialize the actual raWWar root artifact through the production assembly materializer and prove its immutable dependency closure without fixture substitution.
-2. Implement a real raWWar-owned typed capability through the pinned preparation/provider contracts; keep `Load` out of the service-registration role.
-3. Add real-root provider allow/deny, optional-provider absence, and failure/rollback semantics.
-4. Introduce one bounded deterministic domain command/tick transition with replayable event identity and explicit consequences.
-5. Continue the existing StoryBuilder destination handoff and Renderer/Visualize/Physics/host ownership coordination. Keep Pages deployment gated on canonical narrative inputs and an actually integrated 3D visitor path.
+1. Extend the real-root composition tests with optional-provider absence, preparation rollback, and lifecycle failure cases supported by the pinned contracts.
+2. Connect the typed world capability to a supported AnyApp/host resolver and actual launch lifecycle; the current resolver is test-host infrastructure.
+3. Advance from mission-order recording to a bounded deterministic world tick/reducer that consumes domain commands and authoritative observations, then records replayable consequences without inventing Physics results.
+4. Define a supported durable persistence boundary for event history and authoritative projections; the current `InMemoryEventHistory` is volatile and runtime-local.
+5. Continue the existing StoryBuilder destination handoff and Renderer/Visualize/Physics/host ownership coordination. Keep canonical narrative identities StoryBuilder-owned.
 6. Revalidate exact-head Build/CiAi/Sith after each meaningful checkpoint. Owner retains branch cleanup, publication, merge, and deployment authority.
-
----
 
 # Current continuation checkpoint — 2026-12-16 (portable integration gate passed)
 
