@@ -1,3 +1,26 @@
+## Current continuation checkpoint — 2026-12-18 (Pages deployment confirmed; governance gates remain separate)
+
+### Public Pages deployment
+- **PASS — Pages build and deployment:** [run #50207189167](https://github.com/TrentBest/raWWar/actions/runs/50207189167), source site commit `f0067e873da48dd5f4814c368da3ba64b0e2ac3a`. Both the build and deploy jobs completed successfully. The uploaded `github-pages` artifact was ID `17187278179`, 402,905 bytes, SHA-256 `67842038c905ada71a92d26b2a84e062ca76ee2020c9f694e2472381a2e7bfab`.
+- The refreshed Engineering Frontier evidence panel is now the latest successful Pages deployment. The live route is [raWWar Pages](https://trentbest.github.io/raWWar/). An independent browser fetch from this environment could not retrieve the route, so deployment success is based on the GitHub Actions deploy job—not a separate visual/device acceptance.
+- Keep the evidence boundary: the portable composition and mission-order replay are verified in tests; AnyApp host activation, durable history, authoritative world tick/Physics consequences, and the full navigable 3D hangar/Shuttle 07 interior remain incomplete. The hangar and cabin remain CSS presentation prototypes.
+
+### Exact-head validation and governance
+- **PASS — Build/Contracts:** [run #50207564998](https://github.com/TrentBest/raWWar/actions/runs/50207564998) completed successfully for documentation head `d9d48ce21d22ba43dbac77a9aabd8130047bff7a`. This includes the .NET 10 solution build, executable contract checks, browser-script syntax, generated Soldier Field preview consistency, data/research tests, event-frame reference-byte verification, and checked-in usage examples.
+- **BLOCKED — CiAi exact-commit observer:** [run #50207564912](https://github.com/TrentBest/raWWar/actions/runs/50207564912) reached the final trust evaluation and failed closed with `workflow-definition.content-mismatch`. The approved workflow SHA remains `4abb6b403a2cda30f0cfc47a8e8ce793e50ba843`; no trust pin was changed. This is a workflow-definition trust mismatch, not a source compilation failure.
+- **BLOCKED — Sith Policy:** [run #50207565041](https://github.com/TrentBest/raWWar/actions/runs/50207565041) failed the exactly-two-branches policy. A fresh GitHub branch inventory confirms five refs: `development`, `master`, `adp/rawwar-diagnostic-evidence-bridge`, `adp/rawwar-trusted-build-evidence`, and `integration/autonomous-development-pipeline`. The policy job's checkout log also fetched all five refs; its generated branch summary did not enumerate them, so the direct branch API inventory is the authoritative count here.
+- No branch deletion, merge, retarget, trust-pin change, `master` mutation, NuGet publication, or package release was performed. `adp/rawwar-trusted-build-evidence` remains the previously identified safe-to-delete candidate, but deletion is owner-controlled. The diagnostic bridge and broad integration branch remain retain/reconcile items.
+
+### StoryBuilder continuity
+- Rechecked StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21) and its full comment set through 2026-12-18. There are no StoryBuilder-authored comments in the retrieved issue thread; the outstanding canonical assignment/explicit deferral remains unfulfilled.
+- Retain existing destination `rawwar-starbase-01`; do not mint duplicate place, scene, beat, or route IDs. Still needed from StoryBuilder: canonical place ID, logical-scene ID/revision, ordered visitor beat IDs, exact `storybuilder.authored-scene-beat.v1` manifest snapshot bytes/digest/retrieval revision, and return route.
+- Existing visitor route remains orbital arrival → Starbase 01 → optional hangar / Vehicle Registry → Shuttle 07 cockpit → planetary operations. The Pages evidence refresh did not change narrative canon or route.
+
+### Next implementation seam
+The next substantive domain milestone remains an actual AnyApp/host-resolved mission-order vertical slice, followed by a bounded deterministic world tick/reducer consuming domain commands and authoritative observations. Durable event/state persistence must be designed separately from the current volatile `InMemoryEventHistory`. Keep raWWar domain ownership intact; do not duplicate Renderer, Visualize, Physics, host, or StoryBuilder authorities.
+
+---
+
 ## Current continuation checkpoint — 2026-12-17 (verified portable domain slice and Pages evidence refresh)
 
 ### raWWar implementation and validation
