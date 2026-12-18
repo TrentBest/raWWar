@@ -1,3 +1,14 @@
+## Current continuation checkpoint — 2026-12-18
+
+- **Pages deployed:** [#50207189167](https://github.com/TrentBest/raWWar/actions/runs/50207189167) completed both build and deploy successfully for site commit `f0067e873da48dd5f4814c368da3ba64b0e2ac3a`. The Engineering Frontier evidence refresh is now the latest successful Pages deployment. This does not make the complete game playable; the hangar/Shuttle 07 interiors remain CSS prototypes.
+- **Build/Contracts passed:** [#50207564998](https://github.com/TrentBest/raWWar/actions/runs/50207564998) passed for documentation head `d9d48ce21d22ba43dbac77a9aabd8130047bff7a`.
+- **CiAi remains fail-closed:** [#50207564912](https://github.com/TrentBest/raWWar/actions/runs/50207564912) rejected the observed workflow definition with `workflow-definition.content-mismatch`. Do not change `CIAI_APPROVED_WORKFLOW_SHA` without owner approval.
+- **Sith Policy remains blocked:** [#50207565041](https://github.com/TrentBest/raWWar/actions/runs/50207565041) failed the exactly-two-branches requirement. Fresh inventory: `development`, `master`, `adp/rawwar-diagnostic-evidence-bridge`, `adp/rawwar-trusted-build-evidence`, and `integration/autonomous-development-pipeline`. The trusted-build branch remains an owner-approved deletion candidate, not deleted.
+- **StoryBuilder:** issue #21 was rechecked through 2026-12-18; no StoryBuilder-authored response was present in the retrieved comment set. Retain `rawwar-starbase-01`; await canonical place/scene/revision/ordered-beat assignments, exact authored-scene-beat manifest snapshot/digest/retrieval revision, and return route.
+- **Next implementation:** connect the verified mission-order authority to an actual AnyApp host resolver/lifecycle, then implement a bounded deterministic world tick/reducer and separately designed durable event/state persistence. Do not claim Physics outcomes, playable 3D interiors, or a live host path before evidence exists.
+
+---
+
 # Current continuation checkpoint — 2026-12-17 (real assembly materialization exercised)
 
 - **Implementation checkpoint:** `2b62938c7a1fa964c2638326b9352da344e446e2`.
