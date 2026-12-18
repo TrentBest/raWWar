@@ -2,7 +2,7 @@
 
 **Audit date:** 2026-12-17  
 **Canonical branches:** `development` (active source), `master` (published/immutable)  
-**Current disposition:** NON-COMPLIANT — five live refs; exactly two are permitted.
+**Current disposition:** NON-COMPLIANT — five live refs; exactly two are permitted. One extra ref is now classified as a safe-to-delete candidate pending owner action.
 
 This document is a live reconciliation ledger, not a historical assertion that branches are clean. The owner retains branch deletion and canonical-branch authority. Never force-move or delete a ref as a shortcut to satisfy the count.
 
@@ -16,7 +16,7 @@ This document is a live reconciliation ledger, not a historical assertion that b
 | `adp/rawwar-trusted-build-evidence` | 8 ahead / 708 behind; diverged | Build workflow, TRX writer, TRX writer checks, contract harness | Retain pending adoption/supersession review |
 | `integration/autonomous-development-pipeline` | 104 ahead / 1007 behind; diverged | Broad historical integration including CiAi repository contract, Pages workflow, site, domain source, docs, tests, and evidence tooling | Retain pending file-by-file reconciliation; do not merge wholesale |
 
-The three noncanonical refs are all divergent. Their ahead counts represent unique commits, not proof that those commits should be merged. Their behind counts show that they are substantially out of date relative to current development. Neither fact alone establishes that a branch is safe to delete.
+The three noncanonical refs are all divergent. Their ahead counts represent unique commits, not proof that those commits should be merged. Their behind counts show that they are substantially out of date relative to current development. The trusted-build branch's unique functional changes are now confirmed present in development; the diagnostic bridge still contains unadopted dispatch-marker/actionable-failure workflow behavior, and the broad integration branch still needs full file-by-file reconciliation.
 
 ## Current exact-head evidence
 
