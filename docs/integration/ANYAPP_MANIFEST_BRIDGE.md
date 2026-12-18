@@ -50,15 +50,18 @@ Before claiming raWWar is host-loadable, the bridge must prove all of the follow
 
 ## Current raWWar state
 
-- The authoring manifest has `experienceId: 3301`, `version: 1.0.0`, and `runtimeId: 3311`.
-- The runtime manifest names bundle `3301` at version `1.0.0`.
-- `RaWWarMicroBundle` is still a scaffold: `Load` does not compose a real reusable capability, and `Arbitrate` returns false.
-- The current contract-test suite adapts the versioned root to the published FSM_COS `0.1.0-alpha.5` API. It does not prove direct JSON deserialization into FSM_COS, repository artifact retrieval, or AnyApp end-to-end presentation.
+- The authoring manifest has `experienceId: 3301`, `version: 1.0.0`, and `runtimeId: 3311`. The runtime manifest names root bundle `3301` at version `1.0.0`.
+- In the pinned development-source lane, `RaWWarMicroBundle` now implements portable identity and consumer-scoped preparation. Its dependency pins the world-capability provider assembly by SHA-256. `Prepare` validates the requesting consumer, provider contract, runtime identity, and world identity, then retains the host-resolved typed capability. `Load` requires successful preparation and the expected runtime before marking the root loaded. `Arbitrate` still returns false.
+- `RaWWarWorldCapabilityBundle` declares the typed provider contract. `RaWWarWorldAuthority` accepts revisioned mission-order commands through the existing History V1 event identity and `InMemoryEventHistory`; `RaWWarMissionOrderReplay` reconstructs the latest order per mission/target.
+- Exact-head source integration [#49970964839](https://github.com/TrentBest/raWWar/actions/runs/49970964839) passed 616/616 raWWar contract checks. It materializes the actual compiled raWWar root/provider assemblies through the production `AssemblyMicroBundleArtifactMaterializer`, verifies digests/versions/closure/bindings, and exercises consumer-scoped provider allow/deny plus mission-order acceptance/replay.
+- **Important distinction:** this raWWar source test uses MicroBundleRepository's `RestPortableMicroBundleCatalog` and deterministic fake REST transport. It does not yet prove that AnyApp's own `ExperienceManifest` conversion, `RepositoryMicroBundleCatalog`, publication artifact-address table, or live host launch can resolve and activate raWWar. The provider resolver is a deterministic test host. The authority's event history is volatile/runtime-local, not durable world persistence.
+- The published FSM_COS `0.1.0-alpha.5` package lane remains separate; the typed portable preparation/provider APIs are validated against pinned development sources, not claimed as available in that published package.
 
 ## Next proof sequence
 
-1. Define a deterministic, validated conversion from raWWar authoring/runtime metadata to AnyApp's publication manifest; do not duplicate the host DTO without a reason.
-2. Decide and test how the repository catalog receives verified addresses for the full dependency closure without changing FSM_COS root semantics accidentally.
-3. Create a test artifact or fake repository fixture that exercises version/hash verification, materialization, dependency lookup, cancellation, and clear failure modes without publishing.
-4. Add a real raWWar capability only after verifying an existing Workshop bundle contract suitable for the behavior.
-5. Add a host-level test proving the composed raWWar surface is consumed, not merely assembled.
+1. Define and test the conversion from raWWar authoring/runtime metadata to AnyApp's publication manifest, preserving root-versus-dependency semantics and exact immutable artifact identities.
+2. Validate AnyApp's own repository catalog can resolve the complete raWWar root/provider dependency closure using the same pinned artifact identities; the raWWar-side REST catalog test is not a substitute for this host-specific proof.
+3. Connect AnyApp's host resolver to the typed raWWar world capability and prove a host-level launch/activation path with clear failure and rollback behavior.
+4. Advance the bounded mission-order slice into a deterministic world tick/reducer that consumes domain commands and authoritative observations. Do not invent Physics outcomes or let raWWar duplicate the host/renderer/physics systems.
+5. Define a supported durable persistence boundary for event history and authoritative projections. The current `InMemoryEventHistory` is volatile; the candidate single-process journal is not an approved production store.
+6. Keep package compatibility and publication separate. Do not publish NuGet packages or merge/release without explicit creator approval.
