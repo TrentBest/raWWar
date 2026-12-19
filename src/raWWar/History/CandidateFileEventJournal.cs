@@ -40,7 +40,7 @@ internal sealed class CandidateFileEventJournal : ISimulationEventHistory, IDisp
         get { lock (_gate) { EnsureUsable(); return _events.Count; } }
     }
 
-    internal EventCommitResult Commit(SimulationEvent candidate)
+    public EventCommitResult Commit(SimulationEvent candidate)
     {
         ArgumentNullException.ThrowIfNull(candidate);
         lock (_gate)
@@ -73,7 +73,7 @@ internal sealed class CandidateFileEventJournal : ISimulationEventHistory, IDisp
         }
     }
 
-    internal IReadOnlyList<SimulationEvent> ReadOrdered(ulong worldSeed, string simulationModelVersion, string eventDomain, ReadOnlySpan<byte> canonicalAddress)
+    public IReadOnlyList<SimulationEvent> ReadOrdered(ulong worldSeed, string simulationModelVersion, string eventDomain, ReadOnlySpan<byte> canonicalAddress)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(eventDomain);
         if (canonicalAddress.IsEmpty)
