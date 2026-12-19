@@ -6,7 +6,7 @@ namespace TheSingularityWorkshop.raWWar.History;
 /// Experimental, single-process append-only event journal. Internal and provisional: this
 /// is not a public storage API, a multi-process store, or an atomic world-state transaction.
 /// </summary>
-internal sealed class CandidateFileEventJournal : IDisposable
+internal sealed class CandidateFileEventJournal : ISimulationEventHistory, IDisposable
 {
     private readonly object _gate = new();
     private readonly FileStream _stream;
