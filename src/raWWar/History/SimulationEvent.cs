@@ -149,6 +149,21 @@ public enum EventCommitResult
 }
 
 /// <summary>
+/// Storage boundary consumed by authoritative Experience services. Implementations must
+/// provide atomic identity-aware commits and deterministic stream-scoped reads. Durability,
+/// concurrency scope, and recovery guarantees are implementation-specific.
+/// </summary>
+public interface ISimulationEventHistory
+{
+    EventCommitResult Commit(SimulationEvent candidate);
+    IReadOnlyList<SimulationEvent> ReadOrdered(
+        ulong worldSeed,
+        string simulationModelVersion,
+        string eventDomain,
+        ReadOnlySpan<byte> canonicalAddress);
+}
+
+/// <summary>
 /// Thread-safe in-memory reference ledger for event identity, idempotency, and deterministic
 /// domain-local ordering. It is not durable storage and does not apply payloads to world state.
 /// </summary>
@@ -158,7 +173,7 @@ public enum EventCommitResult
 /// by ordinal logical-time key, then event ordinal, then stable event ID. Domains must ensure
 /// that this lexical key policy matches their declared semantics before using it for replay.
 /// </remarks>
-public sealed class InMemoryEventHistory
+public sealed class InMemoryEventHistory : ISimulationEventHistory
 {
     private readonly object _gate = new();
     private readonly Dictionary<SimulationEventId, SimulationEvent> _events = new();
