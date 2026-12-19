@@ -15,7 +15,7 @@ public sealed class RaWWarWorldAuthority : IRaWWarWorldCapability
     private readonly ulong _worldSeed;
     private readonly string _simulationModelVersion;
     private readonly byte[] _canonicalAddress;
-    private readonly InMemoryEventHistory _history;
+    private readonly ISimulationEventHistory _history;
     private long _revision;
 
     public RaWWarWorldAuthority(
@@ -24,7 +24,7 @@ public sealed class RaWWarWorldAuthority : IRaWWarWorldCapability
         ulong worldSeed,
         string simulationModelVersion,
         ReadOnlySpan<byte> canonicalAddress,
-        InMemoryEventHistory? history = null)
+        ISimulationEventHistory? history = null)
     {
         if (runtimeId == 0) throw new ArgumentOutOfRangeException(nameof(runtimeId));
         if (worldId == 0) throw new ArgumentOutOfRangeException(nameof(worldId));
