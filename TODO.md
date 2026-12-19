@@ -1,3 +1,22 @@
+## Current continuation checkpoint — 2026-12-18/19 (exact-head green; host seam sharpened)
+
+### Exact-head technical evidence
+- **PASS — Build/Contracts:** [run #50222624796](https://github.com/TrentBest/raWWar/actions/runs/50222624796), exact source head `3654cc7df0fe1567e167dbc87d3f285c6796f5f4`. The .NET 10 solution build, executable contracts, package-content checks, Soldier Field generated-preview consistency, data/research tests, reference-byte verification, and checked-in usage examples all passed.
+- **PASS — pinned portable source integration:** [run #50222624684](https://github.com/TrentBest/raWWar/actions/runs/50222624684), same exact head. All pinned source checkouts and revision checks passed; raWWar contracts passed against the source-only portable API graph.
+- **BLOCKED — CiAi exact-commit observer:** [run #50222624705](https://github.com/TrentBest/raWWar/actions/runs/50222624705) resolved the exact source build and retrieved provenance/artifacts, but the final trust evaluation remains fail-closed: `workflow-definition.content-mismatch`. Observed workflow content SHA-256 is `71a23ce2edb2de697fe4c80e37a296d6485b46243017b809f82b84ff5183a195`; approved workflow revision remains `4abb6b403a2cda30f0cfc47a8e8ce793e50ba843`. Do not change the trust pin without owner approval.
+- **BLOCKED — Sith Policy:** [run #50222624739](https://github.com/TrentBest/raWWar/actions/runs/50222624739) confirms the five-branch topology remains non-compliant: `development`, `master`, `adp/rawwar-diagnostic-evidence-bridge`, `adp/rawwar-trusted-build-evidence`, and `integration/autonomous-development-pipeline`. The trusted-build-evidence branch remains a deletion candidate only; no branch was deleted, merged, or rewritten.
+- These are distinct outcomes: source/build gates are green; CiAi workflow trust and Sith branch governance remain red. `master`, NuGet publication, branch topology, and the approved trust pin are unchanged.
+
+### StoryBuilder and host coordination
+- Rechecked StoryBuilder issue [#21](https://github.com/TrentBest/StoryBuilder/issues/21): its 1,048 retrieved comments are all authored by `TrentBest`; no StoryBuilder-authored canonical assignment or explicit deferral is present. Retain destination `rawwar-starbase-01`; do not invent place, scene, beat, route, or manifest identities.
+- AnyApp's host-side StoryBuilder package-consumption issues [#57](https://github.com/TrentBest/AnyApp/issues/57) and [#32](https://github.com/TrentBest/AnyApp/issues/32) remain open. The newest AnyApp handoff describes immutable portable manifest storage/verification, explicit pointer publication, read-back identity validation, and handoff into FSM_COS composition. That is a host/runtime contract milestone, not yet proof that the StoryBuilder composition-package adapter or raWWar launch path is complete.
+- Keep the ownership boundary: StoryBuilder owns authored canon and composition-package semantics; AnyApp owns host admission/dispatch/lifecycle; FSM_COS owns composition; raWWar owns military Experience rules and state transitions.
+
+### Next implementation slice
+- Connect raWWar's typed world capability through a supported AnyApp host resolver/lifecycle path rather than introducing a second host or service registry.
+- Then implement a bounded deterministic world tick/reducer over existing domain commands and authoritative observations, reusing existing event identity and replay contracts. Keep durable event/state persistence separate from the volatile `InMemoryEventHistory` mission-order slice.
+- Continue the existing orbital arrival → Starbase 01 → optional hangar/Vehicle Registry → Shuttle 07 cockpit → planetary operations visitor route. The latest Pages deployment remains run [#50207189167](https://github.com/TrentBest/raWWar/actions/runs/50207189167); do not claim a full navigable 3D interior or live Physics/Renderer integration until those capabilities are actually implemented and evidenced.
+
 ## Current continuation checkpoint — 2026-12-18
 
 - **Pages deployed:** [#50207189167](https://github.com/TrentBest/raWWar/actions/runs/50207189167) completed both build and deploy successfully for site commit `f0067e873da48dd5f4814c368da3ba64b0e2ac3a`. The Engineering Frontier evidence refresh is now the latest successful Pages deployment. This does not make the complete game playable; the hangar/Shuttle 07 interiors remain CSS prototypes.
