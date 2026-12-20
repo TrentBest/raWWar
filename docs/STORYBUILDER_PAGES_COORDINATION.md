@@ -1,3 +1,31 @@
+## Current continuation checkpoint — 2026-12-19 (history contract + restart recovery verified)
+
+### Exact-head implementation evidence
+- **PASS — Build/Contracts:** [run #50542753032](https://github.com/TrentBest/raWWar/actions/runs/50542753032), exact `development` head `fa95fc5219fb7375890b8271ca6aa8c96e80452d`. This includes the .NET 10 build and executable contract suite after the event-history abstraction change.
+- **PASS — pinned Repository → FSM_COS source integration:** [run #50542753084](https://github.com/TrentBest/raWWar/actions/runs/50542753084), same exact head. The pinned source integration remains green with the history contract change.
+- **New seam:** `ISimulationEventHistory` now defines the atomic identity-aware commit and deterministic stream-scoped read operations consumed by `RaWWarWorldAuthority`. `InMemoryEventHistory` and the internal candidate file journal implement it; the authority accepts the interface rather than depending on the in-memory concrete class.
+- **New executable authority recovery check:** a temporary candidate journal is injected into the authority; an accepted mission order is committed, the journal is closed/reopened, authority revision is reconstructed, the original order retry is recognized as duplicate, a subsequent contiguous order is accepted, and a further reopen/replay returns the latest mission-target order.
+- **Candidate journal limits:** it remains internal, experimental, and single-process. It uses exclusive file access, append framing, `WriteThrough`, `Flush(true)`, and recovery/index reconstruction; tests also inject an exception after append but before flush and require callers to reopen before further reads/writes. A clean child-process exit/restart and injected exception are tested. These are not power-loss, filesystem-corruption, multi-process coordination, backup, replication, or atomic world-state transaction proofs. Do not describe this as production durable persistence.
+- **BLOCKED — CiAi exact-commit observer:** [run #50542753041](https://github.com/TrentBest/raWWar/actions/runs/50542753041) failed its observer evaluation because the exact-head Sith Policy run [#50542753017](https://github.com/TrentBest/raWWar/actions/runs/50542753017) failed. The branch topology still contains five refs instead of the required two. Preserve fail-closed behavior; do not change trust pins or rewrite branches to manufacture a green result.
+- **BLOCKED — Sith Policy:** exactly `development` and `master` are required. The additional branches remain owner-controlled cleanup/reconciliation items. No branch was deleted, merged, retargeted, or force-moved.
+- NuGet remains frozen; `master` and the approved workflow trust pin remain untouched.
+
+### StoryBuilder, AnyApp, and Pages
+- Retain existing StoryBuilder destination `rawwar-starbase-01`. No new canonical place/scene/beat/route IDs were minted. The existing StoryBuilder issue #21 handoff remains the canonical coordination thread; do not post a duplicate unchanged request.
+- AnyApp host-side StoryBuilder package-consumption issues #57 and #32 remain the integration path. AnyApp owns admission/dispatch/lifecycle; FSM_COS owns composition; StoryBuilder owns authored canon/package semantics; raWWar owns military Experience rules/state transitions.
+- Continue the existing visitor route: orbital arrival → Starbase 01 → optional hangar / Vehicle Registry → Shuttle 07 cockpit → planetary operations. CSS hangar/cabin prototypes are not navigable 3D interiors. Do not claim a live AnyApp launch, Physics-driven movement, or Renderer/Visualize integration without corresponding evidence.
+- A fresh Pages deployment should be triggered by this documentation refresh on `development`; report deployment only after its build and deploy jobs both succeed. Public URL: [raWWar Pages](https://trentbest.github.io/raWWar/).
+
+### Next implementation slice
+1. Promote the storage boundary only after its concurrency, corruption, recovery, durability, and atomicity guarantees are specified and tested; do not prematurely expose the candidate journal as a public provider.
+2. Advance the military domain from revisioned mission-order recording to a bounded deterministic reducer/tick over existing commands and authoritative observations. Keep logical time domain-defined and preserve event identity/replay contracts.
+3. Resolve the actual AnyApp host capability resolver and launch lifecycle through AnyApp's existing issues/contracts rather than adding a raWWar-specific host or registry.
+4. Continue the existing Pages visitor route with honest capability evidence and StoryBuilder-authored canon when supplied.
+
+No StoryBuilder canon, branch topology, `master`, NuGet package, trust pin, or release state was changed by this checkpoint.
+
+---
+
 ## Current continuation checkpoint — 2026-12-18/19 (exact-head green; host seam sharpened)
 
 ### Exact-head technical evidence
