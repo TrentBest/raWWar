@@ -238,6 +238,21 @@ The current integration blockers are the gap between the pinned development-sour
 Treat architecture diagrams as **conceptual unless explicitly labeled as implementation evidence**. A package that builds, a manifest that packs, a local composition test, and a host that can retrieve and launch the Experience are four different milestones.
 
 
+## Event-history boundary and current persistence evidence
+
+The mission-order authority consumes `ISimulationEventHistory`, not a concrete storage engine. The contract is intentionally narrow: identity-aware commits distinguish a new event, an identical retry, and an identity conflict; stream-scoped reads return deterministic order for one world seed, simulation-model version, event domain, and canonical address. Ordering uses the domain's opaque logical-time key, then event ordinal, then stable event ID. The history contract does not define a universal clock or apply event payloads to world state.
+
+Two implementations currently exercise the boundary:
+
+- `InMemoryEventHistory` is the volatile reference ledger. It is process-local and not durable.
+- `CandidateFileEventJournal` is internal and experimental. It appends framed records, requests write-through behavior, flushes records to disk, and rebuilds its identity index on reopen. Its tests cover idempotent retries, identity conflicts, scoped deterministic reads, concurrent callers within one process, an injected uncertain-write outcome requiring reopen, and a clean child-process restart.
+
+The authority-level contract test proves that a mission-order revision can be reconstructed from the reopened candidate journal, that a retry of the first order is still recognized, and that a subsequent order and replay produce the expected latest order.
+
+**This is not production persistence.** The candidate journal is single-process and exclusive-writer; the tests do not prove power-loss behavior, filesystem corruption recovery, multi-process coordination, backup/replication, or an atomic transaction spanning event history and a world-state projection. The next step is to specify and test those guarantees before promoting any storage provider. A deterministic world reducer/tick is a separate domain milestone; the event journal does not itself advance the world or simulate Physics.
+
+Exact-head evidence for the current implementation: [Build/Contracts #50542753032](https://github.com/TrentBest/raWWar/actions/runs/50542753032) and [pinned source integration #50542753084](https://github.com/TrentBest/raWWar/actions/runs/50542753084), both passing at `fa95fc5219fb7375890b8271ca6aa8c96e80452d`. The CiAi observer remains blocked by the Sith Policy failure caused by the five-branch topology; no trust pin or branch was altered.
+
 ## The ultimate test
 
 If raWWar becomes a showcase for FSM_COS, the visitor should not leave thinking it was a clever FSM demonstration.
