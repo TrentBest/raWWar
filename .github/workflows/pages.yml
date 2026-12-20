@@ -8,7 +8,7 @@ on:
       - "samples/SoldierField/WebGpuRunner/**"
       - "docs/images/soldier-field/**"
       - "docs/SOLDIER_RENDERING_ROADMAP.md"
-      - ".github/workflows/pages.yml"
+      - "docs/STARBASE_CINEMATIC_OPENING.md"
       - "data/starbase-01.json"
       - "data/vehicles.json"
       - "data/vehicle-chassis.json"
@@ -17,11 +17,12 @@ on:
       - "tools/starbase-manifest-contract.mjs"
       - "tools/starbase-manifest-contract.test.mjs"
       - "tools/verify_starbase_arrival_trace.mjs"
+      - "tools/verify_no_forbidden_rendering_dependencies.mjs"
       - "src/raWWar/Places/StarbaseArrivalSequence.cs"
       - "examples/StarbaseArrival/**"
-      - "docs/STARBASE_CINEMATIC_OPENING.md"
       - "docs/TECHNICAL_DESIGN.md"
       - ".github/workflows/build.yml"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
@@ -44,6 +45,8 @@ jobs:
           ref: 4f0ad4a7762b860459455416dbc45d52c9e88611
           path: _visualize
           persist-credentials: false
+      - name: Reject Three.js in the raWWar and Visualize runtime sources
+        run: node tools/verify_no_forbidden_rendering_dependencies.mjs site _visualize/samples/Starbase01/WebGpuRunner
       - name: Verify raWWar identities against pinned Visualize geometry
         run: |
           node --test tools/starbase-manifest-contract.test.mjs
@@ -68,7 +71,7 @@ jobs:
           cp -R site/. _site/
           cp data/vehicles.json data/vehicle-chassis.json _site/data/
           cp -R _visualize/samples/Starbase01/WebGpuRunner/. _site/starbase-survey/
-          printf '%s\n' 'Source: TrentBest/TheSingularityWorkshop.Visualize' 'Revision: 4f0ad4a7762b860459455416dbc45d52c9e88611' 'Sample: samples/Starbase01/WebGpuRunner' > _site/starbase-survey/SOURCE_REVISION.txt
+          printf '%s\\n' 'Source: TrentBest/TheSingularityWorkshop.Visualize' 'Revision: 4f0ad4a7762b860459455416dbc45d52c9e88611' 'Sample: samples/Starbase01/WebGpuRunner' > _site/starbase-survey/SOURCE_REVISION.txt
           cp -R samples/SoldierField/WebGpuRunner/. _site/soldier-lab/
           cp -R docs/images/soldier-field/. _site/images/soldier-field/
       - name: Upload Pages artifact
